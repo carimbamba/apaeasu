@@ -45,6 +45,8 @@ export default function ProfileScreen() {
       <ScreenShell title="Perfil">
         <Pressable
           onPress={() => router.replace('/onboarding')}
+          accessibilityRole="button"
+          accessibilityLabel="Criar perfil Ape-Açu"
           style={[styles.primaryBtn, { backgroundColor: palette.primary }]}
         >
           <Text style={[styles.primaryBtnText, { color: palette.primaryContrast }]}>
@@ -117,6 +119,8 @@ export default function ProfileScreen() {
         {user.isTrialUser && (
           <Pressable
             onPress={() => router.push('/auth')}
+            accessibilityRole="button"
+            accessibilityLabel="Salvar conta local"
             style={[styles.actionChip, { backgroundColor: palette.primary }]}
           >
             <Text style={[styles.actionChipText, { color: palette.primaryContrast }]}>
@@ -126,12 +130,16 @@ export default function ProfileScreen() {
         )}
         <Pressable
           onPress={() => router.push('/social')}
+          accessibilityRole="button"
+          accessibilityLabel="Abrir amigos bots"
           style={[styles.actionChip, { backgroundColor: palette.infoSoft }]}
         >
           <Text style={[styles.actionChipText, { color: palette.info }]}>Amigos Bots</Text>
         </Pressable>
         <Pressable
           onPress={() => router.push('/plans')}
+          accessibilityRole="button"
+          accessibilityLabel="Abrir planos fictícios"
           style={[styles.actionChip, { backgroundColor: palette.goldSoft }]}
         >
           <Text style={[styles.actionChipText, { color: palette.gold }]}>Planos Fictícios</Text>
@@ -195,9 +203,11 @@ export default function ProfileScreen() {
           </Text>
           <Pressable
             onPress={handleRepairStreak}
+            accessibilityRole="button"
+            accessibilityLabel={`Reparar ofensiva agora por ${streakData.repairOffer.gemsCostSmt} SMT`}
             style={[styles.repairBtn, { backgroundColor: palette.warning }]}
           >
-            <Text style={styles.repairBtnText}>
+            <Text style={[styles.repairBtnText, { color: palette.warningContrast }]}>
               Reparar agora ({streakData.repairOffer.gemsCostSmt} SMT)
             </Text>
           </Pressable>
@@ -314,7 +324,7 @@ const styles = StyleSheet.create({
   repairTitle: { fontSize: 14, fontWeight: '800' },
   repairSub: { fontSize: 12 },
   repairBtn: { alignSelf: 'flex-start', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7 },
-  repairBtnText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  repairBtnText: { fontSize: 12, fontWeight: '800' },
   chartRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, height: 120, paddingTop: 10 },
   barCol: { flex: 1, alignItems: 'center', gap: 4, height: '100%' },
   barXp: { fontSize: 10, fontWeight: '700' },

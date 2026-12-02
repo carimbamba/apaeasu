@@ -112,7 +112,7 @@ export const SimulatedAdBanner: React.FC<SimulatedAdBannerProps> = ({ slot }) =>
         accessibilityLabel={houseAd ? houseAd.ctaLabel : 'Ver planos fictícios'}
         style={[styles.ctaBtn, { backgroundColor: palette.info }]}
       >
-        <Text style={styles.ctaText}>
+        <Text style={[styles.ctaText, { color: palette.infoContrast }]}>
           {houseAd ? houseAd.ctaLabel : 'Conhecer Planos Fictícios'}
         </Text>
       </Pressable>
@@ -163,7 +163,6 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   ctaText: {
-    color: '#FFFFFF',
     fontSize: 13,
     fontWeight: '700',
   },

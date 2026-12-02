@@ -331,7 +331,16 @@ export default function LessonScreen() {
                 { backgroundColor: feedback.grading.correct ? palette.success : palette.danger },
               ]}
             >
-              <Text style={styles.continueBtnText}>
+              <Text
+                style={[
+                  styles.continueBtnText,
+                  {
+                    color: feedback.grading.correct
+                      ? palette.successContrast
+                      : palette.dangerContrast,
+                  },
+                ]}
+              >
                 {submittingFinish ? 'Salvando...' : 'Continuar'}
               </Text>
             </Pressable>
@@ -409,7 +418,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     alignItems: 'center',
   },
-  continueBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
+  continueBtnText: { fontSize: 14, fontWeight: '800' },
   summaryCard: { borderWidth: 1.5, borderRadius: 16, padding: 14, gap: 8 },
   summaryRow: { fontSize: 14, fontWeight: '700' },
   primaryBtn: { borderRadius: 14, paddingVertical: 14, alignItems: 'center' },

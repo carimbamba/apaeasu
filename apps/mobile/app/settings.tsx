@@ -94,6 +94,8 @@ export default function SettingsScreen() {
           />
           <Pressable
             onPress={saveDisplayName}
+            accessibilityRole="button"
+            accessibilityLabel="Salvar nome de exibição"
             style={[styles.saveBtn, { backgroundColor: palette.primary }]}
           >
             <Text style={[styles.saveBtnText, { color: palette.primaryContrast }]}>Salvar</Text>
@@ -108,6 +110,9 @@ export default function SettingsScreen() {
               <Pressable
                 key={goal}
                 onPress={() => void updateProfile({ xpGoal: goal })}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={`Meta diária ${goal} XP`}
                 style={[
                   styles.chip,
                   {
@@ -132,6 +137,9 @@ export default function SettingsScreen() {
               <Pressable
                 key={tz.offset}
                 onPress={() => void updateProfile({ timezoneOffset: tz.offset })}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={`Fuso horário ${tz.label}`}
                 style={[
                   styles.chip,
                   {
@@ -140,7 +148,7 @@ export default function SettingsScreen() {
                   },
                 ]}
               >
-                <Text style={{ color: active ? '#FFFFFF' : palette.text, fontWeight: '700', fontSize: 12 }}>
+                <Text style={{ color: active ? palette.infoContrast : palette.text, fontWeight: '700', fontSize: 12 }}>
                   {tz.label}
                 </Text>
               </Pressable>
@@ -223,6 +231,9 @@ export default function SettingsScreen() {
         <Pressable
           disabled={simulatedOffline}
           onPress={handleSyncNow}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: simulatedOffline }}
+          accessibilityLabel="Sincronizar fila offline agora"
           style={[
             styles.primaryBtn,
             { backgroundColor: simulatedOffline ? palette.surfaceMuted : palette.primary },
@@ -245,7 +256,11 @@ export default function SettingsScreen() {
             Notificações ({notifications.length})
           </Text>
           {unreadIds.length > 0 && (
-            <Pressable onPress={() => void ackNotifications(unreadIds)}>
+            <Pressable
+              onPress={() => void ackNotifications(unreadIds)}
+              accessibilityRole="button"
+              accessibilityLabel="Marcar todas as notificações como lidas"
+            >
               <Text style={{ color: palette.primary, fontSize: 12, fontWeight: '800' }}>
                 Marcar todas como lidas
               </Text>
@@ -288,29 +303,34 @@ export default function SettingsScreen() {
               Tipo: {exp.kind} • Condição: {exp.condition}
             </Text>
             <View style={styles.chipRow}>
-              {exp.conditions.map((cond) => (
-                <Pressable
-                  key={cond}
-                  onPress={() => void treatExperiment(exp.key, cond, 'settings_screen')}
-                  style={[
-                    styles.chip,
-                    {
-                      backgroundColor:
-                        exp.condition === cond ? palette.accent : palette.surfaceMuted,
-                    },
-                  ]}
-                >
-                  <Text
-                    style={{
-                      color: exp.condition === cond ? '#FFFFFF' : palette.text,
-                      fontSize: 11,
-                      fontWeight: '700',
-                    }}
+              {exp.conditions.map((cond) => {
+                const selected = exp.condition === cond;
+                return (
+                  <Pressable
+                    key={cond}
+                    onPress={() => void treatExperiment(exp.key, cond, 'settings_screen')}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected }}
+                    accessibilityLabel={`Experimento ${exp.key}: condição ${cond}`}
+                    style={[
+                      styles.chip,
+                      {
+                        backgroundColor: selected ? palette.accent : palette.surfaceMuted,
+                      },
+                    ]}
                   >
-                    {cond}
-                  </Text>
-                </Pressable>
-              ))}
+                    <Text
+                      style={{
+                        color: selected ? palette.accentContrast : palette.text,
+                        fontSize: 11,
+                        fontWeight: '700',
+                      }}
+                    >
+                      {cond}
+                    </Text>
+                  </Pressable>
+                );
+              })}
             </View>
           </View>
         ))}
@@ -319,6 +339,8 @@ export default function SettingsScreen() {
       <View style={styles.accountRow}>
         <Pressable
           onPress={() => router.push('/auth')}
+          accessibilityRole="button"
+          accessibilityLabel="Trocar ou vincular conta local"
           style={[styles.secondaryBtn, { borderColor: palette.info }]}
         >
           <Text style={[styles.secondaryBtnText, { color: palette.info }]}>Trocar / Vincular Conta</Text>
@@ -328,6 +350,8 @@ export default function SettingsScreen() {
             await logout();
             router.replace('/onboarding');
           }}
+          accessibilityRole="button"
+          accessibilityLabel="Sair da conta atual"
           style={[styles.secondaryBtn, { borderColor: palette.danger }]}
         >
           <Text style={[styles.secondaryBtnText, { color: palette.danger }]}>Sair da Conta</Text>

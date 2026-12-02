@@ -136,9 +136,15 @@ export const PathTree: React.FC<PathTreeProps> = ({
 
                 const iconColor = isLocked
                   ? palette.textMuted
-                  : node.nodeType === 'chest' && !isPassed
-                    ? palette.gold
-                    : '#FFFFFF';
+                  : isLegendary
+                    ? palette.goldContrast
+                    : isPassed
+                      ? palette.primaryContrast
+                      : isUnitTest
+                        ? palette.infoContrast
+                        : node.nodeType === 'chest'
+                          ? palette.gold
+                          : palette.accentContrast;
 
                 return (
                   <View

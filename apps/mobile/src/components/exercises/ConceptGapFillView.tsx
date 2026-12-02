@@ -110,7 +110,7 @@ export const ConceptGapFillView: React.FC<Props> = ({ challenge, disabled, onSub
               <Text
                 style={[
                   styles.gapTabText,
-                  { color: activeGapIdx === idx ? '#FFFFFF' : palette.textSecondary },
+                  { color: activeGapIdx === idx ? palette.accentContrast : palette.textSecondary },
                 ]}
               >
                 Lacuna {idx + 1}: {answers[idx]?.trim() ? answers[idx] : 'vazia'}

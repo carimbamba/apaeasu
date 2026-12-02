@@ -124,6 +124,8 @@ export default function PlacementScreen() {
         />
         <Pressable
           onPress={() => router.replace('/(tabs)/learn')}
+          accessibilityRole="button"
+          accessibilityLabel="Ir para minha Trilha"
           style={[styles.primaryBtn, { backgroundColor: palette.primary }]}
         >
           <Text style={[styles.primaryBtnText, { color: palette.primaryContrast }]}>
@@ -185,6 +187,8 @@ export default function PlacementScreen() {
           <View style={styles.nudgeRow}>
             <Pressable
               onPress={() => handleNudgeChoice(true)}
+              accessibilityRole="button"
+              accessibilityLabel="Migrar para o início guiado na Unidade 1"
               style={[styles.nudgeBtn, { backgroundColor: palette.primary }]}
             >
               <Text style={[styles.nudgeBtnText, { color: palette.primaryContrast }]}>
@@ -193,6 +197,8 @@ export default function PlacementScreen() {
             </Pressable>
             <Pressable
               onPress={() => handleNudgeChoice(false)}
+              accessibilityRole="button"
+              accessibilityLabel="Continuar teste de nivelamento"
               style={[styles.nudgeBtn, { backgroundColor: palette.surface, borderWidth: 1, borderColor: palette.borderStrong }]}
             >
               <Text style={[styles.nudgeBtnText, { color: palette.text }]}>Continuar teste</Text>
@@ -222,12 +228,21 @@ export default function PlacementScreen() {
           <Text style={[styles.feedbackText, { color: palette.text }]}>{lastGrading.feedback}</Text>
           <Pressable
             onPress={handleContinue}
+            accessibilityRole="button"
+            accessibilityLabel="Continuar para a próxima questão do nivelamento"
             style={[
               styles.continueBtn,
               { backgroundColor: lastGrading.correct ? palette.success : palette.danger },
             ]}
           >
-            <Text style={styles.continueText}>Continuar</Text>
+            <Text
+              style={[
+                styles.continueText,
+                { color: lastGrading.correct ? palette.successContrast : palette.dangerContrast },
+              ]}
+            >
+              Continuar
+            </Text>
           </Pressable>
         </View>
       )}
@@ -249,5 +264,5 @@ const styles = StyleSheet.create({
   feedbackBox: { borderWidth: 1.5, borderRadius: 14, padding: 12, gap: 10 },
   feedbackText: { fontSize: 13, lineHeight: 19 },
   continueBtn: { borderRadius: 10, paddingVertical: 11, alignItems: 'center' },
-  continueText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
+  continueText: { fontSize: 14, fontWeight: '800' },
 });

@@ -103,6 +103,9 @@ export default function ShopScreen() {
                         <Pressable
                           key={b.botId}
                           onPress={() => setSelectedBotId(b.botId)}
+                          accessibilityRole="radio"
+                          accessibilityState={{ selected: active }}
+                          accessibilityLabel={`Selecionar parceiro ${b.displayName}`}
                           style={[
                             styles.botChip,
                             {
@@ -112,7 +115,7 @@ export default function ShopScreen() {
                         >
                           <Text
                             style={{
-                              color: active ? '#FFFFFF' : palette.text,
+                              color: active ? palette.infoContrast : palette.text,
                               fontSize: 11,
                               fontWeight: '700',
                             }}

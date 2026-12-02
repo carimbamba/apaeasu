@@ -24,10 +24,13 @@ export interface ThemePalette {
   dangerContrast: string;
   success: string;
   successSoft: string;
+  successContrast: string;
   warning: string;
   warningSoft: string;
+  warningContrast: string;
   info: string;
   infoSoft: string;
+  infoContrast: string;
   tabBarBg: string;
   shadow: string;
 }
@@ -47,21 +50,24 @@ export const LIGHT_PALETTE: ThemePalette = {
   primaryDark: '#0F5A3F',
   primaryContrast: '#FFFFFF',
   primarySoft: '#E2F4EC',
-  accent: '#D96B1B',
+  accent: '#C45A11',
   accentSoft: '#FCEAD9',
   accentContrast: '#FFFFFF',
-  gold: '#B57B00',
+  gold: '#8C5E00',
   goldSoft: '#FFF3D1',
-  goldContrast: '#1B231E',
+  goldContrast: '#FFFFFF',
   danger: '#C6362B',
   dangerSoft: '#FDE7E5',
   dangerContrast: '#FFFFFF',
   success: '#167956',
   successSoft: '#E2F4EC',
-  warning: '#B86100',
+  successContrast: '#FFFFFF',
+  warning: '#9A5100',
   warningSoft: '#FFF0D6',
+  warningContrast: '#FFFFFF',
   info: '#1C5D99',
   infoSoft: '#E3EFFA',
+  infoContrast: '#FFFFFF',
   tabBarBg: '#FFFFFF',
   shadow: 'rgba(27, 35, 30, 0.08)',
 };
@@ -92,10 +98,13 @@ export const DARK_PALETTE: ThemePalette = {
   dangerContrast: '#1F0605',
   success: '#2BB67E',
   successSoft: '#16382B',
+  successContrast: '#071B12',
   warning: '#F5B041',
   warningSoft: '#38280E',
+  warningContrast: '#1B1304',
   info: '#5CA4EA',
   infoSoft: '#162C42',
+  infoContrast: '#081C2E',
   tabBarBg: '#151F1B',
   shadow: 'rgba(0, 0, 0, 0.35)',
 };
@@ -115,8 +124,8 @@ export const STAGE_LABELS: Record<string, string> = {
 export const AVATAR_PRESETS: Array<{ id: string; label: string; badge: string; color: string }> = [
   { id: 'jandaia-carnauba', label: 'Jandaia da Carnaúba', badge: 'JC', color: '#167956' },
   { id: 'dragao-do-mar', label: 'Jangada do Mucuripe', badge: 'JM', color: '#1C5D99' },
-  { id: 'barbara-alencar', label: 'Estrela do Cariri', badge: 'EC', color: '#B57B00' },
-  { id: 'araripe-fossil', label: 'Expedição Araripe', badge: 'EA', color: '#D96B1B' },
+  { id: 'barbara-alencar', label: 'Estrela do Cariri', badge: 'EC', color: '#8C5E00' },
+  { id: 'araripe-fossil', label: 'Expedição Araripe', badge: 'EA', color: '#B55008' },
   { id: 'caldeirao-mutirao', label: 'Semente do Caldeirão', badge: 'SC', color: '#6E479E' },
 ];
 

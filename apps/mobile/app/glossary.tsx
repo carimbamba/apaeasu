@@ -69,10 +69,14 @@ export default function GlossaryScreen() {
       <View style={styles.filterRow}>
         {[undefined, 1, 2, 3].map((u) => {
           const active = unitFilter === u;
+          const label = u === undefined ? 'Todas as Unidades' : `Unidade ${u}`;
           return (
             <Pressable
               key={String(u)}
               onPress={() => setUnitFilter(u)}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: active }}
+              accessibilityLabel={`Filtrar por ${label}`}
               style={[
                 styles.filterChip,
                 {
@@ -82,7 +86,7 @@ export default function GlossaryScreen() {
               ]}
             >
               <Text style={{ color: active ? palette.primaryContrast : palette.text, fontSize: 12, fontWeight: '700' }}>
-                {u === undefined ? 'Todas as Unidades' : `Unidade ${u}`}
+                {label}
               </Text>
             </Pressable>
           );
@@ -96,6 +100,9 @@ export default function GlossaryScreen() {
             <Pressable
               key={t.id}
               onPress={() => setTab(t.id)}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
+              accessibilityLabel={`Aba ${t.label}`}
               style={[
                 styles.filterChip,
                 {
@@ -104,7 +111,7 @@ export default function GlossaryScreen() {
                 },
               ]}
             >
-              <Text style={{ color: active ? '#FFFFFF' : palette.text, fontSize: 12, fontWeight: '700' }}>
+              <Text style={{ color: active ? palette.accentContrast : palette.text, fontSize: 12, fontWeight: '700' }}>
                 {t.label}
               </Text>
             </Pressable>

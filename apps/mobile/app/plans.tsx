@@ -125,17 +125,21 @@ export default function PlansScreen() {
         <View style={styles.cycleRow}>
           {(['monthly', 'annual', 'trial_3d'] as BillingCycle[]).map((c) => {
             const active = billingCycle === c;
+            const label = c === 'monthly' ? 'Mensal' : c === 'annual' ? 'Anual' : 'Degustação 3d';
             return (
               <Pressable
                 key={c}
                 onPress={() => setBillingCycle(c)}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={`Ciclo de plano: ${label}`}
                 style={[
                   styles.cycleChip,
                   { backgroundColor: active ? palette.primary : palette.surfaceMuted },
                 ]}
               >
                 <Text style={{ color: active ? palette.primaryContrast : palette.text, fontSize: 12, fontWeight: '700' }}>
-                  {c === 'monthly' ? 'Mensal' : c === 'annual' ? 'Anual' : 'Degustação 3d'}
+                  {label}
                 </Text>
               </Pressable>
             );
@@ -197,6 +201,9 @@ export default function PlansScreen() {
                 <Pressable
                   disabled={busy}
                   onPress={() => handlePreview(plan.tier)}
+                  accessibilityRole="button"
+                  accessibilityState={{ disabled: busy }}
+                  accessibilityLabel={`Simular prévia de ${plan.name}`}
                   style={[styles.previewBtn, { borderColor: palette.info }]}
                 >
                   <Text style={[styles.previewBtnText, { color: palette.info }]}>Simular Prévia</Text>
@@ -205,12 +212,20 @@ export default function PlansScreen() {
                 <Pressable
                   disabled={busy}
                   onPress={() => handleActivate(plan.tier)}
+                  accessibilityRole="button"
+                  accessibilityState={{ disabled: busy }}
+                  accessibilityLabel={`Ativar plano simulado ${plan.name}`}
                   style={[
                     styles.activateBtn,
                     { backgroundColor: isCurrent ? palette.success : palette.primary },
                   ]}
                 >
-                  <Text style={styles.activateBtnText}>
+                  <Text
+                    style={[
+                      styles.activateBtnText,
+                      { color: isCurrent ? palette.successContrast : palette.primaryContrast },
+                    ]}
+                  >
                     {isCurrent ? 'Ativo (Reativar)' : 'Ativar Simulado'}
                   </Text>
                 </Pressable>
@@ -225,9 +240,14 @@ export default function PlansScreen() {
         <Pressable
           disabled={busy}
           onPress={() => handleCreateFamilyInvite()}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: busy }}
+          accessibilityLabel="Gerar convite familiar ou adicionar bot parceiro"
           style={[styles.activateBtn, { backgroundColor: palette.accent }]}
         >
-          <Text style={styles.activateBtnText}>Gerar Convite / Adicionar Bot Parceiro</Text>
+          <Text style={[styles.activateBtnText, { color: palette.accentContrast }]}>
+            Gerar Convite / Adicionar Bot Parceiro
+          </Text>
         </Pressable>
 
         {familyState && (
@@ -250,14 +270,18 @@ export default function PlansScreen() {
             autoCapitalize="characters"
             placeholder="Código FAM-..."
             placeholderTextColor={palette.textMuted}
+            accessibilityLabel="Código de convite familiar"
             style={[styles.acceptInput, { borderColor: palette.borderStrong, color: palette.text }]}
           />
           <Pressable
             disabled={busy}
             onPress={handleAcceptFamilyInvite}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: busy }}
+            accessibilityLabel="Aceitar convite familiar"
             style={[styles.acceptBtn, { backgroundColor: palette.info }]}
           >
-            <Text style={styles.activateBtnText}>Aceitar</Text>
+            <Text style={[styles.activateBtnText, { color: palette.infoContrast }]}>Aceitar</Text>
           </Pressable>
         </View>
       </View>
@@ -287,7 +311,7 @@ const styles = StyleSheet.create({
   previewBtn: { flex: 1, borderWidth: 1.5, borderRadius: 10, paddingVertical: 10, alignItems: 'center' },
   previewBtnText: { fontSize: 13, fontWeight: '700' },
   activateBtn: { flex: 1, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 12, alignItems: 'center' },
-  activateBtnText: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
+  activateBtnText: { fontSize: 13, fontWeight: '800' },
   familyInfo: { gap: 4, paddingVertical: 4 },
   acceptRow: { flexDirection: 'row', gap: 8 },
   acceptInput: { flex: 1, borderWidth: 1.5, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, fontSize: 13 },

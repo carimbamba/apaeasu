@@ -92,9 +92,14 @@ export default function SocialScreen() {
                         onPress={() =>
                           handleAction('nudge', conn.botId, `Você incentivou ${conn.botName}!`)
                         }
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: busy }}
+                        accessibilityLabel={`Incentivar ${conn.botName} na Ofensiva Compartilhada`}
                         style={[styles.smallBtn, { backgroundColor: palette.accent }]}
                       >
-                        <Text style={styles.smallBtnText}>Incentivar</Text>
+                        <Text style={[styles.smallBtnText, { color: palette.accentContrast }]}>
+                          Incentivar
+                        </Text>
                       </Pressable>
                     )}
                     <Pressable
@@ -108,6 +113,11 @@ export default function SocialScreen() {
                             : `Seguindo ${conn.botName}!`,
                         )
                       }
+                      accessibilityRole="button"
+                      accessibilityState={{ disabled: busy }}
+                      accessibilityLabel={
+                        conn.isFollowing ? `Deixar de seguir ${conn.botName}` : `Seguir ${conn.botName}`
+                      }
                       style={[
                         styles.smallBtn,
                         { backgroundColor: conn.isFollowing ? palette.surfaceMuted : palette.primary },
@@ -116,7 +126,7 @@ export default function SocialScreen() {
                       <Text
                         style={[
                           styles.smallBtnText,
-                          { color: conn.isFollowing ? palette.text : '#FFFFFF' },
+                          { color: conn.isFollowing ? palette.text : palette.primaryContrast },
                         ]}
                       >
                         {conn.isFollowing ? 'Seguindo' : 'Seguir'}
@@ -149,9 +159,14 @@ export default function SocialScreen() {
                         onPress={() =>
                           handleAction('follow', bot.botId, `Agora você segue ${bot.displayName}!`)
                         }
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: busy }}
+                        accessibilityLabel={`Seguir ${bot.displayName}`}
                         style={[styles.smallBtn, { backgroundColor: palette.primary }]}
                       >
-                        <Text style={styles.smallBtnText}>Seguir</Text>
+                        <Text style={[styles.smallBtnText, { color: palette.primaryContrast }]}>
+                          Seguir
+                        </Text>
                       </Pressable>
                     </View>
                   </View>
@@ -176,6 +191,13 @@ export default function SocialScreen() {
                   <Pressable
                     disabled={busy || ev.userGaveKudos}
                     onPress={() => handleAction('kudos', ev.id, 'Aplauso enviado!')}
+                    accessibilityRole="button"
+                    accessibilityState={{ disabled: busy || ev.userGaveKudos }}
+                    accessibilityLabel={
+                      ev.userGaveKudos
+                        ? `Evento de ${ev.actorName} já aplaudido`
+                        : `Aplaudir marco de ${ev.actorName}`
+                    }
                     style={[
                       styles.smallBtn,
                       { backgroundColor: ev.userGaveKudos ? palette.surfaceMuted : palette.info },
@@ -184,7 +206,7 @@ export default function SocialScreen() {
                     <Text
                       style={[
                         styles.smallBtnText,
-                        { color: ev.userGaveKudos ? palette.textMuted : '#FFFFFF' },
+                        { color: ev.userGaveKudos ? palette.textMuted : palette.infoContrast },
                       ]}
                     >
                       {ev.userGaveKudos ? 'Aplaudido' : 'Aplaudir'}
@@ -213,7 +235,7 @@ const styles = StyleSheet.create({
   streak: { fontSize: 12, fontWeight: '800' },
   btnCol: { gap: 6 },
   smallBtn: { borderRadius: 8, paddingHorizontal: 12, paddingVertical: 7, alignItems: 'center' },
-  smallBtnText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  smallBtnText: { fontSize: 12, fontWeight: '800' },
   feedBottom: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   date: { fontSize: 11 },
 });

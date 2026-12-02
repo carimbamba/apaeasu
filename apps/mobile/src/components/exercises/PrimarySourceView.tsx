@@ -88,7 +88,7 @@ export const PrimarySourceView: React.FC<Props> = ({ challenge, disabled, onSubm
                       },
                     ]}
                   >
-                    <Text style={[styles.chipText, { color: active ? '#FFFFFF' : palette.info }]}>
+                    <Text style={[styles.chipText, { color: active ? palette.infoContrast : palette.info }]}>
                       {g.term}
                     </Text>
                   </Pressable>
