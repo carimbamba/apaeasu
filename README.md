@@ -45,6 +45,27 @@ Para gerar o bundle estático Web em `apps/mobile/dist`:
 npm run build:web
 ```
 
+### 3. Execução Unificada e Deploy Gratuito (Caminho A — Serviço Único Docker)
+
+O servidor `apps/api` serve automaticamente a interface Web exportada (`apps/mobile/dist`) na mesma origem das rotas `/api/v1/*`, com fallback SPA para as rotas do Expo Router e detecção automática de `window.location.origin` no navegador:
+
+```bash
+# Gerar @ape-acu/shared + exportação Web + subir API e UI juntas em http://127.0.0.1:3001
+npm run build
+npm start
+```
+
+Para publicar gratuitamente na nuvem em um único contêiner Node 24 (`Dockerfile` + `render.yaml` na raiz):
+
+- **Render (Free — Blueprint):**
+  1. Acesse o painel do Render → **New** → **Blueprint** e conecte o repositório `https://github.com/carimbamba/apaeasu`.
+  2. O Render detectará automaticamente [`render.yaml`](./render.yaml) e [`Dockerfile`](./Dockerfile) (`plan: free`, health check `/api/v1/health`).
+- **Koyeb (Free — Dockerfile):**
+  1. Crie um novo Web Service conectado ao mesmo repositório no GitHub.
+  2. Selecione **Dockerfile** como builder, porta `3001` e `APE_ACU_DB_PATH=/tmp/ape-acu.sqlite`.
+
+> **Variáveis opcionais:** `HOST` (padrão `0.0.0.0`), `PORT` (padrão `3001`), `CORS_ORIGIN` (padrão `*`; aceita lista separada por vírgulas), `WEB_DIST_DIR` (caminho customizado do build Web) e `APE_ACU_DB_PATH` (caminho do arquivo SQLite). Em planos gratuitos com disco efêmero, o banco SQLite volta ao estado inicial do `seed` automático quando a instância reinicia/hiberna.
+
 > **Conta demonstrativa local:** é possível iniciar um perfil experimental direto no onboarding ou entrar na rota `/auth` com o usuário local `estudante_ceara` (senha `ceara2026`). Para reiniciar o banco SQLite local do zero, execute `npm run reset-db`.
 
 ## Referências Curriculares e Documentação

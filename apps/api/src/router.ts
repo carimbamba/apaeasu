@@ -4,9 +4,10 @@ import { handleAuthRoutes } from './routes/auth-routes.ts';
 import { handleEconomyRoutes } from './routes/economy-routes.ts';
 import { handleEngagementRoutes } from './routes/engagement-routes.ts';
 import { handleLearningRoutes } from './routes/learning-routes.ts';
-import { sendJson, type RouteContext } from './routes/route-utils.ts';
+import { getCorsHeaders, sendJson, type RouteContext } from './routes/route-utils.ts';
 import { handleSystemRoutes } from './routes/system-routes.ts';
 import { HttpError } from './services/errors.ts';
+import { hasStaticWebBuild, tryServeStaticWeb } from './static-web.ts';
 
 async function parseJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   const chunks: Buffer[] = [];
@@ -26,16 +27,16 @@ async function parseJsonBody(req: IncomingMessage): Promise<Record<string, unkno
 export function createRequestHandler(
   db: DatabaseSync,
   nowProvider: () => number = () => Date.now(),
+  options?: { staticDir?: string | false },
 ) {
+  const staticDir =
+    options?.staticDir && hasStaticWebBuild(options.staticDir) ? options.staticDir : undefined;
+
   return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     const method = (req.method ?? 'GET').toUpperCase();
 
     if (method === 'OPTIONS') {
-      res.writeHead(204, {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization, Idempotency-Key, X-CSRF-Token',
-      });
+      res.writeHead(204, getCorsHeaders(req));
       res.end();
       return;
     }
@@ -71,25 +72,47 @@ export function createRequestHandler(
         handleEngagementRoutes(ctx);
 
       if (!handled) {
-        sendJson(res, 404, {
-          error: 'ROUTE_NOT_FOUND',
-          message: `Rota não encontrada: ${method} ${path}`,
-        });
+        if (
+          staticDir &&
+          !(path === '/api' || path.startsWith('/api/')) &&
+          tryServeStaticWeb(req, res, path, staticDir)
+        ) {
+          return;
+        }
+        sendJson(
+          res,
+          404,
+          {
+            error: 'ROUTE_NOT_FOUND',
+            message: `Rota não encontrada: ${method} ${path}`,
+          },
+          req,
+        );
       }
     } catch (err) {
       if (err instanceof HttpError) {
-        sendJson(res, err.status, {
-          error: err.code,
-          message: err.message,
-          details: err.details,
-        });
+        sendJson(
+          res,
+          err.status,
+          {
+            error: err.code,
+            message: err.message,
+            details: err.details,
+          },
+          req,
+        );
         return;
       }
       const message = err instanceof Error ? err.message : 'Erro interno do servidor.';
-      sendJson(res, 500, {
-        error: 'INTERNAL_SERVER_ERROR',
-        message,
-      });
+      sendJson(
+        res,
+        500,
+        {
+          error: 'INTERNAL_SERVER_ERROR',
+          message,
+        },
+        req,
+      );
     }
   };
 }

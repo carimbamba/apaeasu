@@ -3,20 +3,29 @@ import type { DatabaseSync } from 'node:sqlite';
 import { openDatabase } from './db/client.ts';
 import { seedDatabase } from './db/seed.ts';
 import { createRequestHandler } from './router.ts';
+import { hasStaticWebBuild, resolveDefaultWebDistDir } from './static-web.ts';
 
 export function createApiServer(options?: {
   db?: DatabaseSync;
   dbPath?: string;
   nowProvider?: () => number;
   autoSeed?: boolean;
+  staticDir?: string | false;
 }) {
   const db = options?.db ?? openDatabase(options?.dbPath);
   if (options?.autoSeed !== false) {
     seedDatabase(db);
   }
-  const handler = createRequestHandler(db, options?.nowProvider);
+  const resolvedStaticDir =
+    options?.staticDir === false
+      ? false
+      : (options?.staticDir ?? process.env.WEB_DIST_DIR ?? resolveDefaultWebDistDir());
+
+  const handler = createRequestHandler(db, options?.nowProvider, {
+    staticDir: resolvedStaticDir,
+  });
   const server = http.createServer(handler);
-  return { server, db };
+  return { server, db, staticDir: resolvedStaticDir };
 }
 
 const isMainModule =
@@ -26,11 +35,17 @@ const isMainModule =
 
 if (isMainModule) {
   const port = Number(process.env.PORT ?? 3001);
-  const host = process.env.HOST ?? '127.0.0.1';
-  const { server, db } = createApiServer();
+  const host = process.env.HOST ?? '0.0.0.0';
+  const { server, db, staticDir } = createApiServer();
 
   server.listen(port, host, () => {
-    console.log(`[ape-acu/api] Servidor mock escutando em http://${host}:${port}/api/v1/health`);
+    const webStatus =
+      typeof staticDir === 'string' && hasStaticWebBuild(staticDir)
+        ? `Web SPA ativo (${staticDir})`
+        : 'Web SPA inativo (execute "npm run build:web" para servir a interface pela mesma origem)';
+    console.log(
+      `[ape-acu/api] Servidor escutando em http://${host}:${port}/api/v1/health | ${webStatus}`,
+    );
   });
 
   const shutdown = () => {

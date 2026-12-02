@@ -13,10 +13,12 @@
   },
   "scripts": {
     "build:shared": "npm --workspace=@ape-acu/shared run build",
+    "build:web": "npm --workspace=apps/mobile run export:web",
+    "build": "npm run build:shared && npm run build:web",
+    "start": "node apps/api/src/server.ts",
     "prepare": "npm run build:shared",
     "dev:api": "npm run build:shared && node apps/api/src/server.ts",
     "dev:web": "npm --workspace=apps/mobile run web",
-    "build:web": "npm --workspace=apps/mobile run export:web",
     "seed": "npm run build:shared && node scripts/seed.ts",
     "reset-db": "npm run build:shared && node scripts/reset-db.ts",
     "validate:curriculum": "npm run build:shared && node scripts/validate-curriculum.ts",

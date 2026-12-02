@@ -1,0 +1,17 @@
+.git
+.gitignore
+node_modules
+**/node_modules
+dist
+**/dist
+.expo
+**/.expo
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+**/*.sqlite
+**/*.sqlite-wal
+**/*.sqlite-shm
+.env
+docs
+tests

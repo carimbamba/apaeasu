@@ -48,9 +48,33 @@ export const MAX_BACKOFF_DELAY_MS = 240_000;
 export const BASE_BACKOFF_DELAY_MS = 250;
 
 export function getApiBaseUrl(): string {
-  const envUrl = process.env.EXPO_PUBLIC_API_URL;
-  const raw = envUrl && envUrl.trim().length > 0 ? envUrl.trim() : DEFAULT_API_BASE_URL;
-  return raw.replace(/\/+$/, '');
+  const envUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
+  const browserWindow =
+    typeof window !== 'undefined' && typeof window.location !== 'undefined' ? window : undefined;
+  const browserOrigin =
+    browserWindow?.location?.origin && browserWindow.location.origin !== 'null'
+      ? browserWindow.location.origin.replace(/\/+$/, '')
+      : '';
+
+  if (envUrl && envUrl.length > 0) {
+    if (envUrl === 'same-origin' || envUrl === '/') {
+      return browserOrigin;
+    }
+    return envUrl.replace(/\/+$/, '');
+  }
+
+  if (browserWindow && browserOrigin.length > 0) {
+    const { hostname, port } = browserWindow.location;
+    const isLocalExpoDevPort =
+      (hostname === 'localhost' || hostname === '127.0.0.1') &&
+      (port === '8081' || port === '19006' || port === '4173');
+    if (isLocalExpoDevPort) {
+      return DEFAULT_API_BASE_URL;
+    }
+    return browserOrigin;
+  }
+
+  return DEFAULT_API_BASE_URL;
 }
 
 /**

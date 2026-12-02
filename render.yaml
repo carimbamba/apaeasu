@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ape-acu
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: APE_ACU_DB_PATH
+        value: /tmp/ape-acu.sqlite
