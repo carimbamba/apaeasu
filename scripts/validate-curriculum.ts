@@ -37,8 +37,16 @@ export function validateCurriculumIntegrity(): {
   const expectedClaims = Array.from({ length: 30 }, (_, i) => `CL-${String(i + 1).padStart(3, '0')}`);
   const claimMap = new Map(CEARA_PILOT_COURSE.claims.map((c) => [c.id, c]));
   for (const id of expectedClaims) {
-    if (!claimMap.has(id)) {
+    const claim = claimMap.get(id);
+    if (!claim) {
       errors.push(`Claim ausente em CEARA_PILOT_COURSE.claims: ${id}`);
+    } else {
+      if (claim.abstractOnly !== claim.flags.includes('ABSTRACT-ONLY')) {
+        errors.push(`Inconsistência abstractOnly vs flags em ${id}`);
+      }
+      if (claim.singleSource !== claim.flags.includes('SINGLE-SOURCE')) {
+        errors.push(`Inconsistência singleSource vs flags em ${id}`);
+      }
     }
   }
   if (CEARA_PILOT_COURSE.claims.length !== 30) {
