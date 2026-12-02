@@ -1,20 +1,149 @@
-# Ape-Açu — Plataforma Interativa de História (Educação Básica)
+<div align="center">
 
-> **Ape-Açu** (*apé-açu*, "caminho grande" em língua tupi) é uma plataforma educacional 100% autoral para o ensino de História alinhado à **BNCC**, guiada pela personagem **Jandaia** (uma jandaia-verdadeira arquivista e divulgadora científica), com moeda virtual fictícia **Sementes (`SMT`)** e backend local em **SQLite**.
+<img src="./docs/media/jandaia-emblem.svg" alt="Mascote Jandaia — Ape-Açu" width="116" />
 
-## Estrutura do Monorepo
+# Ape-Açu
 
-- [`packages/shared`](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/packages/shared) (`@ape-acu/shared`): tipos compartilhados, taxonomia curricular extensível (`EF II 6º–9º` e `EM 1ª–3ª`), curso piloto **História do Ceará** (`CL-001`..`CL-030`, `PS-01`..`PS-09`, `37` códigos BNCC), fórmulas puras (XP, ofensiva, economia/corações, ligas) e motor determinístico local dos 8 tipos de exercício.
-- [`apps/api`](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/apps/api): API mock local em Node.js 24 (`node:http` + `node:sqlite` / `DatabaseSync`), com **22 tabelas SQLite** e **32 endpoints HTTP** (`/api/v1/*`), fila offline idempotente (`Idempotency-Key`), 29 bots de liga, amigos bots, planos fictícios (`Acervo`, `Acervo Família`, `Pesquisador`) e flags configuráveis.
-- [`apps/mobile`](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/apps/mobile) (`@ape-acu/mobile`): cliente **Expo (React Native + Web + TypeScript)** com Expo Router (`16` telas/rotas), ilustração SVG autoral da **Jandaia**, trilha em zigue-zague, **8 views de exercício**, **3 modais/banners** e **Modo Sertão Offline** (IndexedDB `ape_acu_offline` no Web e `expo-sqlite` no nativo, com fila de sincronização idempotente).
-- [`scripts`](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/scripts): carga idempotente (`seed.ts`), reinicialização (`reset-db.ts`) e validação curricular (`validate-curriculum.ts`).
-- [`tests`](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/tests): suíte automatizada (`node --test`) cobrindo fórmulas, corretor dos 8 tipos de exercício, máquina de estados, integridade contra `docs/glossario-historia-ceara.json`, 32 endpoints e sincronização offline.
+**Plataforma interativa open-source para o ensino de História da Educação Básica alinhada à BNCC, com curso piloto autoral em História do Ceará.**
 
-## Pré-requisitos e Execução Completa
+[![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-167956?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-1C5D99?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Expo React Native + Web](https://img.shields.io/badge/Expo-SDK%2058%20%28Mobile%20%2B%20Web%29-0F5A3F?style=flat-square&logo=expo&logoColor=white)](https://expo.dev/)
+[![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-D96B1B?style=flat-square&logo=sqlite&logoColor=white)](https://nodejs.org/api/sqlite.html)
+[![BNCC](https://img.shields.io/badge/BNCC-37%20habilidades-7B4FA3?style=flat-square)](#proposta-pedagógica-e-mecânicas)
+[![Testes](https://img.shields.io/badge/Testes-22%2F22%20passando-167956?style=flat-square)](#execução-local)
+[![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-F7B731?style=flat-square)](./LICENSE)
 
-Requer **Node.js `>= 24.0.0`** (testado com `v24.23.0` e módulo nativo `node:sqlite`).
+[Em Ação](#-em-ação) · [Galeria de Telas](#-galeria-de-telas) · [Proposta Pedagógica](#-proposta-pedagógica-e-mecânicas) · [Arquitetura](#-arquitetura-e-monorepo) · [Execução Local](#-execução-local) · [Deploy Gratuito](#-deploy-gratuito-serviço-único-docker) · [Documentação](#-documentação-e-rigor-técnico)
 
-### 1. Instalação, carga inicial e verificações
+<br />
+
+<img src="./docs/media/01-trilha.png" alt="Trilha interativa do Ape-Açu com a guia Jandaia e progresso na Unidade 1" width="900" />
+
+</div>
+
+---
+
+> **Ape-Açu** (*apé-açu*, *"caminho grande"* em língua tupi) une **leitura crítica de fontes primárias**, **consciência histórica**, **divulgação científica** e mecânicas completas de gamificação educacional — guiadas pela personagem autoral **Jandaia** (uma jandaia-verdadeira arquivista com chapéu de palha de carnaúba), moeda virtual fictícia **Sementes (`SMT`)** e persistência local em **SQLite**.
+
+---
+
+## 🎬 Em Ação
+
+### Fluxo de Lição e Leitura Crítica de Fontes Primárias
+
+Do *onboarding* em 4 etapas à trilha da Unidade 1, passando por múltipla escolha conceitual (`CL-001`), associação de termos históricos, análise crítica do **Diário de Matias Beck** (`PS-01`), ordenação cronológica e tela de recompensa com XP, combo e ofensiva:
+
+<div align="center">
+  <img src="./docs/media/demo-licao.gif" alt="Demonstração do fluxo completo de onboarding, lição com fontes primárias e recompensa no Ape-Açu" width="900" />
+</div>
+
+### Tour pelo Ecossistema Completo
+
+Navegação pela árvore curricular extensível (`EF II` e `EM`), Dossiê & Glossário (`CL-001`..`CL-030` e `PS-01`..`PS-09`), Oficina de Prática (`SM-2`), Ligas Semanais com `29` bots locais, Missões, Loja em `SMT`, Planos Fictícios, Perfil (`13` conquistas), **Tema Escuro** e **Modo Sertão Offline**:
+
+<div align="center">
+  <img src="./docs/media/demo-ecossistema.gif" alt="Tour pelas telas do ecossistema Ape-Açu incluindo Tema Escuro e Modo Sertão Offline" width="900" />
+</div>
+
+---
+
+## 📸 Galeria de Telas
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/media/01-trilha.png" alt="Trilha principal com Jandaia e Unidade 1" /><br />
+      <strong>Trilha de Aprendizagem</strong><br />
+      <sub>Guia Jandaia, barra de ofensiva, Sementes (<code>SMT</code>), corações e progresso por nó.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/media/02-fonte-primaria.png" alt="Exercício de Leitura Crítica de Fonte Primária PS-01" /><br />
+      <strong>Leitura de Fonte Primária (<code>PS-01</code>)</strong><br />
+      <sub>Excerto histórico com selos editoriais (<code>ABSTRACT-ONLY</code> / <code>SINGLE-SOURCE</code>) e glossário interativo.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/media/03-licao-concluida.png" alt="Tela de Lição Concluída com XP, Combo e Sementes" /><br />
+      <strong>Conclusão e Recompensa</strong><br />
+      <sub>XP base, bônus de combo (<code>ceil(5 * maxStreak / len)</code>), Sementes e desbloqueio de conquistas.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/media/04-dossie-glossario.png" alt="Dossiê de Fontes e Glossário Historiográfico" /><br />
+      <strong>Dossiê &amp; Glossário</strong><br />
+      <sub><code>9</code> fontes primárias, <code>30</code> afirmações, <code>20</code> conceitos, <code>27</code> datas <code>dd/mm/aaaa</code> e <code>53</code> nomes próprios.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/media/05-oficina-pratica.png" alt="Oficina de Prática com repetição espaçada SM-2" /><br />
+      <strong>Oficina de Prática (<code>SM-2</code>)</strong><br />
+      <sub>Revisão de erros (TTL 28 dias), Prática Alvo BNCC, Rebobinar Unidade e Recuperação de Corações.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/media/06-modo-escuro-offline.png" alt="Configurações com Tema Escuro e Modo Sertão Offline" /><br />
+      <strong>Tema Escuro &amp; Modo Sertão Offline</strong><br />
+      <sub>Preferências locais, fila de sincronização idempotente e controle de <em>feature flags</em>/experimentos.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 📚 Proposta Pedagógica e Mecânicas
+
+### Curso Piloto Autoral — História do Ceará (Extensível à Educação Básica)
+A taxonomia em [`packages/shared/src/data/taxonomy.json`](./packages/shared/src/data/taxonomy.json) estrutura toda a progressão escolar do **Ensino Fundamental II (`6º` ao `9º` ano)** ao **Ensino Médio (`1ª` à `3ª` série)**, trazendo o curso piloto completo **História do Ceará** em **3 Unidades**, **22 nós** e **48 desafios**:
+
+| Unidade | Recorte Histórico | Eixos e Controvérsias Trabalhadas |
+|---|---|---|
+| **Unidade 1** | **Séculos XVI–XVIII** | Povos originários (*Tremembé, Potiguara, Tabajara, Kariri*), crítica ao rótulo *Tapuia*, Diário de Matias Beck (`1649`), Forte Schoonenborch / Fortaleza (`1726`), Guerra dos Bárbaros, charqueadas e etnogênese (`1863`–atualidade). |
+| **Unidade 2** | **1824 – 1884** | Confederação do Equador no Ceará (*Bárbara de Alencar, Tristão Gonçalves, Padre Mororó*), Grande Seca (`1877–1879`, Rodolfo Teófilo), abolicionismo (*Sala de Aço, Dragão do Mar, Acarape 01/01/1883, 25/03/1884*) e desconstrução do mito da *"Terra da Luz"*. |
+| **Unidade 3** | **Séculos XX–XXI** | Pacto dos Coronéis (`04/10/1911`), Sedição de Juazeiro (`1914`), Campos de Concentração das Secas (`1915` e `1932`), Caldeirão de Santa Cruz do Deserto (`1926–1937`), História Oral, patrimônio e divulgação científica (Geopark Araripe). |
+
+### Os 8 Tipos Autorais de Exercício
+- `MULTIPLE_CHOICE_CONCEPT` — Interpretação conceitual com distratores historiográficos fundamentados.
+- `PRIMARY_SOURCE_ANALYSIS` — Leitura guiada de documentos de época com vocabulário histórico interativo.
+- `CHRONOLOGY_ORDER` — Ordenação temporal de marcos históricos no padrão `dd/mm/aaaa`.
+- `TERM_MATCH` — Associação direta entre categorias históricas e definições do glossário oficial.
+- `CONCEPT_GAP_FILL` — Preenchimento de lacunas com normalização `pt-BR`, tolerância controlada e proteção exata de datas/siglas.
+- `ANACHRONISM_DETECTOR` — Identificação de trechos anacrônicos ou míticos seguida de refutação historiográfica.
+- `HISTORIOGRAPHY_COMPARE` — Confronto explícito entre interpretações acadêmicas divergentes (sem fabricar consenso).
+- `EVIDENCE_WRITTEN_RESPONSE` — Resposta argumentativa apoiada em evidências documentais e palavras-chave críticas.
+
+### Motor de Retenção, Economia Fictícia e Sync Offline
+- **Progressão e Ligas:** XP por modalidade (`10`/`20`/`40`/`5`) + bônus de combo (`ceil(5 * maxStreak / len)`) + impulso `2x`, ofensiva com virada diária em janelas de `86400s` por `timezoneOffset`, consumo prioritário de congelamentos (*society* → padrão) e `10` ligas semanais com `29` bots determinísticos locais.
+- **Economia Fictícia (`SMT`) e Vidas:** até `5` corações com regeneração a cada `18000s` (`5h`), recuperação gratuita por prática (*earnback*), Loja em Sementes (`SMT`) e planos fictícios (`Acervo`, `Acervo Família`, `Pesquisador` e `Modo Escola`) sem cobrança real.
+- **Offline-First & Experimentação:** *prefetch* de até `8` níveis, armazenamento local (`IndexedDB` no Web / `expo-sqlite` no nativo), drenagem em lote via `POST /api/v1/sync/batch` com `Idempotency-Key` e *backoff* exponencial com *jitter*, além de *feature flags* e telemetria 100% local.
+
+---
+
+## 🏗️ Arquitetura e Monorepo
+
+```mermaid
+flowchart LR
+  UI["Expo Client (React Native + Web)<br/>16 telas + 8 views + Modo Offline"] -->|"Same-origin HTTP / JSON + Idempotency-Key"| API["Node.js 24 HTTP Server<br/>32 endpoints /api/v1/* + SPA Static"]
+  API -->|"Compartilha tipos, fórmulas e corretor"| SHARED["@ape-acu/shared<br/>BNCC + Curso Piloto + SM-2 + Fórmulas"]
+  UI -->|"Import direto TS"| SHARED
+  API -->|"node:sqlite (WAL + FK)"| DB["SQLite Local<br/>22 tabelas + seed idempotente"]
+```
+
+| Pacote / Diretório | Responsabilidade | Link |
+|---|---|---|
+| **Shared (`@ape-acu/shared`)** | Tipos, catálogo curricular (`30` claims, `9` fontes, `37` BNCC), fórmulas puras e motor determinístico dos 8 exercícios | [`./packages/shared`](./packages/shared) |
+| **API (`@ape-acu/api`)** | Servidor HTTP nativo Node 24 (`32` endpoints REST), `22` tabelas SQLite (`node:sqlite`), bots locais, servidor estático Web SPA e CORS configurável | [`./apps/api`](./apps/api) |
+| **Mobile & Web (`@ape-acu/mobile`)** | Cliente Expo SDK 58 (React Native + Web + TypeScript) com `16` telas/rotas, ilustração SVG da Jandaia, `8` views de exercício e adaptadores offline | [`./apps/mobile`](./apps/mobile) |
+| **Scripts** | Carga idempotente (`seed.ts`), reinicialização (`reset-db.ts`) e auditoria automática de integridade curricular (`validate-curriculum.ts`) | [`./scripts`](./scripts) |
+| **Testes** | `22` testes automatizados em `10` suítes (`node --test`) cobrindo fórmulas, corretor, contratos REST, `Idempotency-Key`, bots, SPA e CORS | [`./tests`](./tests) |
+
+---
+
+## 💻 Execução Local
+
+**Pré-requisito:** **Node.js `>= 24.0.0`** (utilizado e validado em `v24.23.0` com módulo nativo `node:sqlite`).
+
+### 1. Instalação, validação curricular e testes
 
 ```bash
 npm install
@@ -25,51 +154,70 @@ npm run typecheck:mobile
 npm test
 ```
 
-### 2. Execução local (API + Cliente Web)
-
-Em um terminal, inicie a API local em `http://127.0.0.1:3001`:
+### 2. Modo unificado (API + Interface Web na mesma origem)
 
 ```bash
-npm run dev:api
+npm run build
+npm start
+# Acesse http://127.0.0.1:3001
 ```
 
-Em outro terminal, inicie o cliente Expo Web (lê `EXPO_PUBLIC_API_URL`, padrão `http://127.0.0.1:3001`):
+### 3. Modo desenvolvimento separado (API + Expo Dev Server)
 
 ```bash
+# Terminal 1 — API local na porta 3001
+npm run dev:api
+
+# Terminal 2 — Cliente Expo Web (detecta API local automaticamente)
 npm run dev:web
 ```
 
-Para gerar o bundle estático Web em `apps/mobile/dist`:
+> **Conta demonstrativa local:** conclua o *onboarding* inicial em poucos cliques ou acesse `/auth` com `estudante_ceara` / senha `ceara2026`. Para recriar o banco SQLite do zero, execute `npm run reset-db`.
 
-```bash
-npm run build:web
-```
+---
 
-### 3. Execução Unificada e Deploy Gratuito (Caminho A — Serviço Único Docker)
+## ☁️ Deploy Gratuito (Serviço Único Docker)
 
-O servidor `apps/api` serve automaticamente a interface Web exportada (`apps/mobile/dist`) na mesma origem das rotas `/api/v1/*`, com fallback SPA para as rotas do Expo Router e detecção automática de `window.location.origin` no navegador:
-
-```bash
-# Gerar @ape-acu/shared + exportação Web + subir API e UI juntas em http://127.0.0.1:3001
-npm run build
-npm start
-```
-
-Para publicar gratuitamente na nuvem em um único contêiner Node 24 (`Dockerfile` + `render.yaml` na raiz):
+O servidor em [`apps/api/src/server.ts`](./apps/api/src/server.ts) serve automaticamente o build Web exportado (`apps/mobile/dist`) na mesma origem das rotas `/api/v1/*`, com fallback SPA para as rotas do Expo Router e detecção automática de `window.location.origin` no cliente.
 
 - **Render (Free — Blueprint):**
-  1. Acesse o painel do Render → **New** → **Blueprint** e conecte o repositório `https://github.com/carimbamba/apaeasu`.
-  2. O Render detectará automaticamente [`render.yaml`](./render.yaml) e [`Dockerfile`](./Dockerfile) (`plan: free`, health check `/api/v1/health`).
+  1. No painel do Render, selecione **New → Blueprint** e conecte este repositório (`main`).
+  2. O Render detectará [`render.yaml`](./render.yaml) e [`Dockerfile`](./Dockerfile) (`node:24-slim`, `plan: free`, *health check* em `/api/v1/health`).
 - **Koyeb (Free — Dockerfile):**
-  1. Crie um novo Web Service conectado ao mesmo repositório no GitHub.
-  2. Selecione **Dockerfile** como builder, porta `3001` e `APE_ACU_DB_PATH=/tmp/ape-acu.sqlite`.
+  1. Crie um **Web Service** conectado ao repositório no GitHub.
+  2. Selecione builder **Dockerfile**, porta `3001` e defina `APE_ACU_DB_PATH=/tmp/ape-acu.sqlite`.
 
-> **Variáveis opcionais:** `HOST` (padrão `0.0.0.0`), `PORT` (padrão `3001`), `CORS_ORIGIN` (padrão `*`; aceita lista separada por vírgulas), `WEB_DIST_DIR` (caminho customizado do build Web) e `APE_ACU_DB_PATH` (caminho do arquivo SQLite). Em planos gratuitos com disco efêmero, o banco SQLite volta ao estado inicial do `seed` automático quando a instância reinicia/hiberna.
+| Variável de Ambiente | Padrão | Finalidade |
+|---|---|---|
+| `HOST` | `0.0.0.0` | Interface de escuta do servidor HTTP |
+| `PORT` | `3001` | Porta HTTP (sobreposta automaticamente pelo PaaS) |
+| `APE_ACU_DB_PATH` | `apps/api/ape-acu.sqlite` (`Dockerfile`: `/tmp/ape-acu.sqlite`) | Caminho do arquivo SQLite local |
+| `CORS_ORIGIN` | `*` | Origem permitida ou lista separada por vírgulas |
+| `WEB_DIST_DIR` | `apps/mobile/dist` | Diretório do build Web estático servido pela API |
 
-> **Conta demonstrativa local:** é possível iniciar um perfil experimental direto no onboarding ou entrar na rota `/auth` com o usuário local `estudante_ceara` (senha `ceara2026`). Para reiniciar o banco SQLite local do zero, execute `npm run reset-db`.
+> **Nota sobre camadas gratuitas:** em provedores com disco efêmero, o arquivo SQLite reinicia com o *seed* automático sempre que o contêiner hiberna ou é reiniciado.
 
-## Referências Curriculares e Documentação
+---
 
-- [Especificação e Blueprint (`docs/04-spec.md`)](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/docs/04-spec.md)
-- [Curadoria Historiográfica (`docs/01b-curadoria-historia-ceara.md`)](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/docs/01b-curadoria-historia-ceara.md)
-- [Glossário Oficial (`docs/glossario-historia-ceara.json`)](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/docs/glossario-historia-ceara.json)
+## 📖 Documentação e Rigor Técnico
+
+| Documento | Conteúdo | Link |
+|---|---|---|
+| Ambiente & Ferramentas | Diagnóstico do host Node 24, `node:sqlite` e prontidão REA | [`docs/00-ambiente.md`](./docs/00-ambiente.md) |
+| Reconhecimento | Mapeamento estático de arquitetura, armazenamento e inventário de 12 áreas | [`docs/01-reconhecimento.md`](./docs/01-reconhecimento.md) |
+| Curadoria Historiográfica | Fontes primárias, controvérsias, `CLAIM LEDGER` (`CL-001`..`CL-030`) e `37` habilidades BNCC | [`docs/01b-curadoria-historia-ceara.md`](./docs/01b-curadoria-historia-ceara.md) |
+| Glossário Estruturado | Base JSON (`pt-BR`) de termos, datas `dd/mm/aaaa`, nomes próprios e códigos BNCC | [`docs/glossario-historia-ceara.json`](./docs/glossario-historia-ceara.json) |
+| Progressão & Parâmetros | Regras de XP, ofensiva, ligas, SM-2 e tabela CSV de `58` parâmetros classificados | [`docs/02-progressao.md`](./docs/02-progressao.md) · [`CSV`](./docs/02-parametros.csv) |
+| Monetização Conceitual | Economia fictícia, gatilhos, experimentos e funil de retenção/conversão | [`docs/03-monetizacao.md`](./docs/03-monetizacao.md) |
+| Especificação & Blueprint | Identidade original, DDL SQLite (`22` tabelas), `32` contratos HTTP e máquina de estados | [`docs/04-spec.md`](./docs/04-spec.md) |
+| Paridade & Auditoria E2E | Veredito final `APROVADO`, auditoria de originalidade, WCAG, segurança e E2E no navegador | [`docs/05-paridade.md`](./docs/05-paridade.md) |
+| Lições de Design | Síntese baseada estritamente nas evidências observadas sobre retenção e monetização | [`docs/06-licoes-de-design.md`](./docs/06-licoes-de-design.md) |
+| Registro de Lacunas | Itens bloqueados/não observáveis e decisões de design explícitas (`LAC-001`..`LAC-025`) | [`docs/lacunas.md`](./docs/lacunas.md) |
+
+---
+
+## 📄 Licença e Avisos
+
+- Este repositório está licenciado sob os termos de [`LICENSE`](./LICENSE).
+- Os estudos estruturais iniciais utilizaram o projeto open-source [REA (`morluto/rea`)](https://github.com/morluto/rea) sob licença MIT (`Copyright (c) 2026 morluto`).
+- **Ape-Açu** é um projeto educacional autoral e independente; todas as moedas (`SMT`), assinaturas (`Acervo`, `Acervo Família`, `Pesquisador`), anúncios e perfis sociais de liga/amigos são **100% simulados localmente**, sem cobrança real nem comunicação com serviços de terceiros.
