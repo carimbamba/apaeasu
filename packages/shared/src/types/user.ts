@@ -1,4 +1,5 @@
 import type { StageId } from './curriculum';
+import type { UserAchievementState } from './social';
 
 export type XpGoal = 10 | 20 | 30 | 50;
 
@@ -142,5 +143,6 @@ export interface UserHydrationResponse {
   streakData: StreakData;
   xpSummaries7d: XpSummaryDay[];
   experiments: Record<string, ExperimentRecord>;
+  achievements?: UserAchievementState[];
   activeBoostExpiresAt: string | null;
 }
