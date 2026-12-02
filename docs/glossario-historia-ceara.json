@@ -1,0 +1,791 @@
+{
+  "version": "1.0.0",
+  "locale": "pt-BR",
+  "scope": "História do Ceará (Piloto 3 Unidades — Educação Básica: foco EM com extensão para EF II 6º–9º)",
+  "bncc_skills": [
+    {
+      "code": "EF06HI02",
+      "stage": "EF II - 6º ano",
+      "description": "Identificar a gênese da produção do conhecimento histórico e analisar o significado das fontes que originaram determinadas formas de registro."
+    },
+    {
+      "code": "EF06HI08",
+      "stage": "EF II - 6º ano",
+      "description": "Identificar os espaços territoriais ocupados e os aportes culturais, científicos, sociais e econômicos dos astecas, maias e incas e dos povos indígenas de diversas regiões brasileiras."
+    },
+    {
+      "code": "EF07HI09",
+      "stage": "EF II - 7º ano",
+      "description": "Analisar os diferentes impactos da conquista europeia da América sobre as populações nativas e identificar as formas de resistência."
+    },
+    {
+      "code": "EF07HI10",
+      "stage": "EF II - 7º ano",
+      "description": "Analisar, com base em documentos históricos, diferentes interpretações sobre as dinâmicas das sociedades americanas no período colonial."
+    },
+    {
+      "code": "EF07HI11",
+      "stage": "EF II - 7º ano",
+      "description": "Analisar a formação histórico-geográfica do território da América portuguesa por meio de mapas históricos."
+    },
+    {
+      "code": "EF07HI12",
+      "stage": "EF II - 7º ano",
+      "description": "Identificar a distribuição territorial da população brasileira em diferentes épocas, considerando a diversidade étnico-racial e étnico-cultural (indígena, africana, europeia e asiática)."
+    },
+    {
+      "code": "EF07HI13",
+      "stage": "EF II - 7º ano",
+      "description": "Caracterizar a ação dos europeus e suas lógicas mercantis visando ao domínio no mundo atlântico."
+    },
+    {
+      "code": "EF08HI15",
+      "stage": "EF II - 8º ano",
+      "description": "Identificar e analisar o equilíbrio das forças e os sujeitos envolvidos nas disputas políticas durante o Primeiro e o Segundo Reinado."
+    },
+    {
+      "code": "EF08HI16",
+      "stage": "EF II - 8º ano",
+      "description": "Identificar, comparar e analisar a diversidade política, social e regional nas rebeliões e nos movimentos contestatórios ao poder centralizado."
+    },
+    {
+      "code": "EF08HI19",
+      "stage": "EF II - 8º ano",
+      "description": "Formular questionamentos sobre o legado da escravidão nas Américas, com base na seleção e consulta de fontes de diferentes naturezas."
+    },
+    {
+      "code": "EF08HI20",
+      "stage": "EF II - 8º ano",
+      "description": "Identificar e relacionar aspectos das estruturas sociais da atualidade com os legados da escravidão no Brasil e discutir a importância de ações afirmativas."
+    },
+    {
+      "code": "EF08HI21",
+      "stage": "EF II - 8º ano",
+      "description": "Identificar e analisar as políticas oficiais com relação ao indígena durante o Império."
+    },
+    {
+      "code": "EF08HI27",
+      "stage": "EF II - 8º ano",
+      "description": "Identificar as tensões e os significados dos discursos civilizatórios, avaliando seus impactos negativos para os povos indígenas originários e as populações negras nas Américas."
+    },
+    {
+      "code": "EF09HI01",
+      "stage": "EF II - 9º ano",
+      "description": "Descrever e contextualizar os principais aspectos sociais, culturais, econômicos e políticos da emergência da República no Brasil."
+    },
+    {
+      "code": "EF09HI05",
+      "stage": "EF II - 9º ano",
+      "description": "Identificar os processos de urbanização e modernização da sociedade brasileira e avaliar suas contradições e impactos na região em que vive."
+    },
+    {
+      "code": "EF09HI06",
+      "stage": "EF II - 9º ano",
+      "description": "Identificar e discutir o papel do trabalhismo como força política, social e cultural no Brasil, em diferentes escalas (nacional, regional, cidade, comunidade)."
+    },
+    {
+      "code": "EF09HI23",
+      "stage": "EF II - 9º ano",
+      "description": "Identificar direitos civis, políticos e sociais expressos na Constituição de 1988 e relacioná-los à noção de cidadania e ao pacto da sociedade brasileira de combate a diversas formas de preconceito, como o racismo."
+    },
+    {
+      "code": "EF09HI26",
+      "stage": "EF II - 9º ano",
+      "description": "Discutir e analisar as causas da violência contra populações marginalizadas (negros, indígenas, mulheres, homossexuais, camponeses, pobres etc.) com vistas à tomada de consciência e à construção de uma cultura de paz, empatia e respeito às pessoas."
+    },
+    {
+      "code": "EF09HI36",
+      "stage": "EF II - 9º ano",
+      "description": "Identificar e discutir as diversidades identitárias e seus significados históricos no início do século XXI, combatendo qualquer forma de preconceito e violência."
+    },
+    {
+      "code": "EM13CHS101",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar, analisar e comparar diferentes fontes e narrativas expressas em diversas linguagens, com vistas à compreensão de ideias filosóficas e de processos e eventos históricos, geográficos, políticos, econômicos, sociais, ambientais e culturais."
+    },
+    {
+      "code": "EM13CHS102",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar, analisar e discutir as circunstâncias históricas, geográficas, políticas, econômicas, sociais, ambientais e culturais da emergência de matrizes conceituais hegemônicas (etnocentrismo, evolução, modernidade etc.), comparando-as a narrativas que contemplem outros agentes e discursos."
+    },
+    {
+      "code": "EM13CHS103",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Elaborar hipóteses, selecionar evidências e compor argumentos relativos a processos políticos, econômicos, sociais, ambientais, culturais e epistemológicos, com base na sistematização de dados e informações de diversas naturezas."
+    },
+    {
+      "code": "EM13CHS104",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar objetos e vestígios da cultura material e imaterial de modo a identificar conhecimentos, valores, crenças e práticas que caracterizam a identidade e a diversidade cultural de diferentes sociedades inseridas no tempo e no espaço."
+    },
+    {
+      "code": "EM13CHS105",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar, contextualizar e criticar tipologias evolutivas e oposições dicotômicas (cidade/campo, cultura/natureza, civilizados/bárbaros, razão/emoção, material/virtual etc.), explicitando suas ambiguidades."
+    },
+    {
+      "code": "EM13CHS106",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Utilizar as linguagens cartográfica, gráfica e iconográfica, diferentes gêneros textuais e tecnologias digitais de informação e comunicação de forma crítica, significativa, reflexiva e ética nas diversas práticas sociais."
+    },
+    {
+      "code": "EM13CHS201",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar e caracterizar as dinâmicas das populações, das mercadorias e do capital nos diversos continentes, com destaque para a mobilidade e a fixação de pessoas, grupos humanos e povos."
+    },
+    {
+      "code": "EM13CHS203",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Comparar os significados de território, fronteiras e vazio (espacial, temporal e cultural) em diferentes sociedades, contextualizando e relativizando visões dualistas."
+    },
+    {
+      "code": "EM13CHS204",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Comparar e avaliar os processos de ocupação do espaço e a formação de territórios, territorialidades e fronteiras, identificando o papel de diferentes agentes e conflitos populacionais."
+    },
+    {
+      "code": "EM13CHS304",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar os impactos socioambientais decorrentes de práticas de instituições governamentais, de empresas e de indivíduos, promovendo consciência e ética socioambiental."
+    },
+    {
+      "code": "EM13CHS401",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar e analisar as relações entre sujeitos, grupos, classes sociais e sociedades com culturas distintas diante das transformações técnicas, tecnológicas e informacionais e das novas formas de trabalho."
+    },
+    {
+      "code": "EM13CHS501",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar os fundamentos da ética em diferentes culturas, tempos e espaços, identificando processos que contribuem para a formação de sujeitos éticos que valorizem liberdade, cooperação, autonomia e solidariedade."
+    },
+    {
+      "code": "EM13CHS503",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar diversas formas de violência (física, simbólica, psicológica etc.), suas principais vítimas, causas e usos políticos, sociais e culturais, avaliando mecanismos para combatê-las."
+    },
+    {
+      "code": "EM13CHS601",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar e analisar as demandas e os protagonismos políticos, sociais e culturais dos povos indígenas e das populações afrodescendentes no Brasil contemporâneo considerando a história das Américas."
+    },
+    {
+      "code": "EM13CHS602",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar e caracterizar a presença do paternalismo, do autoritarismo e do populismo na política, na sociedade e nas culturas brasileira e latino-americana."
+    },
+    {
+      "code": "EM13CHS603",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar a formação de diferentes países, povos e nações e de suas experiências políticas e de exercício da cidadania, aplicando conceitos políticos básicos."
+    },
+    {
+      "code": "EM13CHS605",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar os princípios da declaração dos Direitos Humanos, identificando progressos e entraves à concretização desses direitos nas diversas sociedades contemporâneas."
+    },
+    {
+      "code": "EM13CHS606",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar as características socioeconômicas da sociedade brasileira — com base na análise de documentos — e propor medidas para construir uma sociedade mais justa e inclusiva."
+    }
+  ],
+  "terms": [
+    {
+      "termo": "Tapuia",
+      "grafia_oficial": "Tapuia",
+      "periodo": "Séculos XVI–XVIII",
+      "definicao_concisa": "Designação genérica colonial (de origem Tupi) aplicada pelos portugueses a diversos povos indígenas não-Tupi do interior (muitos de matriz Jê e outras famílias linguísticas), frequentemente associada ao estigma da 'barbárie'.",
+      "claim_ids": ["CL-001", "CL-004", "CL-005"]
+    },
+    {
+      "termo": "Guerra dos Bárbaros",
+      "grafia_oficial": "Guerra dos Bárbaros",
+      "periodo": "c. 1650–1720",
+      "definicao_concisa": "Conjunto prolongado de conflitos armados nos sertões do Nordeste desencadeados pelo avanço da pecuária extensiva, concessão de sesmarias e expropriação de territórios indígenas.",
+      "claim_ids": ["CL-004", "CL-005"]
+    },
+    {
+      "termo": "Confederação dos Cariris",
+      "grafia_oficial": "Confederação dos Cariris",
+      "periodo": "c. 1683–1713 (historiografia clássica)",
+      "definicao_concisa": "Denominação tradicional para a resistência indígena na Guerra dos Bárbaros; relativizada pela historiografia contemporânea (Pedro Puntoni), que identifica redes fragmentadas de alianças em vez de um bloco unificado.",
+      "claim_ids": ["CL-004"]
+    },
+    {
+      "termo": "Sesmaria",
+      "grafia_oficial": "Sesmaria",
+      "periodo": "Séculos XVII–XVIII",
+      "definicao_concisa": "Lote de terra concedido pela Coroa portuguesa a colonos para exploração econômica, instrumento central da expansão pecuarista e da expropriação territorial indígena no sertão cearense.",
+      "claim_ids": ["CL-004"]
+    },
+    {
+      "termo": "Charqueadas (Oficinas de carne seca)",
+      "grafia_oficial": "Charqueadas",
+      "periodo": "Século XVIII",
+      "definicao_concisa": "Estabelecimentos coloniais litorâneos e fluviais (sobretudo em Aracati, Sobral e com articulação de Icó) destinados à salga e secagem da carne bovina para abastecimento inter-regional.",
+      "claim_ids": ["CL-006", "CL-007", "CL-008"]
+    },
+    {
+      "termo": "Etnogênese",
+      "grafia_oficial": "Etnogênese",
+      "periodo": "Séculos XX–XXI",
+      "definicao_concisa": "Processo histórico, social e político pelo qual coletividades indígenas antes silenciadas ou ocultadas rearticulam sua identidade étnica, memórias e luta territorial frente ao Estado.",
+      "claim_ids": ["CL-009", "CL-010"]
+    },
+    {
+      "termo": "Confederação do Equador",
+      "grafia_oficial": "Confederação do Equador",
+      "periodo": "1824",
+      "definicao_concisa": "Movimento revolucionário republicano e federalista contra o centralismo autoritário de D. Pedro I no Nordeste, formalizado no Ceará em 26/08/1824 e duramente reprimido pelo Império.",
+      "claim_ids": ["CL-011", "CL-012", "CL-013"]
+    },
+    {
+      "termo": "Retirantes",
+      "grafia_oficial": "Retirantes",
+      "periodo": "Séculos XIX–XX",
+      "definicao_concisa": "Populações sertanejas forçadas a migrar de suas terras durante as grandes secas (como 1877–1879, 1915 e 1932) em busca de sobrevivência e socorro público nas cidades e no litoral.",
+      "claim_ids": ["CL-014", "CL-015", "CL-023", "CL-024"]
+    },
+    {
+      "termo": "Dia dos Mil Mortos",
+      "grafia_oficial": "Dia dos Mil Mortos",
+      "periodo": "Dezembro de 1878",
+      "definicao_concisa": "Episódio símbolo do auge da crise sanitária da Grande Seca de 1877–1879 em Fortaleza, quando o número de óbitos diários por fome e epidemia de varíola superou mil pessoas.",
+      "claim_ids": ["CL-014"]
+    },
+    {
+      "termo": "Greve dos Jangadeiros",
+      "grafia_oficial": "Greve dos Jangadeiros",
+      "periodo": "1881 (marco de 30/08/1881)",
+      "definicao_concisa": "Paralisação dos trabalhadores das jangadas do porto de Fortaleza, liderada por Francisco José do Nascimento (Dragão do Mar), que bloqueou o embarque de escravizados no tráfico interprovincial.",
+      "claim_ids": ["CL-017"]
+    },
+    {
+      "termo": "Terra da Luz",
+      "grafia_oficial": "Terra da Luz",
+      "periodo": "1884–Contemporâneo",
+      "definicao_concisa": "Epíteto atribuído ao Ceará após a abolição provincial de 25/03/1884 (popularizado por José do Patrocínio); alvo de crítica historiográfica quando usado para sustentar o mito da ausência de escravidão e apagar a população negra.",
+      "claim_ids": ["CL-018", "CL-019", "CL-020"]
+    },
+    {
+      "termo": "Data Magna do Ceará",
+      "grafia_oficial": "Data Magna do Ceará",
+      "periodo": "25 de março (referência a 1884)",
+      "definicao_concisa": "Feriado estadual cearense que rememora o 25/03/1884, data da proclamação da extinção da escravidão na Província do Ceará.",
+      "claim_ids": ["CL-018", "CL-020"]
+    },
+    {
+      "termo": "Pacto dos Coronéis",
+      "grafia_oficial": "Pacto dos Coronéis",
+      "periodo": "04/10/1911",
+      "definicao_concisa": "Acordo político firmado em Juazeiro do Norte sob presidência de Padre Cícero por lideranças de municípios caririenses visando pacificação entre facções locais e coesão oligárquica.",
+      "claim_ids": ["CL-021"]
+    },
+    {
+      "termo": "Sedição de Juazeiro",
+      "grafia_oficial": "Sedição de Juazeiro",
+      "periodo": "1913–1914",
+      "definicao_concisa": "Conflito armado e político que opôs romeiros e coronéis ligados a Padre Cícero e Floro Bartolomeu ao governador Franco Rabelo, culminando na deposição deste em março de 1914.",
+      "claim_ids": ["CL-022"]
+    },
+    {
+      "termo": "Política das Salvações",
+      "grafia_oficial": "Política das Salvações",
+      "periodo": "1910–1914",
+      "definicao_concisa": "Estratégia do governo federal de Hermes da Fonseca para substituir oligarquias estaduais tradicionais por interventores ou lideranças militares, levando Marcos Franco Rabelo ao poder no Ceará em 1912.",
+      "claim_ids": ["CL-022"]
+    },
+    {
+      "termo": "Campos de Concentração das Secas",
+      "grafia_oficial": "Campos de Concentração das Secas",
+      "periodo": "1915 e 1932",
+      "definicao_concisa": "Espaços de confinamento compulsório criados pelo Estado no Ceará (Alagadiço em 1915; sete concentrações em 1932, incluindo Patu em Senador Pompeu e Buriti no Crato) para isolar retirantes e impedir sua entrada em Fortaleza.",
+      "claim_ids": ["CL-023", "CL-024", "CL-028", "CL-030"]
+    },
+    {
+      "termo": "Caldeirão de Santa Cruz do Deserto",
+      "grafia_oficial": "Caldeirão de Santa Cruz do Deserto",
+      "periodo": "1926–1937",
+      "definicao_concisa": "Comunidade camponesa autossustentável e religiosa liderada pelo Beato José Lourenço no Crato, baseada no trabalho coletivo (mutirão), invadida pela polícia em 1936 e massacrada com bombardeio aéreo em maio de 1937.",
+      "claim_ids": ["CL-025", "CL-026", "CL-027", "CL-028"]
+    },
+    {
+      "termo": "História Oral",
+      "grafia_oficial": "História Oral",
+      "periodo": "Metodologia contemporânea",
+      "definicao_concisa": "Metodologia de pesquisa histórica baseada no registro e análise crítica de testemunhos e memórias de sujeitos sociais, essencial para confrontar silêncios de arquivos policiais e estatais.",
+      "claim_ids": ["CL-027"]
+    },
+    {
+      "termo": "Divulgação Científica",
+      "grafia_oficial": "Divulgação Científica",
+      "periodo": "Contemporâneo",
+      "definicao_concisa": "Prática de democratização e comunicação pública do conhecimento histórico, arqueológico, antropológico e paleontológico produzido em universidades, museus e geoparques.",
+      "claim_ids": ["CL-028", "CL-029"]
+    },
+    {
+      "termo": "Convivência com o Semiárido",
+      "grafia_oficial": "Convivência com o Semiárido",
+      "periodo": "Contemporâneo",
+      "definicao_concisa": "Paradigma socioambiental e político que substitui a lógica emergencial e clientelista de 'combate à seca' por tecnologias sociais, gestão hídrica descentralizada e autonomia comunitária.",
+      "claim_ids": ["CL-030"]
+    }
+  ],
+  "key_dates": [
+    {
+      "data_br": "20/03/1649",
+      "evento": "Partida da frota neerlandesa de Matias Beck do Recife rumo ao Ceará em busca das supostas minas de prata.",
+      "claim_ids": ["CL-002"]
+    },
+    {
+      "data_br": "03/04/1649",
+      "evento": "Desembarque da expedição de Matias Beck na enseada do Mucuripe, antecedendo a construção do Forte Schoonenborch às margens do riacho Pajeú.",
+      "claim_ids": ["CL-002"]
+    },
+    {
+      "data_br": "1654",
+      "evento": "Expulsão dos neerlandeses e retomada do Forte Schoonenborch pelos portugueses, renomeado Fortaleza de Nossa Senhora da Assunção.",
+      "claim_ids": ["CL-003"]
+    },
+    {
+      "data_br": "1650–1720",
+      "evento": "Arco temporal principal da Guerra dos Bárbaros nos sertões nordestinos (incluindo o Ceará).",
+      "claim_ids": ["CL-004", "CL-005"]
+    },
+    {
+      "data_br": "13/04/1726",
+      "evento": "Criação oficial da Vila da Fortaleza.",
+      "claim_ids": ["CL-003"]
+    },
+    {
+      "data_br": "1777–1778",
+      "evento": "Seca severa no Ceará que dizima rebanhos e abala o ciclo das charqueadas.",
+      "claim_ids": ["CL-007"]
+    },
+    {
+      "data_br": "1790–1793",
+      "evento": "Grande seca que provoca o colapso do ciclo pioneiro das charqueadas no Ceará.",
+      "claim_ids": ["CL-007"]
+    },
+    {
+      "data_br": "26/08/1824",
+      "evento": "Sessão do Grande Conselho Provincial em Fortaleza formaliza a adesão do Ceará à Confederação do Equador (presidência de Tristão Gonçalves e secretaria do Padre Mororó).",
+      "claim_ids": ["CL-011"]
+    },
+    {
+      "data_br": "31/10/1824",
+      "evento": "Morte de Tristão Gonçalves de Alencar Araripe na fazenda Santa Rosa, às margens do rio Jaguaribe.",
+      "claim_ids": ["CL-013"]
+    },
+    {
+      "data_br": "30/04/1825",
+      "evento": "Fuzilamento do Padre Mororó no Passeio Público (Campo da Pólvora / Campo dos Mártires), em Fortaleza.",
+      "claim_ids": ["CL-013"]
+    },
+    {
+      "data_br": "1863",
+      "evento": "Relatório Provincial do Ceará declara oficialmente não existirem mais índios na província, extinguindo aldeamentos.",
+      "claim_ids": ["CL-009", "CL-010"]
+    },
+    {
+      "data_br": "1877–1879",
+      "evento": "Grande Seca do Ceará, êxodo de retirantes e grave crise sanitária.",
+      "claim_ids": ["CL-014", "CL-015"]
+    },
+    {
+      "data_br": "12/1878",
+      "evento": "Auge da mortalidade por fome e epidemia de varíola em Fortaleza, marcado pelo episódio conhecido como 'Dia dos Mil Mortos'.",
+      "claim_ids": ["CL-014"]
+    },
+    {
+      "data_br": "08/12/1880",
+      "evento": "Fundação da Sociedade Cearense Libertadora em Fortaleza.",
+      "claim_ids": ["CL-016"]
+    },
+    {
+      "data_br": "01/01/1881",
+      "evento": "Lançamento do jornal abolicionista 'O Libertador'.",
+      "claim_ids": ["CL-016"]
+    },
+    {
+      "data_br": "30/01/1881",
+      "evento": "Reunião secreta da 'Sala de Aço' da Sociedade Cearense Libertadora (compromisso de libertar escravizados por todos os meios ao alcance).",
+      "claim_ids": ["CL-016"]
+    },
+    {
+      "data_br": "30/08/1881",
+      "evento": "Greve dos jangadeiros no porto de Fortaleza liderada por Francisco José do Nascimento (Dragão do Mar), bloqueando o tráfico interprovincial de escravizados.",
+      "claim_ids": ["CL-017"]
+    },
+    {
+      "data_br": "01/01/1883",
+      "evento": "A Vila de Acarape (atual Redenção) torna-se o primeiro município brasileiro a declarar libertos todos os escravizados em seu território.",
+      "claim_ids": ["CL-018"]
+    },
+    {
+      "data_br": "25/03/1884",
+      "evento": "Proclamação solene da extinção da escravidão na Província do Ceará, na Praça Senador Castro Carreira.",
+      "claim_ids": ["CL-018", "CL-019", "CL-020"]
+    },
+    {
+      "data_br": "04/10/1911",
+      "evento": "Assinatura do Pacto dos Coronéis em Juazeiro do Norte sob presidência de Padre Cícero.",
+      "claim_ids": ["CL-021"]
+    },
+    {
+      "data_br": "1913–1914",
+      "evento": "Sedição de Juazeiro, culminando na deposição do governador Marcos Franco Rabelo em março de 1914.",
+      "claim_ids": ["CL-022"]
+    },
+    {
+      "data_br": "1915",
+      "evento": "Instalação do primeiro campo de concentração de retirantes no Ceará, no Alagadiço, em Fortaleza.",
+      "claim_ids": ["CL-023"]
+    },
+    {
+      "data_br": "1926",
+      "evento": "Fundação da comunidade do Caldeirão de Santa Cruz do Deserto no Crato pelo Beato José Lourenço.",
+      "claim_ids": ["CL-025"]
+    },
+    {
+      "data_br": "1932",
+      "evento": "Implantação de sete campos de concentração de retirantes no Ceará durante a seca (Patu, Buriti, Cariús, Ipu, Quixeramobim e Fortaleza).",
+      "claim_ids": ["CL-023", "CL-024"]
+    },
+    {
+      "data_br": "11/09/1936",
+      "evento": "Primeira invasão policial e destruição inicial do Caldeirão de Santa Cruz do Deserto sob comando do Capitão Manoel Cordeiro Neto.",
+      "claim_ids": ["CL-026"]
+    },
+    {
+      "data_br": "05/1937",
+      "evento": "Ataque militar final com tropas terrestres e bombardeio aéreo que resultou no massacre de camponeses do Caldeirão.",
+      "claim_ids": ["CL-026"]
+    },
+    {
+      "data_br": "2006",
+      "evento": "Reconhecimento do Geopark Araripe (URCA) pela Rede Global de Geoparques da UNESCO.",
+      "claim_ids": ["CL-029"]
+    }
+  ],
+  "proper_nouns": [
+    {
+      "nome": "Tremembé",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Tremembé",
+      "claim_ids": ["CL-001", "CL-010"]
+    },
+    {
+      "nome": "Potiguara",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Potiguara",
+      "claim_ids": ["CL-001", "CL-010"]
+    },
+    {
+      "nome": "Tabajara",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Tabajara",
+      "claim_ids": ["CL-001", "CL-010"]
+    },
+    {
+      "nome": "Kariri / Cariri",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Kariri (grafia histórica: Cariri)",
+      "claim_ids": ["CL-001", "CL-004", "CL-010"]
+    },
+    {
+      "nome": "Tapeba",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Tapeba",
+      "claim_ids": ["CL-010"]
+    },
+    {
+      "nome": "Pitaguary",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Pitaguary",
+      "claim_ids": ["CL-010"]
+    },
+    {
+      "nome": "Jenipapo-Kanindé",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Jenipapo-Kanindé",
+      "claim_ids": ["CL-010"]
+    },
+    {
+      "nome": "Anacé",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Anacé",
+      "claim_ids": ["CL-010"]
+    },
+    {
+      "nome": "Forte de São Sebastião",
+      "categoria": "toponimo",
+      "grafia_oficial": "Forte de São Sebastião",
+      "claim_ids": ["CL-002"]
+    },
+    {
+      "nome": "Forte Schoonenborch",
+      "categoria": "toponimo",
+      "grafia_oficial": "Forte Schoonenborch",
+      "claim_ids": ["CL-002", "CL-003"]
+    },
+    {
+      "nome": "Fortaleza de Nossa Senhora da Assunção",
+      "categoria": "toponimo",
+      "grafia_oficial": "Fortaleza de Nossa Senhora da Assunção",
+      "claim_ids": ["CL-003"]
+    },
+    {
+      "nome": "Matias Beck",
+      "categoria": "pessoa",
+      "grafia_oficial": "Matias Beck",
+      "claim_ids": ["CL-002"]
+    },
+    {
+      "nome": "Martim Soares Moreno",
+      "categoria": "pessoa",
+      "grafia_oficial": "Martim Soares Moreno",
+      "claim_ids": ["CL-002"]
+    },
+    {
+      "nome": "Pedro Puntoni",
+      "categoria": "pessoa",
+      "grafia_oficial": "Pedro Puntoni",
+      "claim_ids": ["CL-001", "CL-004", "CL-005"]
+    },
+    {
+      "nome": "Estêvão Martins Palitot",
+      "categoria": "pessoa",
+      "grafia_oficial": "Estêvão Martins Palitot",
+      "claim_ids": ["CL-001", "CL-009", "CL-010"]
+    },
+    {
+      "nome": "Aracati",
+      "categoria": "toponimo",
+      "grafia_oficial": "Aracati",
+      "claim_ids": ["CL-003", "CL-006", "CL-007"]
+    },
+    {
+      "nome": "Icó",
+      "categoria": "toponimo",
+      "grafia_oficial": "Icó",
+      "claim_ids": ["CL-003", "CL-006"]
+    },
+    {
+      "nome": "Sobral",
+      "categoria": "toponimo",
+      "grafia_oficial": "Sobral",
+      "claim_ids": ["CL-006"]
+    },
+    {
+      "nome": "Bárbara de Alencar",
+      "categoria": "pessoa",
+      "grafia_oficial": "Bárbara de Alencar",
+      "claim_ids": ["CL-012"]
+    },
+    {
+      "nome": "Tristão Gonçalves de Alencar Araripe",
+      "categoria": "pessoa",
+      "grafia_oficial": "Tristão Gonçalves de Alencar Araripe",
+      "claim_ids": ["CL-011", "CL-013"]
+    },
+    {
+      "nome": "Padre Mororó",
+      "categoria": "pessoa",
+      "grafia_oficial": "Gonçalo Inácio de Loyola Albuquerque e Melo (Padre Mororó)",
+      "claim_ids": ["CL-011", "CL-013"]
+    },
+    {
+      "nome": "Passeio Público de Fortaleza",
+      "categoria": "toponimo",
+      "grafia_oficial": "Passeio Público",
+      "claim_ids": ["CL-013"]
+    },
+    {
+      "nome": "Rodolfo Teófilo",
+      "categoria": "pessoa",
+      "grafia_oficial": "Rodolfo Teófilo",
+      "claim_ids": ["CL-014", "CL-015", "CL-022"]
+    },
+    {
+      "nome": "Sociedade Cearense Libertadora",
+      "categoria": "instituicao",
+      "grafia_oficial": "Sociedade Cearense Libertadora",
+      "claim_ids": ["CL-016", "CL-017"]
+    },
+    {
+      "nome": "O Libertador",
+      "categoria": "obra_periodico",
+      "grafia_oficial": "O Libertador",
+      "claim_ids": ["CL-016", "CL-018"]
+    },
+    {
+      "nome": "Dragão do Mar",
+      "categoria": "pessoa",
+      "grafia_oficial": "Francisco José do Nascimento (Dragão do Mar / Chico da Matilde)",
+      "claim_ids": ["CL-017"]
+    },
+    {
+      "nome": "Acarape (Redenção)",
+      "categoria": "toponimo",
+      "grafia_oficial": "Acarape (atual Redenção)",
+      "claim_ids": ["CL-018"]
+    },
+    {
+      "nome": "Manuel Sátiro de Oliveira Dias",
+      "categoria": "pessoa",
+      "grafia_oficial": "Manuel Sátiro de Oliveira Dias",
+      "claim_ids": ["CL-018"]
+    },
+    {
+      "nome": "Raimundo Girão",
+      "categoria": "pessoa",
+      "grafia_oficial": "Raimundo Girão",
+      "claim_ids": ["CL-017", "CL-019"]
+    },
+    {
+      "nome": "Pedro Alberto de Oliveira Silva",
+      "categoria": "pessoa",
+      "grafia_oficial": "Pedro Alberto de Oliveira Silva",
+      "claim_ids": ["CL-008", "CL-019"]
+    },
+    {
+      "nome": "Eurípedes Antônio Funes",
+      "categoria": "pessoa",
+      "grafia_oficial": "Eurípedes Antônio Funes",
+      "claim_ids": ["CL-008", "CL-017", "CL-019", "CL-020"]
+    },
+    {
+      "nome": "Padre Cícero Romão Batista",
+      "categoria": "pessoa",
+      "grafia_oficial": "Padre Cícero Romão Batista",
+      "claim_ids": ["CL-021", "CL-022", "CL-025"]
+    },
+    {
+      "nome": "Floro Bartolomeu da Costa",
+      "categoria": "pessoa",
+      "grafia_oficial": "Floro Bartolomeu da Costa",
+      "claim_ids": ["CL-021", "CL-022"]
+    },
+    {
+      "nome": "Marcos Franco Rabelo",
+      "categoria": "pessoa",
+      "grafia_oficial": "Marcos Franco Rabelo",
+      "claim_ids": ["CL-022"]
+    },
+    {
+      "nome": "Ralph Della Cava",
+      "categoria": "pessoa",
+      "grafia_oficial": "Ralph Della Cava",
+      "claim_ids": ["CL-021", "CL-022"]
+    },
+    {
+      "nome": "Beato José Lourenço",
+      "categoria": "pessoa",
+      "grafia_oficial": "José Lourenço da Silva (Beato José Lourenço)",
+      "claim_ids": ["CL-025", "CL-026"]
+    },
+    {
+      "nome": "Manoel Cordeiro Neto",
+      "categoria": "pessoa",
+      "grafia_oficial": "Capitão Manoel Cordeiro Neto",
+      "claim_ids": ["CL-026"]
+    },
+    {
+      "nome": "Francisco de Meneses Pimentel",
+      "categoria": "pessoa",
+      "grafia_oficial": "Francisco de Meneses Pimentel",
+      "claim_ids": ["CL-026"]
+    },
+    {
+      "nome": "Francisco Régis Lopes Ramos",
+      "categoria": "pessoa",
+      "grafia_oficial": "Francisco Régis Lopes Ramos",
+      "claim_ids": ["CL-026", "CL-027"]
+    },
+    {
+      "nome": "Domingos Sávio de Almeida Cordeiro",
+      "categoria": "pessoa",
+      "grafia_oficial": "Domingos Sávio de Almeida Cordeiro",
+      "claim_ids": ["CL-025", "CL-026", "CL-027"]
+    },
+    {
+      "nome": "Luitgarde Oliveira Cavalcante Barros",
+      "categoria": "pessoa",
+      "grafia_oficial": "Luitgarde Oliveira Cavalcante Barros",
+      "claim_ids": ["CL-025", "CL-026"]
+    },
+    {
+      "nome": "Frederico de Castro Neves",
+      "categoria": "pessoa",
+      "grafia_oficial": "Frederico de Castro Neves",
+      "claim_ids": ["CL-014", "CL-023", "CL-030"]
+    },
+    {
+      "nome": "Kênia Sousa Rios",
+      "categoria": "pessoa",
+      "grafia_oficial": "Kênia Sousa Rios",
+      "claim_ids": ["CL-023", "CL-024", "CL-030"]
+    },
+    {
+      "nome": "Campo do Patu (Senador Pompeu)",
+      "categoria": "toponimo",
+      "grafia_oficial": "Campo do Patu (Senador Pompeu)",
+      "claim_ids": ["CL-023", "CL-028"]
+    },
+    {
+      "nome": "Alagadiço",
+      "categoria": "toponimo",
+      "grafia_oficial": "Alagadiço (Fortaleza)",
+      "claim_ids": ["CL-023"]
+    },
+    {
+      "nome": "Instituto do Ceará",
+      "categoria": "instituicao",
+      "grafia_oficial": "Instituto do Ceará (Histórico, Geográfico e Antropológico)",
+      "claim_ids": ["CL-002", "CL-006", "CL-011", "CL-019"]
+    },
+    {
+      "nome": "Arquivo Público do Estado do Ceará (APEC)",
+      "categoria": "instituicao",
+      "grafia_oficial": "Arquivo Público do Estado do Ceará (APEC)",
+      "claim_ids": ["CL-009", "CL-011"]
+    },
+    {
+      "nome": "IPHAN",
+      "categoria": "instituicao",
+      "grafia_oficial": "Instituto do Patrimônio Histórico e Artístico Nacional (IPHAN)",
+      "claim_ids": ["CL-028"]
+    },
+    {
+      "nome": "Centro Dragão do Mar de Arte e Cultura (CDMAC)",
+      "categoria": "instituicao",
+      "grafia_oficial": "Centro Dragão do Mar de Arte e Cultura (CDMAC)",
+      "claim_ids": ["CL-017", "CL-028"]
+    },
+    {
+      "nome": "Museu do Ceará",
+      "categoria": "instituicao",
+      "grafia_oficial": "Museu do Ceará",
+      "claim_ids": ["CL-028"]
+    },
+    {
+      "nome": "Museu da Imagem e do Som do Ceará (MIS-CE)",
+      "categoria": "instituicao",
+      "grafia_oficial": "Museu da Imagem e do Som do Ceará (MIS-CE)",
+      "claim_ids": ["CL-028", "CL-029"]
+    },
+    {
+      "nome": "Geopark Araripe",
+      "categoria": "instituicao",
+      "grafia_oficial": "Geopark Araripe (URCA)",
+      "claim_ids": ["CL-029"]
+    },
+    {
+      "nome": "Museu de Paleontologia Plácido Cidade Nuvens",
+      "categoria": "instituicao",
+      "grafia_oficial": "Museu de Paleontologia Plácido Cidade Nuvens (Santana do Cariri)",
+      "claim_ids": ["CL-029"]
+    }
+  ]
+}
