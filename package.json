@@ -1,0 +1,30 @@
+{
+  "name": "ape-acu-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma interativa original Ape-Açu para ensino de História da Educação Básica com piloto em História do Ceará.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "build:shared": "npm --workspace=@ape-acu/shared run build",
+    "prepare": "npm run build:shared",
+    "dev:api": "npm run build:shared && node apps/api/src/server.ts",
+    "seed": "npm run build:shared && node scripts/seed.ts",
+    "reset-db": "npm run build:shared && node scripts/reset-db.ts",
+    "validate:curriculum": "npm run build:shared && node scripts/validate-curriculum.ts",
+    "typecheck": "npm run build:shared && tsc --noEmit -p apps/api/tsconfig.json && tsc --noEmit -p tests/tsconfig.json && tsc --noEmit -p scripts/tsconfig.json",
+    "test:shared": "npm run build:shared && node --test tests/shared/*.test.ts",
+    "test:api": "npm run build:shared && node --test tests/api/*.test.ts",
+    "test": "npm run build:shared && node --test tests/shared/*.test.ts tests/api/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.1.0",
+    "typescript": "^5.9.3"
+  }
+}

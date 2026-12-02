@@ -1,0 +1,29 @@
+# Ape-Açu — Plataforma Interativa de História (Educação Básica)
+
+> **Ape-Açu** (*apé-açu*, "caminho grande" em língua tupi) é uma plataforma educacional 100% autoral para o ensino de História alinhado à **BNCC**, guiada pela personagem **Jandaia** (uma jandaia-verdadeira arquivista e divulgadora científica), com moeda virtual fictícia **Sementes (`SMT`)** e backend local em **SQLite**.
+
+## Estrutura do Monorepo
+
+- [`packages/shared`](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/packages/shared) (`@ape-acu/shared`): tipos compartilhados, taxonomia curricular extensível (`EF II 6º–9º` e `EM 1ª–3ª`), curso piloto **História do Ceará** (`CL-001`..`CL-030`, `PS-01`..`PS-09`, `37` códigos BNCC), fórmulas puras (XP, ofensiva, economia/corações, ligas) e motor determinístico local dos 8 tipos de exercício.
+- [`apps/api`](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/apps/api): API mock local em Node.js 24 (`node:http` + `node:sqlite` / `DatabaseSync`), com **22 tabelas SQLite** e **32 endpoints HTTP** (`/api/v1/*`), fila offline idempotente (`Idempotency-Key`), 29 bots de liga, amigos bots, planos fictícios (`Acervo`, `Acervo Família`, `Pesquisador`) e flags configuráveis.
+- [`scripts`](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/scripts): carga idempotente (`seed.ts`), reinicialização (`reset-db.ts`) e validação curricular (`validate-curriculum.ts`).
+- [`tests`](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/tests): suíte automatizada (`node --test`) cobrindo fórmulas, corretor dos 8 tipos de exercício, máquina de estados, integridade contra `docs/glossario-historia-ceara.json`, 32 endpoints e sincronização offline.
+
+## Pré-requisitos e Execução
+
+Requer **Node.js `>= 24.0.0`** (testado com `v24.23.0` e módulo nativo `node:sqlite`).
+
+```bash
+npm install
+npm run validate:curriculum
+npm run seed
+npm run typecheck
+npm test
+npm run dev:api
+```
+
+## Referências Curriculares e Documentação
+
+- [Especificação e Blueprint (`docs/04-spec.md`)](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/docs/04-spec.md)
+- [Curadoria Historiográfica (`docs/01b-curadoria-historia-ceara.md`)](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/docs/01b-curadoria-historia-ceara.md)
+- [Glossário Oficial (`docs/glossario-historia-ceara.json`)](file:///media/vinicius/bb063824-7e88-42b0-bc82-243733efd434/ape-açu/docs/glossario-historia-ceara.json)

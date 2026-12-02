@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "leagueBots": [
+    { "botId": "bot-league-01", "displayName": "Iracema Vasconcelos", "avatarPreset": "jandaia-carnauba", "weeklyPotential": 320, "dailyTargetXp": 50, "archetype": "constante" },
+    { "botId": "bot-league-02", "displayName": "Cauã Tremembé", "avatarPreset": "litoral-jangada", "weeklyPotential": 295, "dailyTargetXp": 40, "archetype": "noturno" },
+    { "botId": "bot-league-03", "displayName": "Maria Clara Alencar", "avatarPreset": "cariri-serra", "weeklyPotential": 270, "dailyTargetXp": 35, "archetype": "arquivista" },
+    { "botId": "bot-league-04", "displayName": "José Edson Kariri", "avatarPreset": "geopark-fossil", "weeklyPotential": 250, "dailyTargetXp": 35, "archetype": "constante" },
+    { "botId": "bot-league-05", "displayName": "Letícia Barroso", "avatarPreset": "fortaleza-pajeu", "weeklyPotential": 235, "dailyTargetXp": 30, "archetype": "revisor" },
+    { "botId": "bot-league-06", "displayName": "Mateus Araripe", "avatarPreset": "geopark-fossil", "weeklyPotential": 220, "dailyTargetXp": 30, "archetype": "maratonista" },
+    { "botId": "bot-league-07", "displayName": "Ana Beatriz Pitaguary", "avatarPreset": "jandaia-carnauba", "weeklyPotential": 205, "dailyTargetXp": 30, "archetype": "constante" },
+    { "botId": "bot-league-08", "displayName": "Rafael Jaguaribe", "avatarPreset": "sertao-mandacaru", "weeklyPotential": 195, "dailyTargetXp": 25, "archetype": "matinal" },
+    { "botId": "bot-league-09", "displayName": "Camila Sobral", "avatarPreset": "sertao-mandacaru", "weeklyPotential": 185, "dailyTargetXp": 25, "archetype": "constante" },
+    { "botId": "bot-league-10", "displayName": "Lucas Redenção", "avatarPreset": "litoral-jangada", "weeklyPotential": 175, "dailyTargetXp": 25, "archetype": "leitor" },
+    { "botId": "bot-league-11", "displayName": "Fernanda Icó", "avatarPreset": "cariri-serra", "weeklyPotential": 165, "dailyTargetXp": 20, "archetype": "constante" },
+    { "botId": "bot-league-12", "displayName": "Thiago Tapeba", "avatarPreset": "jandaia-carnauba", "weeklyPotential": 155, "dailyTargetXp": 20, "archetype": "revisor" },
+    { "botId": "bot-league-13", "displayName": "Sofia Mucuripe", "avatarPreset": "litoral-jangada", "weeklyPotential": 145, "dailyTargetXp": 20, "archetype": "noturno" },
+    { "botId": "bot-league-14", "displayName": "Gabriel Quixeramobim", "avatarPreset": "sertao-mandacaru", "weeklyPotential": 135, "dailyTargetXp": 20, "archetype": "constante" },
+    { "botId": "bot-league-15", "displayName": "Beatriz Aracati", "avatarPreset": "litoral-jangada", "weeklyPotential": 128, "dailyTargetXp": 20, "archetype": "arquivista" },
+    { "botId": "bot-league-16", "displayName": "Pedro Henrique Crateús", "avatarPreset": "sertao-mandacaru", "weeklyPotential": 120, "dailyTargetXp": 15, "archetype": "casual" },
+    { "botId": "bot-league-17", "displayName": "Mariana Ibiapaba", "avatarPreset": "cariri-serra", "weeklyPotential": 112, "dailyTargetXp": 15, "archetype": "leitor" },
+    { "botId": "bot-league-18", "displayName": "Vinícius Baturité", "avatarPreset": "cariri-serra", "weeklyPotential": 105, "dailyTargetXp": 15, "archetype": "matinal" },
+    { "botId": "bot-league-19", "displayName": "Helena Camocim", "avatarPreset": "litoral-jangada", "weeklyPotential": 98, "dailyTargetXp": 15, "archetype": "casual" },
+    { "botId": "bot-league-20", "displayName": "Arthur Senador Pompeu", "avatarPreset": "sertao-mandacaru", "weeklyPotential": 90, "dailyTargetXp": 15, "archetype": "revisor" },
+    { "botId": "bot-league-21", "displayName": "Júlia Maranguape", "avatarPreset": "fortaleza-pajeu", "weeklyPotential": 84, "dailyTargetXp": 10, "archetype": "casual" },
+    { "botId": "bot-league-22", "displayName": "Daniel Iguatu", "avatarPreset": "sertao-mandacaru", "weeklyPotential": 76, "dailyTargetXp": 10, "archetype": "noturno" },
+    { "botId": "bot-league-23", "displayName": "Larissa Canindé", "avatarPreset": "sertao-mandacaru", "weeklyPotential": 68, "dailyTargetXp": 10, "archetype": "casual" },
+    { "botId": "bot-league-24", "displayName": "Bruno Aquiraz", "avatarPreset": "litoral-jangada", "weeklyPotential": 60, "dailyTargetXp": 10, "archetype": "matinal" },
+    { "botId": "bot-league-25", "displayName": "Giovanna Tauá", "avatarPreset": "sertao-mandacaru", "weeklyPotential": 52, "dailyTargetXp": 10, "archetype": "casual" },
+    { "botId": "bot-league-26", "displayName": "Eduardo Limoeiro", "avatarPreset": "fortaleza-pajeu", "weeklyPotential": 44, "dailyTargetXp": 10, "archetype": "casual" },
+    { "botId": "bot-league-27", "displayName": "Amanda Pacajus", "avatarPreset": "fortaleza-pajeu", "weeklyPotential": 36, "dailyTargetXp": 10, "archetype": "iniciante" },
+    { "botId": "bot-league-28", "displayName": "Rodrigo Russas", "avatarPreset": "sertao-mandacaru", "weeklyPotential": 28, "dailyTargetXp": 10, "archetype": "iniciante" },
+    { "botId": "bot-league-29", "displayName": "Natália Cascavel", "avatarPreset": "litoral-jangada", "weeklyPotential": 20, "dailyTargetXp": 10, "archetype": "iniciante" }
+  ],
+  "socialBots": [
+    {
+      "botId": "bot-friend-luzia",
+      "displayName": "Luzia do Crato",
+      "avatarPreset": "cariri-serra",
+      "bio": "Estudante de 2ª série do EM apaixonada por História Oral e patrimônio do Cariri.",
+      "specialty": "Unidade 3 — Caldeirão e Geopark Araripe",
+      "initialFriendsStreakDays": 6,
+      "weeklyQuestRate": 12
+    },
+    {
+      "botId": "bot-friend-raoni",
+      "displayName": "Raoni Potiguara",
+      "avatarPreset": "jandaia-carnauba",
+      "bio": "Pesquisador júnior focado em povos originários e etnogênese indígena no Ceará.",
+      "specialty": "Unidade 1 — Territorialidades Indígenas",
+      "initialFriendsStreakDays": 4,
+      "weeklyQuestRate": 10
+    },
+    {
+      "botId": "bot-friend-francisca",
+      "displayName": "Francisca Jangadeira",
+      "avatarPreset": "litoral-jangada",
+      "bio": "Explorando arquivos do Mucuripe, Pajeú e o abolicionismo popular de 1881–1884.",
+      "specialty": "Unidade 2 — Abolicionismo e Fontes",
+      "initialFriendsStreakDays": 2,
+      "weeklyQuestRate": 8
+    },
+    {
+      "botId": "bot-friend-tomas",
+      "displayName": "Tomás do Patu",
+      "avatarPreset": "sertao-mandacaru",
+      "bio": "Estudando memória das secas, imprensa de 1932 e convivência com o semiárido.",
+      "specialty": "Unidade 3 — Campos de 1915/1932",
+      "initialFriendsStreakDays": 0,
+      "weeklyQuestRate": 7
+    },
+    {
+      "botId": "bot-friend-clarice",
+      "displayName": "Clarice do Passeio",
+      "avatarPreset": "fortaleza-pajeu",
+      "bio": "Mapeando a Confederação do Equador de 1824 e os acervos do Museu do Ceará.",
+      "specialty": "Unidade 2 — Confederação do Equador",
+      "initialFriendsStreakDays": 0,
+      "weeklyQuestRate": 9
+    },
+    {
+      "botId": "bot-friend-davi",
+      "displayName": "Davi do Jaguaribe",
+      "avatarPreset": "geopark-fossil",
+      "bio": "Curioso por charqueadas coloniais de Aracati e paleontologia da Bacia do Araripe.",
+      "specialty": "Unidade 1 e Divulgação Científica",
+      "initialFriendsStreakDays": 0,
+      "weeklyQuestRate": 6
+    }
+  ]
+}

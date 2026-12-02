@@ -1,0 +1,287 @@
+{
+  "version": "1.0.0",
+  "locale": "pt-BR",
+  "stages": [
+    {
+      "stageId": "EF2_6",
+      "label": "Ensino Fundamental — 6º ano",
+      "levelGroup": "EF2",
+      "bnccPrefixes": ["EF06HI"],
+      "plannedAxes": ["HISTORIA_GERAL", "HISTORIA_REGIONAL", "HISTORIA_AMERICA_AFRICA"]
+    },
+    {
+      "stageId": "EF2_7",
+      "label": "Ensino Fundamental — 7º ano",
+      "levelGroup": "EF2",
+      "bnccPrefixes": ["EF07HI"],
+      "plannedAxes": ["HISTORIA_BRASIL", "HISTORIA_GERAL", "HISTORIA_REGIONAL"]
+    },
+    {
+      "stageId": "EF2_8",
+      "label": "Ensino Fundamental — 8º ano",
+      "levelGroup": "EF2",
+      "bnccPrefixes": ["EF08HI"],
+      "plannedAxes": ["HISTORIA_BRASIL", "HISTORIA_AMERICA_AFRICA", "HISTORIA_REGIONAL"]
+    },
+    {
+      "stageId": "EF2_9",
+      "label": "Ensino Fundamental — 9º ano",
+      "levelGroup": "EF2",
+      "bnccPrefixes": ["EF09HI"],
+      "plannedAxes": ["HISTORIA_BRASIL", "HISTORIA_GERAL", "HISTORIA_REGIONAL"]
+    },
+    {
+      "stageId": "EM_1_3",
+      "label": "Ensino Médio — 1ª à 3ª série (Foco Piloto)",
+      "levelGroup": "EM",
+      "bnccPrefixes": ["EM13CHS"],
+      "plannedAxes": ["HISTORIA_REGIONAL", "HISTORIA_BRASIL", "HISTORIA_GERAL", "HISTORIA_AMERICA_AFRICA"]
+    }
+  ],
+  "axes": [
+    {
+      "axisId": "HISTORIA_REGIONAL",
+      "label": "História Regional e Local",
+      "description": "Territorialidades locais, memória regional, fontes regionais e patrimônio."
+    },
+    {
+      "axisId": "HISTORIA_BRASIL",
+      "label": "História do Brasil",
+      "description": "Processos coloniais, imperiais e republicanos brasileiros em diálogo regional."
+    },
+    {
+      "axisId": "HISTORIA_GERAL",
+      "label": "História Geral",
+      "description": "Mundo antigo, medieval, moderno e contemporâneo na escala global."
+    },
+    {
+      "axisId": "HISTORIA_AMERICA_AFRICA",
+      "label": "História das Américas e da África",
+      "description": "Sociedades indígenas americanas, reinos africanos, diásporas e independências."
+    }
+  ],
+  "bnccSkills": [
+    {
+      "code": "EF06HI02",
+      "stage": "EF II - 6º ano",
+      "description": "Identificar a gênese da produção do conhecimento histórico e analisar o significado das fontes que originaram determinadas formas de registro."
+    },
+    {
+      "code": "EF06HI08",
+      "stage": "EF II - 6º ano",
+      "description": "Identificar os espaços territoriais ocupados e os aportes culturais, científicos, sociais e econômicos dos astecas, maias e incas e dos povos indígenas de diversas regiões brasileiras."
+    },
+    {
+      "code": "EF07HI09",
+      "stage": "EF II - 7º ano",
+      "description": "Analisar os diferentes impactos da conquista europeia da América sobre as populações nativas e identificar as formas de resistência."
+    },
+    {
+      "code": "EF07HI10",
+      "stage": "EF II - 7º ano",
+      "description": "Analisar, com base em documentos históricos, diferentes interpretações sobre as dinâmicas das sociedades americanas no período colonial."
+    },
+    {
+      "code": "EF07HI11",
+      "stage": "EF II - 7º ano",
+      "description": "Analisar a formação histórico-geográfica do território da América portuguesa por meio de mapas históricos."
+    },
+    {
+      "code": "EF07HI12",
+      "stage": "EF II - 7º ano",
+      "description": "Identificar a distribuição territorial da população brasileira em diferentes épocas, considerando a diversidade étnico-racial e étnico-cultural (indígena, africana, europeia e asiática)."
+    },
+    {
+      "code": "EF07HI13",
+      "stage": "EF II - 7º ano",
+      "description": "Caracterizar a ação dos europeus e suas lógicas mercantis visando ao domínio no mundo atlântico."
+    },
+    {
+      "code": "EF08HI15",
+      "stage": "EF II - 8º ano",
+      "description": "Identificar e analisar o equilíbrio das forças e os sujeitos envolvidos nas disputas políticas durante o Primeiro e o Segundo Reinado."
+    },
+    {
+      "code": "EF08HI16",
+      "stage": "EF II - 8º ano",
+      "description": "Identificar, comparar e analisar a diversidade política, social e regional nas rebeliões e nos movimentos contestatórios ao poder centralizado."
+    },
+    {
+      "code": "EF08HI19",
+      "stage": "EF II - 8º ano",
+      "description": "Formular questionamentos sobre o legado da escravidão nas Américas, com base na seleção e consulta de fontes de diferentes naturezas."
+    },
+    {
+      "code": "EF08HI20",
+      "stage": "EF II - 8º ano",
+      "description": "Identificar e relacionar aspectos das estruturas sociais da atualidade com os legados da escravidão no Brasil e discutir a importância de ações afirmativas."
+    },
+    {
+      "code": "EF08HI21",
+      "stage": "EF II - 8º ano",
+      "description": "Identificar e analisar as políticas oficiais com relação ao indígena durante o Império."
+    },
+    {
+      "code": "EF08HI27",
+      "stage": "EF II - 8º ano",
+      "description": "Identificar as tensões e os significados dos discursos civilizatórios, avaliando seus impactos negativos para os povos indígenas originários e as populações negras nas Américas."
+    },
+    {
+      "code": "EF09HI01",
+      "stage": "EF II - 9º ano",
+      "description": "Descrever e contextualizar os principais aspectos sociais, culturais, econômicos e políticos da emergência da República no Brasil."
+    },
+    {
+      "code": "EF09HI05",
+      "stage": "EF II - 9º ano",
+      "description": "Identificar os processos de urbanização e modernização da sociedade brasileira e avaliar suas contradições e impactos na região em que vive."
+    },
+    {
+      "code": "EF09HI06",
+      "stage": "EF II - 9º ano",
+      "description": "Identificar e discutir o papel do trabalhismo como força política, social e cultural no Brasil, em diferentes escalas (nacional, regional, cidade, comunidade)."
+    },
+    {
+      "code": "EF09HI23",
+      "stage": "EF II - 9º ano",
+      "description": "Identificar direitos civis, políticos e sociais expressos na Constituição de 1988 e relacioná-los à noção de cidadania e ao pacto da sociedade brasileira de combate a diversas formas de preconceito, como o racismo."
+    },
+    {
+      "code": "EF09HI26",
+      "stage": "EF II - 9º ano",
+      "description": "Discutir e analisar as causas da violência contra populações marginalizadas (negros, indígenas, mulheres, homossexuais, camponeses, pobres etc.) com vistas à tomada de consciência e à construção de uma cultura de paz, empatia e respeito às pessoas."
+    },
+    {
+      "code": "EF09HI36",
+      "stage": "EF II - 9º ano",
+      "description": "Identificar e discutir as diversidades identitárias e seus significados históricos no início do século XXI, combatendo qualquer forma de preconceito e violência."
+    },
+    {
+      "code": "EM13CHS101",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar, analisar e comparar diferentes fontes e narrativas expressas em diversas linguagens, com vistas à compreensão de ideias filosóficas e de processos e eventos históricos, geográficos, políticos, econômicos, sociais, ambientais e culturais."
+    },
+    {
+      "code": "EM13CHS102",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar, analisar e discutir as circunstâncias históricas, geográficas, políticas, econômicas, sociais, ambientais e culturais da emergência de matrizes conceituais hegemônicas (etnocentrismo, evolução, modernidade etc.), comparando-as a narrativas que contemplem outros agentes e discursos."
+    },
+    {
+      "code": "EM13CHS103",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Elaborar hipóteses, selecionar evidências e compor argumentos relativos a processos políticos, econômicos, sociais, ambientais, culturais e epistemológicos, com base na sistematização de dados e informações de diversas naturezas."
+    },
+    {
+      "code": "EM13CHS104",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar objetos e vestígios da cultura material e imaterial de modo a identificar conhecimentos, valores, crenças e práticas que caracterizam a identidade e a diversidade cultural de diferentes sociedades inseridas no tempo e no espaço."
+    },
+    {
+      "code": "EM13CHS105",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar, contextualizar e criticar tipologias evolutivas e oposições dicotômicas (cidade/campo, cultura/natureza, civilizados/bárbaros, razão/emoção, material/virtual etc.), explicitando suas ambiguidades."
+    },
+    {
+      "code": "EM13CHS106",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Utilizar as linguagens cartográfica, gráfica e iconográfica, diferentes gêneros textuais e tecnologias digitais de informação e comunicação de forma crítica, significativa, reflexiva e ética nas diversas práticas sociais."
+    },
+    {
+      "code": "EM13CHS201",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar e caracterizar as dinâmicas das populações, das mercadorias e do capital nos diversos continentes, com destaque para a mobilidade e a fixação de pessoas, grupos humanos e povos."
+    },
+    {
+      "code": "EM13CHS203",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Comparar os significados de território, fronteiras e vazio (espacial, temporal e cultural) em diferentes sociedades, contextualizando e relativizando visões dualistas."
+    },
+    {
+      "code": "EM13CHS204",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Comparar e avaliar os processos de ocupação do espaço e a formação de territórios, territorialidades e fronteiras, identificando o papel de diferentes agentes e conflitos populacionais."
+    },
+    {
+      "code": "EM13CHS304",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar os impactos socioambientais decorrentes de práticas de instituições governamentais, de empresas e de indivíduos, promovendo consciência e ética socioambiental."
+    },
+    {
+      "code": "EM13CHS401",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar e analisar as relações entre sujeitos, grupos, classes sociais e sociedades com culturas distintas diante das transformações técnicas, tecnológicas e informacionais e das novas formas de trabalho."
+    },
+    {
+      "code": "EM13CHS501",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar os fundamentos da ética em diferentes culturas, tempos e espaços, identificando processos que contribuem para a formação de sujeitos éticos que valorizem liberdade, cooperação, autonomia e solidariedade."
+    },
+    {
+      "code": "EM13CHS503",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar diversas formas de violência (física, simbólica, psicológica etc.), suas principais vítimas, causas e usos políticos, sociais e culturais, avaliando mecanismos para combatê-las."
+    },
+    {
+      "code": "EM13CHS601",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar e analisar as demandas e os protagonismos políticos, sociais e culturais dos povos indígenas e das populações afrodescendentes no Brasil contemporâneo considerando a história das Américas."
+    },
+    {
+      "code": "EM13CHS602",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Identificar e caracterizar a presença do paternalismo, do autoritarismo e do populismo na política, na sociedade e nas culturas brasileira e latino-americana."
+    },
+    {
+      "code": "EM13CHS603",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar a formação de diferentes países, povos e nações e de suas experiências políticas e de exercício da cidadania, aplicando conceitos políticos básicos."
+    },
+    {
+      "code": "EM13CHS605",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar os princípios da declaração dos Direitos Humanos, identificando progressos e entraves à concretização desses direitos nas diversas sociedades contemporâneas."
+    },
+    {
+      "code": "EM13CHS606",
+      "stage": "EM - 1ª a 3ª série",
+      "description": "Analisar as características socioeconômicas da sociedade brasileira — com base na análise de documentos — e propor medidas para construir uma sociedade mais justa e inclusiva."
+    }
+  ],
+  "extensibleCourseSlots": [
+    {
+      "courseId": "ceara-em-piloto",
+      "title": "História do Ceará (Piloto)",
+      "stageId": "EM_1_3",
+      "axisId": "HISTORIA_REGIONAL",
+      "status": "pilot_active"
+    },
+    {
+      "courseId": "geral-ef2-6ano",
+      "title": "Tempo Histórico, Fontes e Antiguidade (6º ano)",
+      "stageId": "EF2_6",
+      "axisId": "HISTORIA_GERAL",
+      "status": "planned_slot"
+    },
+    {
+      "courseId": "brasil-ef2-7ano",
+      "title": "Conexões Atlânticas e Colonização da América (7º ano)",
+      "stageId": "EF2_7",
+      "axisId": "HISTORIA_BRASIL",
+      "status": "planned_slot"
+    },
+    {
+      "courseId": "brasil-ef2-8ano",
+      "title": "Independências, Império e Pós-Abolição (8º ano)",
+      "stageId": "EF2_8",
+      "axisId": "HISTORIA_BRASIL",
+      "status": "planned_slot"
+    },
+    {
+      "courseId": "brasil-ef2-9ano",
+      "title": "República, Ditadura e Cidadania Contemporânea (9º ano)",
+      "stageId": "EF2_9",
+      "axisId": "HISTORIA_BRASIL",
+      "status": "planned_slot"
+    }
+  ]
+}

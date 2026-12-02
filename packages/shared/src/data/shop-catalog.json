@@ -1,0 +1,193 @@
+{
+  "version": "1.0.0",
+  "currency": "SMT",
+  "items": [
+    {
+      "itemId": "health_refill",
+      "name": "Recarga Completa de Corações",
+      "description": "Restaura imediatamente os 5 corações para continuar estudando na trilha (gratuito nas 3 primeiras sessões).",
+      "category": "hearts",
+      "basePriceSmt": 350,
+      "maxQuantity": null,
+      "durationMs": null
+    },
+    {
+      "itemId": "health_refill_reactive",
+      "name": "Recarga Emergencial de Corações",
+      "description": "Restaura os 5 corações quando sua barra chega a zero durante ou antes de uma lição.",
+      "category": "hearts",
+      "basePriceSmt": 450,
+      "maxQuantity": null,
+      "durationMs": null
+    },
+    {
+      "itemId": "health_refill_partial_1",
+      "name": "Recuperar 1 Coração",
+      "description": "Recupera 1 coração avulso para retomar sua lição.",
+      "category": "hearts",
+      "basePriceSmt": 90,
+      "maxQuantity": null,
+      "durationMs": null
+    },
+    {
+      "itemId": "health_refill_partial_2",
+      "name": "Recuperar 2 Corações",
+      "description": "Recupera 2 corações para continuar seu percurso.",
+      "category": "hearts",
+      "basePriceSmt": 180,
+      "maxQuantity": null,
+      "durationMs": null
+    },
+    {
+      "itemId": "health_refill_partial_3",
+      "name": "Recuperar 3 Corações",
+      "description": "Recupera 3 corações no saldo global.",
+      "category": "hearts",
+      "basePriceSmt": 270,
+      "maxQuantity": null,
+      "durationMs": null
+    },
+    {
+      "itemId": "health_refill_partial_4",
+      "name": "Recuperar 4 Corações",
+      "description": "Recupera 4 corações no saldo global.",
+      "category": "hearts",
+      "basePriceSmt": 360,
+      "maxQuantity": null,
+      "durationMs": null
+    },
+    {
+      "itemId": "streak_freeze",
+      "name": "Congelamento de Ofensiva",
+      "description": "Protege 1 dia sem atividade na ofensiva (estoque máximo de 2 unidades).",
+      "category": "streak",
+      "basePriceSmt": 200,
+      "maxQuantity": 2,
+      "durationMs": null
+    },
+    {
+      "itemId": "xp_boost_15",
+      "name": "Impulso de XP 2x (15 min)",
+      "description": "Dobra todo o XP conquistado por 15 minutos (900.000 ms).",
+      "category": "boost",
+      "basePriceSmt": 150,
+      "maxQuantity": null,
+      "durationMs": 900000
+    },
+    {
+      "itemId": "general_xp_boost",
+      "name": "Impulso Geral de XP 2x (30 min)",
+      "description": "Dobra todo o XP conquistado por 30 minutos (1.800.000 ms).",
+      "category": "boost",
+      "basePriceSmt": 250,
+      "maxQuantity": null,
+      "durationMs": 1800000
+    },
+    {
+      "itemId": "xp_boost_15_gift",
+      "name": "Presente de Impulso (Missão em Dupla)",
+      "description": "Envia um impulso de 15 minutos para seu parceiro bot na Missão em Dupla semanal.",
+      "category": "social",
+      "basePriceSmt": 20,
+      "maxQuantity": null,
+      "durationMs": 900000
+    },
+    {
+      "itemId": "legendary_attempt",
+      "name": "Tentativa de Desafio Lendário",
+      "description": "Libera uma tentativa no modo Lendário de um nó já concluído (gratuito para assinantes fictícios).",
+      "category": "legendary",
+      "basePriceSmt": 100,
+      "maxQuantity": null,
+      "durationMs": null
+    },
+    {
+      "itemId": "streak_repair_gems",
+      "name": "Reparo de Ofensiva com Sementes",
+      "description": "Restaura uma ofensiva perdida nos últimos 2 dias (48h) quando anterior >= 3.",
+      "category": "streak",
+      "basePriceSmt": 400,
+      "maxQuantity": null,
+      "durationMs": null
+    }
+  ],
+  "plans": [
+    {
+      "tier": "acervo",
+      "name": "Ape-Açu Acervo",
+      "tagline": "Estudo contínuo sem interrupções com Oficina de Prática completa (simulado).",
+      "monthlyMockPriceLabel": "0,00 SMT / R$ 0,00 (Simulado)",
+      "annualMockPriceLabel": "0,00 SMT / R$ 0,00 (Simulado)",
+      "maxFamilyMembers": 1,
+      "benefits": [
+        "Corações ilimitados com escudo alternável",
+        "Oficina de Prática completa (Erros, Prática Alvo, Rebobinar Unidade, Dossiê)",
+        "Sem banners de anúncios simulados",
+        "Entrada gratuita em desafios Lendários"
+      ]
+    },
+    {
+      "tier": "acervo_family",
+      "name": "Ape-Açu Acervo Família",
+      "tagline": "Compartilhe acesso simulado com até 6 perfis locais de estudo.",
+      "monthlyMockPriceLabel": "0,00 SMT / R$ 0,00 (Simulado)",
+      "annualMockPriceLabel": "0,00 SMT / R$ 0,00 (Simulado)",
+      "maxFamilyMembers": 6,
+      "benefits": [
+        "Todos os recursos do plano Acervo para até 6 membros locais",
+        "Convite familiar por código local instantâneo",
+        "Ofensiva protegida e revisão espaçada para toda a turma"
+      ]
+    },
+    {
+      "tier": "pesquisador",
+      "name": "Ape-Açu Pesquisador",
+      "tagline": "Acesso completo às notas historiográficas aprofundadas e recurso 'Por que a fonte diz isso?'.",
+      "monthlyMockPriceLabel": "0,00 SMT / R$ 0,00 (Simulado)",
+      "annualMockPriceLabel": "0,00 SMT / R$ 0,00 (Simulado)",
+      "maxFamilyMembers": 1,
+      "benefits": [
+        "Todos os benefícios do plano Acervo",
+        "Botão 'Por que a fonte diz isso?' com análise documental detalhada",
+        "Comparativo completo de controvérsias historiográficas",
+        "Dossiê integral de fontes primárias (PS-01..PS-09)"
+      ]
+    },
+    {
+      "tier": "immersive_trial",
+      "name": "Trial Imersivo (3 dias simulado)",
+      "tagline": "Degustação gratuita desbloqueada em marcos de ofensiva (7 e múltiplos de 50).",
+      "monthlyMockPriceLabel": "Gratuito por 3 dias (Simulado)",
+      "annualMockPriceLabel": "Gratuito por 3 dias (Simulado)",
+      "maxFamilyMembers": 1,
+      "benefits": [
+        "Corações ilimitados por 72 horas",
+        "Acesso temporário à Oficina de Prática",
+        "Sem anúncios simulados durante o período de degustação"
+      ]
+    },
+    {
+      "tier": "schools",
+      "name": "Modo Escola (Sem Monetização)",
+      "tagline": "Ambiente escolar gratuito com foco exclusivo em aprendizagem e BNCC.",
+      "monthlyMockPriceLabel": "Gratuito Institucional (Simulado)",
+      "annualMockPriceLabel": "Gratuito Institucional (Simulado)",
+      "maxFamilyMembers": 1,
+      "benefits": [
+        "Zero paywalls, zero anúncios simulados",
+        "Corações ilimitados para uso em sala de aula",
+        "Rastreamento completo de habilidades BNCC"
+      ]
+    }
+  ],
+  "coupons": {
+    "CEARA2026": {
+      "label": "Cupom Educacional Ceará 2026 (100% Fictício)",
+      "discountPercent": 100
+    },
+    "ESCOLA100": {
+      "label": "Cupom Rede Pública Escolar (100% Fictício)",
+      "discountPercent": 100
+    }
+  }
+}
