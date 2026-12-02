@@ -2,7 +2,7 @@
 
 <img src="./docs/media/jandaia-emblem.svg" alt="Mascote Jandaia — Ape-Açu" width="116" />
 
-# Ape-Açu
+# Appe-Açu
 
 **Plataforma interativa open-source para o ensino de História da Educação Básica alinhada à BNCC, com curso piloto autoral em História do Ceará.**
 
