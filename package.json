@@ -15,10 +15,13 @@
     "build:shared": "npm --workspace=@ape-acu/shared run build",
     "prepare": "npm run build:shared",
     "dev:api": "npm run build:shared && node apps/api/src/server.ts",
+    "dev:web": "npm --workspace=apps/mobile run web",
+    "build:web": "npm --workspace=apps/mobile run export:web",
     "seed": "npm run build:shared && node scripts/seed.ts",
     "reset-db": "npm run build:shared && node scripts/reset-db.ts",
     "validate:curriculum": "npm run build:shared && node scripts/validate-curriculum.ts",
     "typecheck": "npm run build:shared && tsc --noEmit -p apps/api/tsconfig.json && tsc --noEmit -p tests/tsconfig.json && tsc --noEmit -p scripts/tsconfig.json",
+    "typecheck:mobile": "tsc --noEmit -p apps/mobile/tsconfig.json",
     "test:shared": "npm run build:shared && node --test tests/shared/*.test.ts",
     "test:api": "npm run build:shared && node --test tests/api/*.test.ts",
     "test": "npm run build:shared && node --test tests/shared/*.test.ts tests/api/*.test.ts"
