@@ -62,11 +62,11 @@ describe('API Contract (32 endpoints), SQLite 22 tables and Idempotency-Key', ()
     await closeServer();
   });
 
-  it('has all 26 SQLite tables (22 core + 4 Iceberg/Security) and responds to all core HTTP endpoints', async () => {
+  it('has all 30 SQLite tables (22 core + 4 Iceberg/Security + 4 Fase E) and responds to all core HTTP endpoints', async () => {
     const tables = dbRef
       .prepare(`SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'`)
       .all();
-    assert.equal(tables.length, 26);
+    assert.equal(tables.length, 30);
 
     // 1. GET /api/v1/health
     const health = await api<{ ok: boolean; db: string; courseCount: number }>('GET', '/api/v1/health');

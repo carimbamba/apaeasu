@@ -9,6 +9,7 @@ export interface RouteContext {
   method: string;
   path: string;
   body: Record<string, unknown>;
+  rawBody: string;
   idempotencyKey: string | undefined;
   nowMs: number;
 }
@@ -35,7 +36,8 @@ export function getCorsHeaders(req?: IncomingMessage): Record<string, string> {
   const headers: Record<string, string> = {
     'Access-Control-Allow-Origin': allowOrigin,
     'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization, Idempotency-Key, X-CSRF-Token',
+    'Access-Control-Allow-Headers':
+      'Content-Type, Authorization, Idempotency-Key, X-CSRF-Token, X-ApeAcu-Signature',
   };
 
   if (varyOrigin) {

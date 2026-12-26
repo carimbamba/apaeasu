@@ -32,6 +32,7 @@ export * from './types/user';
 export * from './types/social';
 export * from './types/api';
 export * from './types/research';
+export * from './types/phase-e';
 
 export * from './formulas/xp';
 export * from './formulas/streak';

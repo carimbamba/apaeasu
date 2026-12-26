@@ -1,5 +1,7 @@
 import type {
+  ActivateSchoolMembershipRequest,
   AuthResponse,
+  CertificateVerificationResponse,
   CompleteSessionRequest,
   CompleteSessionResponse,
   ConfigResponse,
@@ -7,6 +9,7 @@ import type {
   CourseSummary,
   CreateSessionRequest,
   CreateSessionResponse,
+  CreateTeamRequest,
   DailyArchiveTodayResponse,
   DossierEvaluationResult,
   DossierSubmissionRequest,
@@ -16,7 +19,9 @@ import type {
   GlossaryResponse,
   HealthResponse,
   HeartsState,
+  IssueCertificateRequest,
   JandaiaVoiceMode,
+  JoinTeamRequest,
   JumpUnitResponse,
   LeaderboardCurrentResponse,
   LeagueReactionCode,
@@ -24,6 +29,7 @@ import type {
   MockCheckoutRequest,
   MockCheckoutResponse,
   NotificationsResponse,
+  OnhbTeam,
   PatchUserRequest,
   PurchaseShopItemRequest,
   PurchaseShopItemResponse,
@@ -34,6 +40,7 @@ import type {
   RemoveHeartRequest,
   ResearchDossier,
   ResearchOverviewResponse,
+  SchoolMembershipRole,
   ShopItemsResponse,
   SocialFeedResponse,
   SocialFollowRequest,
@@ -41,12 +48,14 @@ import type {
   SubscriptionPreviewResponse,
   SyncBatchRequest,
   SyncBatchResponse,
+  TeacherDashboardResponse,
   TelemetryBatchRequest,
   TrialAuthRequest,
   UserDataExportResponse,
   UserHydrationResponse,
   UserMistakeRecord,
   UserProfile,
+  VerifiableCertificate,
 } from '@ape-acu/shared';
 
 const DEFAULT_API_BASE_URL = 'http://127.0.0.1:3001';
@@ -690,5 +699,61 @@ export const apiClient = {
       body: { selectedOptionId },
       simulatedOffline,
     });
+  },
+
+  getCertificates(token: string, simulatedOffline = false): Promise<{ certificates: VerifiableCertificate[] }> {
+    return requestJson('/api/v1/certificates', { token, simulatedOffline });
+  },
+
+  issueCertificate(
+    token: string,
+    body: IssueCertificateRequest,
+    simulatedOffline = false,
+  ): Promise<{ certificate: VerifiableCertificate; created: boolean }> {
+    return requestJson('/api/v1/certificates/issue', {
+      method: 'POST',
+      token,
+      body,
+      simulatedOffline,
+    });
+  },
+
+  verifyCertificate(code: string, simulatedOffline = false): Promise<CertificateVerificationResponse> {
+    return requestJson(`/api/v1/certificates/verify/${encodeURIComponent(code)}`, {
+      simulatedOffline,
+    });
+  },
+
+  getCertificateHtmlUrl(code: string): string {
+    return `${getApiBaseUrl()}/api/v1/certificates/verify/${encodeURIComponent(code)}/html`;
+  },
+
+  getTeams(token: string, simulatedOffline = false): Promise<{ teams: OnhbTeam[] }> {
+    return requestJson('/api/v1/teams', { token, simulatedOffline });
+  },
+
+  createTeam(token: string, body: CreateTeamRequest, simulatedOffline = false): Promise<{ team: OnhbTeam }> {
+    return requestJson('/api/v1/teams', { method: 'POST', token, body, simulatedOffline });
+  },
+
+  joinTeam(token: string, body: JoinTeamRequest, simulatedOffline = false): Promise<{ team: OnhbTeam }> {
+    return requestJson('/api/v1/teams/join', { method: 'POST', token, body, simulatedOffline });
+  },
+
+  activateSchoolMembership(
+    token: string,
+    body: ActivateSchoolMembershipRequest,
+    simulatedOffline = false,
+  ): Promise<{ schoolCode: string; role: SchoolMembershipRole; verified: true; schoolsMode: true }> {
+    return requestJson('/api/v1/schools/membership', {
+      method: 'POST',
+      token,
+      body,
+      simulatedOffline,
+    });
+  },
+
+  getTeacherDashboard(token: string, simulatedOffline = false): Promise<TeacherDashboardResponse> {
+    return requestJson('/api/v1/teacher/dashboard', { token, simulatedOffline });
   },
 };

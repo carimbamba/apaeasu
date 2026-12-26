@@ -183,6 +183,35 @@ export default function ResearchScreen() {
             );
           })}
         </View>
+        <View style={styles.chipRow}>
+          <Pressable
+            onPress={() => router.push('/teams' as never)}
+            accessibilityRole="button"
+            style={[styles.voiceChip, { backgroundColor: palette.surface, borderColor: palette.researchAccent }]}
+          >
+            <Text style={{ fontSize: 12, fontWeight: '700', color: palette.researchAccent }}>
+              Equipes ONHB (3+1)
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => router.push('/certificates' as never)}
+            accessibilityRole="button"
+            style={[styles.voiceChip, { backgroundColor: palette.surface, borderColor: palette.primary }]}
+          >
+            <Text style={{ fontSize: 12, fontWeight: '700', color: palette.primaryDark }}>
+              Certificados Verificáveis
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => router.push('/teacher' as never)}
+            accessibilityRole="button"
+            style={[styles.voiceChip, { backgroundColor: palette.surface, borderColor: palette.borderStrong }]}
+          >
+            <Text style={{ fontSize: 12, fontWeight: '700', color: palette.text }}>
+              Painel Docente BNCC
+            </Text>
+          </Pressable>
+        </View>
       </View>
 
       <View style={styles.sectionBlock}>

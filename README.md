@@ -11,10 +11,10 @@
 [![Expo React Native + Web](https://img.shields.io/badge/Expo-SDK%2058%20%28Mobile%20%2B%20Web%29-0F5A3F?style=flat-square&logo=expo&logoColor=white)](https://expo.dev/)
 [![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-D96B1B?style=flat-square&logo=sqlite&logoColor=white)](https://nodejs.org/api/sqlite.html)
 [![BNCC](https://img.shields.io/badge/BNCC-37%20habilidades-7B4FA3?style=flat-square)](#proposta-pedagógica-e-mecânicas)
-[![Testes](https://img.shields.io/badge/Testes-22%2F22%20passando-167956?style=flat-square)](#execução-local)
+[![Testes](https://img.shields.io/badge/Testes-36%2F36%20passando-167956?style=flat-square)](#execução-local)
 [![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-F7B731?style=flat-square)](./LICENSE)
 
-[Em Ação](#-em-ação) · [Galeria de Telas](#-galeria-de-telas) · [Proposta Pedagógica](#-proposta-pedagógica-e-mecânicas) · [Arquitetura](#-arquitetura-e-monorepo) · [Execução Local](#-execução-local) · [Deploy Gratuito](#-deploy-gratuito-serviço-único-docker) · [Documentação](#-documentação-e-rigor-técnico)
+[Em Ação](#-em-ação) · [Galeria de Telas](#-galeria-de-telas) · [Modelo Iceberg](#-arquitetura-iceberg-conteúdo-vs-pesquisa) · [Proposta Pedagógica](#-proposta-pedagógica-e-mecânicas) · [Segurança e Fase E](#-ecossistema-institucional-certificação-e-segurança-fases-b--e) · [Arquitetura](#-arquitetura-e-monorepo) · [Execução Local](#-execução-local) · [Deploy Gratuito](#-deploy-gratuito-serviço-único-docker) · [Documentação](#-documentação-e-rigor-técnico)
 
 <br />
 
@@ -91,6 +91,31 @@ Navegação pela árvore curricular extensível (`EF II` e `EM`), Dossiê & Glos
 
 ---
 
+## 🧊 Arquitetura Iceberg: `Conteúdo` vs. `Pesquisa`
+
+A plataforma organiza o estudo de História em **dois ambientes complementares** com alternância rápida no topo (`Superfície: Conteúdo` / `Submerso: Pesquisa`):
+
+| Camada | Ambiente | Propósito | Principais Recursos |
+|---|---|---|---|
+| **Superfície** | **`Conteúdo`** | Autossuficiente para provas escolares, **BNCC**, **ENEM**, **UECE** e **IFCE**. | Filtro de foco de prova (`Todos/BNCC/ENEM/UECE/IFCE`), **Arquivo do Dia**, **Caderno de Consulta Rápida (`Ctrl+K`)**, **Salto Voluntário** entre unidades, **Capítulos-Dossiê**, nós laterais pontilhados (**Portais do Iceberg**) e revisões (`MISTAKES_REVIEW`, `UNIT_REVIEW`, `UNIT_REWIND`, `EARNBACK`) sempre com `unlimitedHearts`. |
+| **Submerso** | **`Pesquisa`** | Aprofundamento historiográfico, olimpíadas (**ONHB**) e ofício de historiador. | **Camada 1 — Caixa de Ferramentas:** 4 módulos aplicados (*Marc Bloch*, *Jacques Le Goff / Reinhart Koselleck / Carlo Ginzburg*, *Historiografia Brasileira e Cearense*, *Arlette Farge*) + guia interativo de **6 protocolos por suporte documental**. **Camada 2 — Mapa Constelar:** 6 áreas historiográficas e **7 dossiês** (`6` piloto gratuitos + `1` estendido ONHB sobre o *Caldeirão de Santa Cruz do Deserto*), todos honestamente marcados com `abstractOnly: true` quando sínteses editoriais. |
+
+### Mesa de Análise Documental (`/research/[dossierId]`)
+- **Layout adaptativo:** *split-screen* em 2 colunas no desktop/tablet e abas ágeis (`Fonte 1`, `Fonte 2`, `Caderno`) no celular.
+- **Painel de Documentos:** ficha arquivística, glossário de época ao toque e **grifo de evidências (`highlight-to-claim`)**.
+- **Caderno do Historiador (4 etapas):** crítica externa, coleta de evidências, confronto documental e parecer final avaliado por **rubrica determinística** (0–100 pts, *offline-ready*) com **pergunta socrática da Jandaia** em 3 registros gratuitos (`Escolar`, `Vestibular`, `Historiador`).
+
+---
+
+## 🏛️ Ecossistema Institucional, Certificação e Segurança (Fases B & E)
+
+- **Certificados Verificáveis (`/certificates`):** emissão validada no servidor (`content_unit`, `research_foundations`, `research_dossier`) com código público `APE-YYYY-...`, assinatura **HMAC-SHA256**, consulta pública JSON (`GET /api/v1/certificates/verify/:code`) e comprovante **A4 imprimível/PDF** (`/html`) escapado contra XSS.
+- **Equipes Cooperativas ONHB (`/teams`):** limite estrito de **3 estudantes + 1 professor orientador** por equipe, código de convite `ONHB-...` e acompanhamento coletivo de dossiês aprovados.
+- **Painel Docente BNCC (`/teacher`):** exige vínculo institucional verificado (`school_memberships`, código local de demonstração `CEARA-ESCOLA-2026`), exibindo cobertura percentual por habilidade BNCC, estatísticas de Pesquisa, equipes ONHB e certificados emitidos.
+- **Segurança, LGPD e Webhooks Assinados:** senhas com `scrypt` + salt aleatório por usuário (`timingSafeEqual`), tokens de sessão salvos como hash `SHA-256`, bloqueio de autoatribuição de `schoolsMode` via `PATCH /users/me`, proteção automática para menores (`under_12` / `teen_12_17`), endpoints LGPD (`GET /api/v1/users/me/export` e `DELETE /api/v1/users/me`), grading autoritativo server-side (`blindMode` + `POST /api/v1/sessions/:id/grade-item`), *rate limiting* deslizante (`HTTP 429`), headers de segurança HTTP e **webhooks de cobrança assinados (`X-ApeAcu-Signature` HMAC-SHA256)** com ledger idempotente e guarda `APE_ACU_ALLOW_MOCK_BILLING=false`.
+
+---
+
 ## 📚 Proposta Pedagógica e Mecânicas
 
 ### Curso Piloto Autoral — História do Ceará (Extensível à Educação Básica)
@@ -123,19 +148,19 @@ A taxonomia em [`packages/shared/src/data/taxonomy.json`](./packages/shared/src/
 
 ```mermaid
 flowchart LR
-  UI["Expo Client (React Native + Web)<br/>16 telas + 8 views + Modo Offline"] -->|"Same-origin HTTP / JSON + Idempotency-Key"| API["Node.js 24 HTTP Server<br/>32 endpoints /api/v1/* + SPA Static"]
-  API -->|"Compartilha tipos, fórmulas e corretor"| SHARED["@ape-acu/shared<br/>BNCC + Curso Piloto + SM-2 + Fórmulas"]
+  UI["Expo Client (React Native + Web)<br/>Iceberg: Conteúdo + Pesquisa + Mesa Documental<br/>Certificados + Equipes ONHB + Painel Docente"] -->|"Same-origin HTTP / JSON + Idempotency-Key"| API["Node.js 24 HTTP Server<br/>API /api/v1/* + Rate Limit + HMAC Webhooks + SPA"]
+  API -->|"Compartilha tipos, fórmulas, rubrica e corretor"| SHARED["@ape-acu/shared<br/>BNCC + Curso Piloto + Dossiês Pesquisa + SM-2"]
   UI -->|"Import direto TS"| SHARED
-  API -->|"node:sqlite (WAL + FK)"| DB["SQLite Local<br/>22 tabelas + seed idempotente"]
+  API -->|"node:sqlite (WAL + FK)"| DB["SQLite Local<br/>30 tabelas + migrações idempotentes"]
 ```
 
 | Pacote / Diretório | Responsabilidade | Link |
 |---|---|---|
-| **Shared (`@ape-acu/shared`)** | Tipos, catálogo curricular (`30` claims, `9` fontes, `37` BNCC), fórmulas puras e motor determinístico dos 8 exercícios | [`./packages/shared`](./packages/shared) |
-| **API (`@ape-acu/api`)** | Servidor HTTP nativo Node 24 (`32` endpoints REST), `22` tabelas SQLite (`node:sqlite`), bots locais, servidor estático Web SPA e CORS configurável | [`./apps/api`](./apps/api) |
-| **Mobile & Web (`@ape-acu/mobile`)** | Cliente Expo SDK 58 (React Native + Web + TypeScript) com `16` telas/rotas, ilustração SVG da Jandaia, `8` views de exercício e adaptadores offline | [`./apps/mobile`](./apps/mobile) |
+| **Shared (`@ape-acu/shared`)** | Tipos, catálogo curricular (`30` claims, `9` fontes, `37` BNCC), bundle de Pesquisa (`4` módulos, `6` suportes, `6` áreas, `7` dossiês, `7` cards do Arquivo do Dia), fórmulas puras e corretores determinísticos | [`./packages/shared`](./packages/shared) |
+| **API (`@ape-acu/api`)** | Servidor HTTP nativo Node 24 (`30` tabelas SQLite via `node:sqlite`), auth `scrypt`/SHA-256, LGPD, rate limiting, grading autoritativo, certificados HMAC, equipes ONHB, painel docente, webhooks assinados e servidor estático Web SPA | [`./apps/api`](./apps/api) |
+| **Mobile & Web (`@ape-acu/mobile`)** | Cliente Expo SDK 58 (React Native + Web + TypeScript) com `Conteúdo`, `Pesquisa`, `Mesa de Análise Documental` (`/research/[dossierId]`), `Consulta Rápida (Ctrl+K)`, `/certificates`, `/teams`, `/teacher`, SVG da Jandaia e adaptadores offline | [`./apps/mobile`](./apps/mobile) |
 | **Scripts** | Carga idempotente (`seed.ts`), reinicialização (`reset-db.ts`) e auditoria automática de integridade curricular (`validate-curriculum.ts`) | [`./scripts`](./scripts) |
-| **Testes** | `22` testes automatizados em `10` suítes (`node --test`) cobrindo fórmulas, corretor, contratos REST, `Idempotency-Key`, bots, SPA e CORS | [`./tests`](./tests) |
+| **Testes** | `36` testes automatizados em `13` suítes (`node --test`) cobrindo fórmulas, corretor, Pesquisa/Iceberg, segurança/LGPD, certificados, equipes ONHB, painel docente, webhooks HMAC, bots, SPA e CORS | [`./tests`](./tests) |
 
 ---
 
@@ -192,6 +217,12 @@ O servidor em [`apps/api/src/server.ts`](./apps/api/src/server.ts) serve automat
 | `HOST` | `0.0.0.0` | Interface de escuta do servidor HTTP |
 | `PORT` | `3001` | Porta HTTP (sobreposta automaticamente pelo PaaS) |
 | `APE_ACU_DB_PATH` | `apps/api/ape-acu.sqlite` (`Dockerfile`: `/tmp/ape-acu.sqlite`) | Caminho do arquivo SQLite local |
+| `TURSO_DATABASE_URL` / `APE_ACU_DB_URL` | *(opcional)* | Sinaliza prontidão de backend remoto (`storageReadyFor`) em `/api/v1/health` |
+| `APE_ACU_CERT_SECRET` | `ape-acu-local-cert-secret` | Segredo HMAC-SHA256 dos certificados verificáveis |
+| `APE_ACU_WEBHOOK_SECRET` | `ape-acu-dev-webhook-secret` | Segredo HMAC-SHA256 para validar `X-ApeAcu-Signature` nos webhooks de cobrança |
+| `APE_ACU_ALLOW_MOCK_BILLING` | *(ativo por padrão)* | Defina `false` em produção para bloquear `/api/v1/subscriptions/mock-checkout` |
+| `APE_ACU_SCHOOL_CODES` | `CEARA-ESCOLA-2026,ONHB-CE-2026` | Lista separada por vírgulas de códigos institucionais aceitos |
+| `APE_ACU_DISABLE_RATE_LIMIT` | *(ativo por padrão)* | Defina `1` apenas em cenários isolados de teste se precisar desativar rate limit |
 | `CORS_ORIGIN` | `*` | Origem permitida ou lista separada por vírgulas |
 | `WEB_DIST_DIR` | `apps/mobile/dist` | Diretório do build Web estático servido pela API |
 

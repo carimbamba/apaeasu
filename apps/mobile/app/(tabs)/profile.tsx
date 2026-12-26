@@ -144,6 +144,30 @@ export default function ProfileScreen() {
         >
           <Text style={[styles.actionChipText, { color: palette.gold }]}>Planos Fictícios</Text>
         </Pressable>
+        <Pressable
+          onPress={() => router.push('/certificates' as never)}
+          accessibilityRole="button"
+          accessibilityLabel="Abrir certificados verificáveis"
+          style={[styles.actionChip, { backgroundColor: palette.researchAccentSoft }]}
+        >
+          <Text style={[styles.actionChipText, { color: palette.researchAccent }]}>Certificados</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => router.push('/teams' as never)}
+          accessibilityRole="button"
+          accessibilityLabel="Abrir equipes ONHB"
+          style={[styles.actionChip, { backgroundColor: palette.primarySoft }]}
+        >
+          <Text style={[styles.actionChipText, { color: palette.primaryDark }]}>Equipes ONHB</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => router.push('/teacher' as never)}
+          accessibilityRole="button"
+          accessibilityLabel="Abrir painel docente BNCC"
+          style={[styles.actionChip, { backgroundColor: palette.surfaceMuted }]}
+        >
+          <Text style={[styles.actionChipText, { color: palette.text }]}>Painel Docente</Text>
+        </Pressable>
       </View>
 
       <View style={[styles.card, { backgroundColor: palette.surface, borderColor: palette.border }]}>

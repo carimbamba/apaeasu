@@ -366,6 +366,54 @@ CREATE TABLE IF NOT EXISTS daily_archive_progress (
   PRIMARY KEY (user_id, card_date)
 );
 
+-- 27. Certificados verificáveis (HMAC-SHA256 + comprovante A4 imprimível)
+CREATE TABLE IF NOT EXISTS verifiable_certificates (
+  id TEXT PRIMARY KEY,
+  verification_code TEXT UNIQUE NOT NULL,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  scope TEXT NOT NULL CHECK (scope IN ('content_unit','research_foundations','research_dossier')),
+  target_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  subtitle TEXT NOT NULL,
+  bncc_codes_json TEXT NOT NULL,
+  verification_hash TEXT NOT NULL,
+  metadata_json TEXT NOT NULL DEFAULT '{}',
+  issued_at TEXT NOT NULL,
+  UNIQUE (user_id, scope, target_id)
+);
+
+-- 28. Equipes cooperativas ONHB (3 estudantes + 1 orientador)
+CREATE TABLE IF NOT EXISTS onhb_teams (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  invite_code TEXT UNIQUE NOT NULL,
+  school_name TEXT,
+  created_by_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  collective_target INTEGER NOT NULL DEFAULT 6,
+  created_at TEXT NOT NULL
+);
+
+-- 29. Membros das equipes ONHB
+CREATE TABLE IF NOT EXISTS onhb_team_members (
+  team_id TEXT NOT NULL REFERENCES onhb_teams(id) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  role TEXT NOT NULL CHECK (role IN ('student','advisor')),
+  joined_at TEXT NOT NULL,
+  PRIMARY KEY (team_id, user_id)
+);
+
+-- 30. Ledger imutável de webhooks assinados de monetização
+CREATE TABLE IF NOT EXISTS billing_webhook_ledger (
+  event_id TEXT PRIMARY KEY,
+  provider TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  user_id TEXT NOT NULL,
+  tier TEXT,
+  payload_json TEXT NOT NULL,
+  signature_verified INTEGER NOT NULL DEFAULT 1,
+  processed_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_nodes_course_order ON curriculum_nodes(course_id, section_order, unit_index, level_index);
 CREATE INDEX IF NOT EXISTS idx_mistakes_user_open ON user_mistakes(user_id, resolved, expires_at);
 CREATE INDEX IF NOT EXISTS idx_xp_user_date ON xp_summaries(user_id, summary_date);

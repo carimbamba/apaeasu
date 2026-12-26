@@ -4,6 +4,7 @@ import { handleAuthRoutes } from './routes/auth-routes.ts';
 import { handleEconomyRoutes } from './routes/economy-routes.ts';
 import { handleEngagementRoutes } from './routes/engagement-routes.ts';
 import { handleLearningRoutes } from './routes/learning-routes.ts';
+import { handlePhaseERoutes } from './routes/phase-e-routes.ts';
 import { handleResearchRoutes } from './routes/research-routes.ts';
 import { getCorsHeaders, sendJson, type RouteContext } from './routes/route-utils.ts';
 import { handleSystemRoutes } from './routes/system-routes.ts';
@@ -11,16 +12,21 @@ import { HttpError } from './services/errors.ts';
 import { createRateLimiter, type RateLimitGroup } from './services/rate-limit.ts';
 import { hasStaticWebBuild, tryServeStaticWeb } from './static-web.ts';
 
-async function parseJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
+async function parseJsonBodyWithRaw(
+  req: IncomingMessage,
+): Promise<{ body: Record<string, unknown>; rawBody: string }> {
   const chunks: Buffer[] = [];
   for await (const chunk of req) {
     chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
   }
-  const raw = Buffer.concat(chunks).toString('utf8').trim();
-  if (!raw) return {};
+  const rawBody = Buffer.concat(chunks).toString('utf8');
+  const trimmed = rawBody.trim();
+  if (!trimmed) return { body: {}, rawBody };
   try {
-    const parsed = JSON.parse(raw);
-    return typeof parsed === 'object' && parsed !== null ? (parsed as Record<string, unknown>) : {};
+    const parsed = JSON.parse(trimmed);
+    const body =
+      typeof parsed === 'object' && parsed !== null ? (parsed as Record<string, unknown>) : {};
+    return { body, rawBody };
   } catch {
     throw new HttpError(400, 'INVALID_JSON', 'Corpo JSON inválido.');
   }
@@ -70,10 +76,10 @@ export function createRequestHandler(
         }
       }
 
-      const body =
+      const { body, rawBody } =
         method === 'POST' || method === 'PUT' || method === 'PATCH'
-          ? await parseJsonBody(req)
-          : {};
+          ? await parseJsonBodyWithRaw(req)
+          : { body: {}, rawBody: '' };
 
       const headerKey = req.headers['idempotency-key'];
       const idempotencyKey = Array.isArray(headerKey) ? headerKey[0] : headerKey;
@@ -86,6 +92,7 @@ export function createRequestHandler(
         method,
         path,
         body,
+        rawBody,
         idempotencyKey,
         nowMs,
       };
@@ -95,6 +102,7 @@ export function createRequestHandler(
         handleAuthRoutes(ctx) ||
         handleLearningRoutes(ctx) ||
         handleResearchRoutes(ctx) ||
+        handlePhaseERoutes(ctx) ||
         handleEconomyRoutes(ctx) ||
         handleEngagementRoutes(ctx);
 

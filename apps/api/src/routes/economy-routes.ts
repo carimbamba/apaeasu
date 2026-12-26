@@ -12,7 +12,7 @@ import {
   previewSubscription,
   purchaseShopItem,
 } from '../services/economy-service.ts';
-import { executeIdempotent } from '../services/errors.ts';
+import { executeIdempotent, HttpError } from '../services/errors.ts';
 import { sendJson, type RouteContext } from './route-utils.ts';
 
 export function handleEconomyRoutes(ctx: RouteContext): boolean {
@@ -50,6 +50,13 @@ export function handleEconomyRoutes(ctx: RouteContext): boolean {
 
   // 20. POST /api/v1/subscriptions/mock-checkout
   if (method === 'POST' && path === '/api/v1/subscriptions/mock-checkout') {
+    if (process.env.APE_ACU_ALLOW_MOCK_BILLING === 'false') {
+      throw new HttpError(
+        403,
+        'MOCK_BILLING_DISABLED',
+        'Checkout simulado desativado em produção. Utilize o webhook assinado de cobrança.',
+      );
+    }
     const auth = requireBearer(db, req.headers.authorization, nowMs);
     const idRes = executeIdempotent(db, auth.userId, idempotencyKey, 'mock-checkout', 201, () =>
       mockCheckoutSubscription(db, auth.userId, body as unknown as MockCheckoutRequest, nowMs),
