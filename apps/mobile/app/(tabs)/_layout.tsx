@@ -29,8 +29,15 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="learn"
         options={{
-          title: 'Trilha',
+          title: 'Conteúdo',
           tabBarIcon: ({ color }) => <AppIcon name="compass" size={21} color={resolveColor(color)} />,
+        }}
+      />
+      <Tabs.Screen
+        name="research"
+        options={{
+          title: 'Pesquisa',
+          tabBarIcon: ({ color }) => <AppIcon name="layers" size={21} color={resolveColor(color)} />,
         }}
       />
       <Tabs.Screen
@@ -50,6 +57,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="quests"
         options={{
+          href: null,
           title: 'Missões',
           tabBarIcon: ({ color }) => <AppIcon name="target" size={21} color={resolveColor(color)} />,
         }}

@@ -9,6 +9,8 @@ interface PathTreeProps {
   nodes: PathNodeWithProgress[];
   onSelectNode: (node: PathNodeWithProgress) => void;
   onStartLegendary: (node: PathNodeWithProgress) => void;
+  onOpenPortal?: (dossierId: string) => void;
+  onJumpToUnit?: (unitIndex: number) => void;
 }
 
 const NODE_TYPE_LABEL: Record<PathNodeWithProgress['nodeType'], string> = {
@@ -44,6 +46,8 @@ export const PathTree: React.FC<PathTreeProps> = ({
   nodes,
   onSelectNode,
   onStartLegendary,
+  onOpenPortal,
+  onJumpToUnit,
 }) => {
   const { palette } = useAppStore();
 
@@ -101,6 +105,18 @@ export const PathTree: React.FC<PathTreeProps> = ({
                   {group.section.description}
                 </Text>
               ) : null}
+              {onJumpToUnit && group.nodes.every((n) => n.state === 'locked' || n.state === 'unit_test') && (
+                <Pressable
+                  onPress={() => onJumpToUnit(unitIndex)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Pular voluntariamente para a Unidade ${unitIndex}`}
+                  style={[styles.jumpBtn, { backgroundColor: palette.surface }]}
+                >
+                  <Text style={[styles.jumpBtnText, { color: palette.primaryDark }]}>
+                    Salto voluntário: começar Unidade {unitIndex} →
+                  </Text>
+                </Pressable>
+              )}
             </View>
 
             <View style={styles.nodesTrack}>
@@ -192,6 +208,7 @@ export const PathTree: React.FC<PathTreeProps> = ({
                       <View style={styles.nodeMetaRow}>
                         <Text style={[styles.nodeType, { color: palette.primary }]}>
                           {NODE_TYPE_LABEL[node.nodeType]}
+                          {node.isCapstoneDossier ? ' • Capítulo-Dossiê' : ''}
                         </Text>
                         <Text style={[styles.nodeSessions, { color: palette.textMuted }]}>
                           {node.nodeType === 'chest'
@@ -203,8 +220,30 @@ export const PathTree: React.FC<PathTreeProps> = ({
                       {node.bnccCodes.length > 0 && (
                         <Text style={[styles.nodeBncc, { color: palette.textMuted }]}>
                           BNCC: {node.bnccCodes.slice(0, 3).join(', ')}
-                          {node.claimIds.length > 0 ? ` • ${node.claimIds.join(', ')}` : ''}
+                          {node.examTags?.length ? ` • ${node.examTags.join('/')}` : ''}
                         </Text>
+                      )}
+
+                      {node.icebergPortal && onOpenPortal && (
+                        <Pressable
+                          onPress={() => onOpenPortal(node.icebergPortal!.dossierId)}
+                          accessibilityRole="button"
+                          accessibilityLabel={`Abrir portal de pesquisa ${node.icebergPortal.label}`}
+                          style={[
+                            styles.portalCard,
+                            {
+                              backgroundColor: palette.researchAccentSoft,
+                              borderColor: palette.researchAccent,
+                            },
+                          ]}
+                        >
+                          <Text style={[styles.portalTitle, { color: palette.researchAccent }]}>
+                            ↓ {node.icebergPortal.label}
+                          </Text>
+                          <Text style={[styles.portalText, { color: palette.textSecondary }]}>
+                            {node.icebergPortal.questionTeaser}
+                          </Text>
+                        </Pressable>
                       )}
 
                       {isPassed && node.nodeType !== 'chest' && (
@@ -350,5 +389,33 @@ const styles = StyleSheet.create({
   miniBtnText: {
     fontSize: 12,
     fontWeight: '700',
+  },
+  jumpBtn: {
+    marginTop: 8,
+    alignSelf: 'flex-start',
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  jumpBtnText: {
+    fontSize: 12,
+    fontWeight: '800',
+  },
+  portalCard: {
+    marginTop: 6,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    gap: 2,
+  },
+  portalTitle: {
+    fontSize: 11,
+    fontWeight: '800',
+  },
+  portalText: {
+    fontSize: 11,
+    lineHeight: 15,
   },
 });

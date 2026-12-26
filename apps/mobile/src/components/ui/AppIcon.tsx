@@ -23,7 +23,11 @@ export type AppIconName =
   | 'online'
   | 'arrow-up'
   | 'arrow-down'
-  | 'sparkles';
+  | 'sparkles'
+  | 'search'
+  | 'layers'
+  | 'archive'
+  | 'jump';
 
 interface AppIconProps {
   name: AppIconName;
@@ -222,6 +226,36 @@ export const AppIcon: React.FC<AppIconProps> = ({ name, size = 20, color = '#1B2
       return (
         <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
           <Path d="M12 3L13.8 8.2L19 10L13.8 11.8L12 17L10.2 11.8L5 10L10.2 8.2L12 3Z" fill={color} />
+        </Svg>
+      );
+    case 'search':
+      return (
+        <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+          <Circle cx="11" cy="11" r="6.5" stroke={color} strokeWidth={2.2} />
+          <Path d="M16 16L20.5 20.5" stroke={color} strokeWidth={2.2} strokeLinecap="round" />
+        </Svg>
+      );
+    case 'layers':
+      return (
+        <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+          <Polygon points="12,3 3,8 12,13 21,8" fill={color} />
+          <Path d="M3 13L12 18L21 13" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+          <Path d="M3 17.5L12 22L21 17.5" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        </Svg>
+      );
+    case 'archive':
+      return (
+        <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+          <Rect x="3" y="4" width="18" height="4.5" rx="1.2" fill={color} />
+          <Path d="M5 9H19V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V9Z" stroke={color} strokeWidth={2} />
+          <Path d="M9.5 13H14.5" stroke={color} strokeWidth={2} strokeLinecap="round" />
+        </Svg>
+      );
+    case 'jump':
+      return (
+        <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+          <Path d="M4 16C7 8 13 6 18 10" stroke={color} strokeWidth={2.2} strokeLinecap="round" />
+          <Path d="M14 6.5L18.5 10.2L14 13.5" stroke={color} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
         </Svg>
       );
   }

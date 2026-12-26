@@ -20,7 +20,13 @@
         "Geopark Araripe (URCA)",
         "Museu de Paleontologia Plácido Cidade Nuvens"
       ],
-      "supportedStages": ["EF2_6", "EF2_7", "EF2_8", "EF2_9", "EM_1_3"]
+      "supportedStages": [
+        "EF2_6",
+        "EF2_7",
+        "EF2_8",
+        "EF2_9",
+        "EM_1_3"
+      ]
     }
   },
   "sections": [
@@ -29,54 +35,619 @@
       "order": 1,
       "title": "Seção 1 — Raízes Indígenas e o Ceará Colonial",
       "description": "Territorialidades originárias, disputas atlânticas, Guerra dos Bárbaros, charqueadas e etnogênese.",
-      "unitIndexes": [1]
+      "unitIndexes": [
+        1
+      ]
     },
     {
       "code": "EXPLORER",
       "order": 2,
       "title": "Seção 2 — Império, Secas e Abolicionismo",
       "description": "Confederação do Equador (1824), Grande Seca (1877–1879), abolicionismo (1880–1884) e crítica ao mito da Terra da Luz.",
-      "unitIndexes": [2]
+      "unitIndexes": [
+        2
+      ]
     },
     {
       "code": "CONSOLIDATION",
       "order": 3,
       "title": "Seção 3 — República, Confinamentos, Caldeirão e Patrimônio",
       "description": "Coronelismo e Sedição de Juazeiro, Campos de Concentração (1915/1932), Caldeirão (1926–1937) e divulgação científica.",
-      "unitIndexes": [3]
+      "unitIndexes": [
+        3
+      ]
     }
   ],
   "claims": [
-    { "id": "CL-001", "unitIndex": 1, "statement": "O território hoje denominado Ceará era ocupado, antes da invasão europeia, por uma pluralidade de povos indígenas (Potiguara, Tabajara, Tremembé, Kariri/Cariri e grupos classificados colonialmente como 'Tapuia'/Jê), com territorialidades e culturas próprias.", "bnccCodes": ["EM13CHS104", "EF06HI08"], "sourceIds": ["SRC-01", "SRC-05"], "controversySummary": "Crítica ao rótulo colonial homogêneo 'Tapuia' (oposto a 'Tupi aliados').", "strength": "ALTA", "abstractOnly": false, "singleSource": false, "flags": [] },
-    { "id": "CL-002", "unitIndex": 1, "statement": "A expedição neerlandesa de Matias Beck (WIC), em março–abril de 1649, desembarcou no Mucuripe em busca de minas de prata e iniciou o Forte Schoonenborch às margens do riacho Pajeú, negociando com lideranças indígenas aliadas como Francisco Cayaba e João Gonçalves.", "bnccCodes": ["EM13CHS101", "EF07HI10"], "sourceIds": ["SRC-02"], "controversySummary": "Debate memorialístico sobre a 'fundação' de Fortaleza entre 1603/1612 (Barra do Ceará) e o eixo 1649–1654–1726 (Pajeú).", "strength": "SINGLE-SOURCE", "abstractOnly": true, "singleSource": true, "flags": ["SINGLE-SOURCE", "ABSTRACT-ONLY"] },
-    { "id": "CL-003", "unitIndex": 1, "statement": "Com a expulsão dos neerlandeses em 1654, o Forte Schoonenborch foi retomado por portugueses e renomeado Fortaleza de Nossa Senhora da Assunção, originando a Vila da Fortaleza em 13/04/1726.", "bnccCodes": ["EM13CHS204", "EF07HI11"], "sourceIds": ["SRC-22"], "controversySummary": "Tensão entre narrativa lusocêntrica da reconquista militar e lenta consolidação urbana frente a Aquiraz, Icó e Aracati.", "strength": "SINGLE-SOURCE", "abstractOnly": true, "singleSource": true, "flags": ["SINGLE-SOURCE", "ABSTRACT-ONLY"] },
-    { "id": "CL-004", "unitIndex": 1, "statement": "A 'Guerra dos Bárbaros' (c. 1650–1720) foi um conflito prolongado causado pela expansão da pecuária extensiva, sesmarias e expropriação de terras indígenas nos sertões do Nordeste.", "bnccCodes": ["EM13CHS203", "EF07HI09"], "sourceIds": ["SRC-03"], "controversySummary": "Pedro Puntoni (2002) refuta a ideia clássica de uma 'Confederação dos Cariris' centralizada, mostrando redes fragmentadas de alianças e conflitos.", "strength": "SINGLE-SOURCE", "abstractOnly": true, "singleSource": true, "flags": ["SINGLE-SOURCE", "ABSTRACT-ONLY"] },
-    { "id": "CL-005", "unitIndex": 1, "statement": "Análise crítica da dicotomia colonial 'civilização vs. barbárie' usada na Guerra dos Bárbaros para legitimar escravização, 'guerra justa' e desapropriação territorial indígena.", "bnccCodes": ["EM13CHS105", "EF07HI10"], "sourceIds": ["SRC-01", "SRC-03"], "controversySummary": "Contraste entre crônicas oitocentistas que naturalizavam a 'pacificação' e a nova história indígena.", "strength": "ALTA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-006", "unitIndex": 1, "statement": "No século XVIII, a Capitania do 'Siará Grande' desenvolveu economia integrada pela pecuária e pelas oficinas de carne seca (charqueadas) em Aracati, Sobral e Icó, articulada ao complexo açucareiro e atlântico.", "bnccCodes": ["EM13CHS201", "EF07HI13"], "sourceIds": ["SRC-06"], "controversySummary": "Superação da tese de capitania 'isolada' pela historiografia econômica recente.", "strength": "SINGLE-SOURCE", "abstractOnly": true, "singleSource": true, "flags": ["SINGLE-SOURCE", "ABSTRACT-ONLY"] },
-    { "id": "CL-007", "unitIndex": 1, "statement": "As secas de 1777–1778 e 1790–1793 dizimaram os rebanhos cearenses e provocaram o colapso do ciclo pioneiro das charqueadas, impulsionando a transferência de empresários e técnicas para o Rio Grande do Sul (como José Pinto Martins em Pelotas).", "bnccCodes": ["EM13CHS304", "EF07HI13"], "sourceIds": ["SRC-06"], "controversySummary": "Combinação de choque climático extremo com concorrência do charque platino e gaúcho.", "strength": "SINGLE-SOURCE", "abstractOnly": true, "singleSource": true, "flags": ["SINGLE-SOURCE", "ABSTRACT-ONLY"] },
-    { "id": "CL-008", "unitIndex": 1, "statement": "A presença africana e afrodescendente escravizada no Ceará colonial existiu desde a ocupação pastoril, urbana e das charqueadas, refutando a tese de território exclusivamente 'branco e mestiço'.", "bnccCodes": ["EM13CHS401", "EF07HI12"], "sourceIds": ["SRC-13", "SRC-14"], "controversySummary": "Inventários e cartórios (Pedro Alberto Silva; Eurípedes Funes) refutam a dedução tradicional de ausência de trabalho escravizado na pecuária.", "strength": "ALTA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-009", "unitIndex": 1, "statement": "O Relatório Provincial de 1863 declarou oficialmente a inexistência de indígenas no Ceará para extinguir aldeamentos e converter terras coletivas em devolutas, alimentando o mito do 'Ceará sem índios'.", "bnccCodes": ["EM13CHS102", "EF08HI21"], "sourceIds": ["SRC-04", "SRC-05"], "controversySummary": "Confronto entre o discurso estatal de 'assimilação/desaparecimento' e a antropologia histórica sobre ocultamento identitário.", "strength": "ALTA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-010", "unitIndex": 1, "statement": "Relação entre o apagamento jurídico de 1863 e os processos contemporâneos de etnogênese e demarcação territorial indígena no Ceará (Tremembé, Tapeba, Pitaguary, Jenipapo-Kanindé, Anacé, Potiguara, Tabajara, Kariri) desde 1970–1980.", "bnccCodes": ["EM13CHS601", "EF09HI36"], "sourceIds": ["SRC-01", "SRC-05"], "controversySummary": "Crítica antropológica ao critério racialista estático ('índio puro') usado contra retomadas territoriais.", "strength": "ALTA", "abstractOnly": false, "singleSource": false, "flags": [] },
-    { "id": "CL-011", "unitIndex": 2, "statement": "Em 26/08/1824, o Grande Conselho em Fortaleza — presidido por Tristão Gonçalves de Alencar Araripe e secretariado pelo Padre Mororó — formalizou a adesão republicana e federalista do Ceará à Confederação do Equador.", "bnccCodes": ["EM13CHS603", "EF08HI16"], "sourceIds": ["SRC-07", "SRC-23"], "controversySummary": "Leituras críticas apontam disputas oligárquicas Cariri vs. capital e limites da cidadania e abolicionismo no projeto confederado.", "strength": "ALTA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-012", "unitIndex": 2, "statement": "Bárbara de Alencar (1760–1832) atuou politicamente na articulação republicana de 1817 e 1824 no Cariri e sofreu prisão política, demandando leitura crítica de gênero além da exaltação monumental isolada.", "bnccCodes": ["EM13CHS102", "EF08HI15"], "sourceIds": ["SRC-23"], "controversySummary": "Tensão entre mito da 'heroína excepcional' e análise das redes familiares e restrições à participação feminina no Império.", "strength": "SINGLE-SOURCE", "abstractOnly": true, "singleSource": true, "flags": ["SINGLE-SOURCE", "ABSTRACT-ONLY"] },
-    { "id": "CL-013", "unitIndex": 2, "statement": "A repressão imperial resultou na morte de Tristão Gonçalves em 31/10/1824 (fazenda Santa Rosa, Rio Jaguaribe) e no fuzilamento de líderes como o Padre Mororó em 30/04/1825 no Passeio Público de Fortaleza.", "bnccCodes": ["EM13CHS503", "EF08HI16"], "sourceIds": ["SRC-23"], "controversySummary": "Violência exemplar do Primeiro Reinado e construção ambígua do Passeio Público como lugar de memória.", "strength": "SINGLE-SOURCE", "abstractOnly": true, "singleSource": true, "flags": ["SINGLE-SOURCE", "ABSTRACT-ONLY"] },
-    { "id": "CL-014", "unitIndex": 2, "statement": "A Grande Seca de 1877–1879 provocou o êxodo de centenas de milhares de retirantes e uma grave epidemia de varíola em Fortaleza, culminando no 'Dia dos Mil Mortos' em dezembro de 1878.", "bnccCodes": ["EM13CHS201", "EF08HI15"], "sourceIds": ["SRC-08", "SRC-09", "SRC-24"], "controversySummary": "Divergência entre crônicas sobre 8 ou 10/12/1878 e superação da leitura puramente climática ao apontar falhas político-administrativas.", "strength": "ALTA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-015", "unitIndex": 2, "statement": "Rodolfo Teófilo (História da Secca do Ceará) denunciou a 'habitual incúria' governamental, a falta de prevenção e os desvios nos socorros públicos durante a Grande Seca de 1877–1879.", "bnccCodes": ["EM13CHS304", "EF08HI15"], "sourceIds": ["SRC-08"], "controversySummary": "Leitura situada do lugar social de Rodolfo Teófilo entre crítica política/sanitária e visões naturalistas oitocentistas.", "strength": "SINGLE-SOURCE", "abstractOnly": true, "singleSource": true, "flags": ["SINGLE-SOURCE", "ABSTRACT-ONLY"] },
-    { "id": "CL-016", "unitIndex": 2, "statement": "O abolicionismo cearense articulou ações legais e extralegais por meio da Sociedade Cearense Libertadora (08/12/1880; 'Sala de Aço' em 30/01/1881) e do jornal O Libertador (01/01/1881), prometendo libertar escravizados 'por todos os meios ao seu alcance'.", "bnccCodes": ["EM13CHS101", "EF08HI19"], "sourceIds": ["SRC-10", "SRC-11"], "controversySummary": "Convivência interna entre alas radicais de ação direta/fugas assistidas e alas moderadas/emancipacionistas.", "strength": "ALTA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-017", "unitIndex": 2, "statement": "Em 30/08/1881, a greve dos jangadeiros no porto de Fortaleza, liderada por Francisco José do Nascimento (Chico da Matilde / Dragão do Mar), bloqueou o embarque de escravizados no tráfico interprovincial.", "bnccCodes": ["EM13CHS401", "EF08HI20"], "sourceIds": ["SRC-11", "SRC-14"], "controversySummary": "História Social (Funes) destaca a autonomia dos trabalhadores do mar contra a subordinação exclusiva às elites bacharéis (Girão).", "strength": "ALTA", "abstractOnly": false, "singleSource": false, "flags": [] },
-    { "id": "CL-018", "unitIndex": 2, "statement": "A Vila de Acarape (atual Redenção) declarou libertos seus escravizados em 01/01/1883, antecedendo a proclamação solene da abolição provincial do Ceará em 25/03/1884 sob governo de Manuel Sátiro de Oliveira Dias.", "bnccCodes": ["EM13CHS605", "EF08HI19"], "sourceIds": ["SRC-11", "SRC-12"], "controversySummary": "Distinção jurídica: não foi lei imperial nacional, mas combinação de fundo de emancipação, manumissões coletivas, pressão abolicionista e esgotamento do plantel.", "strength": "ALTA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-019", "unitIndex": 2, "statement": "Controvérsia historiográfica central: Raimundo Girão exaltou o epíteto 'Terra da Luz' minimizando a escravidão no Ceará, enquanto Pedro Alberto Silva (inventários) e Eurípedes Funes (História Social) comprovam escravidão estrutural e o apagamento da população negra.", "bnccCodes": ["EM13CHS102", "EF08HI27"], "sourceIds": ["SRC-12", "SRC-13", "SRC-14"], "controversySummary": "Confronto entre três matrizes: tradicional/laudatória (Girão), empírico-arquivística (Silva) e História Social crítica (Funes).", "strength": "ALTA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-020", "unitIndex": 2, "statement": "Limites do pós-abolição após 25/03/1884: ausência de reparação, acesso à terra e cidadania plena manteve populações negras e libertas em exclusão precária na transição para a República.", "bnccCodes": ["EM13CHS601", "EF08HI20"], "sourceIds": ["SRC-01", "SRC-14"], "controversySummary": "Contraponto entre celebração cívica da Data Magna (25/03) e crítica ao racismo estrutural.", "strength": "ALTA", "abstractOnly": false, "singleSource": false, "flags": [] },
-    { "id": "CL-021", "unitIndex": 3, "statement": "Em 04/10/1911, lideranças políticas firmaram em Juazeiro o Pacto dos Coronéis sob presidência do Padre Cícero Romão Batista e articulação de Floro Bartolomeu para contenção de conflitos armados e coesão oligárquica.", "bnccCodes": ["EM13CHS602", "EF09HI01"], "sourceIds": ["SRC-15", "SRC-16"], "controversySummary": "Texto integral cartorário ausente online (ABSTRACT-ONLY); debate sobre autonomia ou subordinação de Padre Cícero ao coronelismo.", "strength": "MÉDIA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-022", "unitIndex": 3, "statement": "A Sedição de Juazeiro (1913–1914) opôs o governador Marcos Franco Rabelo ('Política das Salvações') ao bloco de Padre Cícero e Floro Bartolomeu (aliado ao senador Pinheiro Machado), culminando na deposição de Rabelo em março de 1914.", "bnccCodes": ["EM13CHS603", "EF09HI01"], "sourceIds": ["SRC-16", "SRC-20"], "controversySummary": "Cronistas rabelistas acusavam 'fanatismo religioso', enquanto Ralph Della Cava (1970) demonstra simbiose racional entre religiosidade popular, massas rurais e política nacional.", "strength": "ALTA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-023", "unitIndex": 3, "statement": "Durante as secas de 1915 (Alagadiço) e 1932 (sete núcleos, incluindo Patu em Senador Pompeu, Buriti no Crato, Cariús, Ipu, Quixeramobim e Fortaleza), o Estado implantou campos de concentração para confinar retirantes sob justificativa higienista.", "bnccCodes": ["EM13CHS201", "EF09HI05"], "sourceIds": ["SRC-17", "SRC-18"], "controversySummary": "Discurso estatal de 'socorro eficiente' vs. crítica historiográfica (Kênia Rios; Frederico Neves) aos dispositivos autoritários e higienistas.", "strength": "ALTA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-024", "unitIndex": 3, "statement": "Análise crítica do discurso da imprensa e relatórios de 1932 que representavam o retirante como 'ameaça à saúde e à tranquilidade públicas', evidenciando controle social e violação de direitos humanos na Era Vargas.", "bnccCodes": ["EM13CHS503", "EF09HI26"], "sourceIds": ["SRC-17", "SRC-18"], "controversySummary": "Discussão historiográfica sobre a especificidade brasileira do termo 'campos de concentração' em 1915/1932.", "strength": "ALTA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-025", "unitIndex": 3, "statement": "Fundado em 1926 no Crato pelo Beato José Lourenço, o Caldeirão de Santa Cruz do Deserto reuniu centenas/cerca de mil ou mais camponeses em regime comunitário de trabalho coletivo (mutirão), religiosidade popular e autossustentabilidade.", "bnccCodes": ["EM13CHS501", "EF09HI06"], "sourceIds": ["SRC-20"], "controversySummary": "Estigma conservador de 'seita fanática' vs. leitura social sobre autogestão e protocooperativismo camponês.", "strength": "SINGLE-SOURCE", "abstractOnly": true, "singleSource": true, "flags": ["SINGLE-SOURCE", "ABSTRACT-ONLY"] },
-    { "id": "CL-026", "unitIndex": 3, "statement": "Invadido pela polícia em 11/09/1936 (Cap. Manoel Cordeiro Neto) e atacado com tropas terrestres e bombardeio aéreo em maio de 1937 (governo Meneses Pimentel e Ministério da Guerra), o Caldeirão sofreu destruição e massacre de camponeses.", "bnccCodes": ["EM13CHS503", "EF09HI26"], "sourceIds": ["SRC-19", "SRC-20"], "controversySummary": "Relatórios policiais ('novo Canudos', 'fanatismo comunista') desmentidos por história oral e pesquisas (Régis Lopes Ramos; Domingos Sávio Cordeiro; Luitgarde Barros).", "strength": "ALTA", "abstractOnly": true, "singleSource": false, "flags": ["ABSTRACT-ONLY"] },
-    { "id": "CL-027", "unitIndex": 3, "statement": "O cruzamento metodológico entre inquéritos policiais estatais e depoimentos da História Oral no Caldeirão e nos Campos de Concentração desenvolve o uso crítico de múltiplas evidências.", "bnccCodes": ["EM13CHS103", "EF06HI02"], "sourceIds": ["SRC-01", "SRC-20"], "controversySummary": "Crítica documental cruzada equilibrando ressignificações da memória oral e vieses criminalizadores dos arquivos policiais.", "strength": "ALTA", "abstractOnly": false, "singleSource": false, "flags": [] },
-    { "id": "CL-028", "unitIndex": 3, "statement": "Instituições públicas como IPHAN, Secult-CE, Museu do Ceará, CDMAC/MCC e MIS-CE atuam na salvaguarda do patrimônio material, imaterial e audiovisual e na democratização da memória social cearense.", "bnccCodes": ["EM13CHS104", "EF09HI23"], "sourceIds": ["SRC-21"], "controversySummary": "Debate patrimonial entre preservação de monumentos das elites e tombamento de lugares de memória dolorosa como Campo do Patu e Sítio Caldeirão.", "strength": "SINGLE-SOURCE", "abstractOnly": false, "singleSource": true, "flags": ["SINGLE-SOURCE"] },
-    { "id": "CL-029", "unitIndex": 3, "statement": "O Geopark Araripe (URCA, UNESCO desde 2006) e o Museu de Paleontologia Plácido Cidade Nuvens (Santana do Cariri) articulam pesquisa, patrimônio e divulgação científica, incluindo a luta pela repatriação fóssil (ex.: Ubirajara jubatus).", "bnccCodes": ["EM13CHS106", "EF09HI05"], "sourceIds": ["SRC-21"], "controversySummary": "Controvérsias sobre tráfico ilegal de fósseis, colonialismo científico e conflitos com extração minerária no Araripe.", "strength": "SINGLE-SOURCE", "abstractOnly": false, "singleSource": true, "flags": ["SINGLE-SOURCE"] },
-    { "id": "CL-030", "unitIndex": 3, "statement": "Avaliação das permanências históricas das secas e desigualdades no Ceará contemporâneo, distinguindo clima semiárido natural da vulnerabilidade social ('indústria da seca' vs. convivência com o semiárido).", "bnccCodes": ["EM13CHS606", "EF09HI26"], "sourceIds": ["SRC-01", "SRC-09", "SRC-17"], "controversySummary": "Debate entre soluções hidráulicas centralizadas/clientelistas e tecnologias sociais de convivência com o semiárido.", "strength": "ALTA", "abstractOnly": false, "singleSource": false, "flags": [] }
+    {
+      "id": "CL-001",
+      "unitIndex": 1,
+      "statement": "O território hoje denominado Ceará era ocupado, antes da invasão europeia, por uma pluralidade de povos indígenas (Potiguara, Tabajara, Tremembé, Kariri/Cariri e grupos classificados colonialmente como 'Tapuia'/Jê), com territorialidades e culturas próprias.",
+      "bnccCodes": [
+        "EM13CHS104",
+        "EF06HI08"
+      ],
+      "sourceIds": [
+        "SRC-01",
+        "SRC-05"
+      ],
+      "controversySummary": "Crítica ao rótulo colonial homogêneo 'Tapuia' (oposto a 'Tupi aliados').",
+      "strength": "ALTA",
+      "abstractOnly": false,
+      "singleSource": false,
+      "flags": []
+    },
+    {
+      "id": "CL-002",
+      "unitIndex": 1,
+      "statement": "A expedição neerlandesa de Matias Beck (WIC), em março–abril de 1649, desembarcou no Mucuripe em busca de minas de prata e iniciou o Forte Schoonenborch às margens do riacho Pajeú, negociando com lideranças indígenas aliadas como Francisco Cayaba e João Gonçalves.",
+      "bnccCodes": [
+        "EM13CHS101",
+        "EF07HI10"
+      ],
+      "sourceIds": [
+        "SRC-02"
+      ],
+      "controversySummary": "Debate memorialístico sobre a 'fundação' de Fortaleza entre 1603/1612 (Barra do Ceará) e o eixo 1649–1654–1726 (Pajeú).",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-003",
+      "unitIndex": 1,
+      "statement": "Com a expulsão dos neerlandeses em 1654, o Forte Schoonenborch foi retomado por portugueses e renomeado Fortaleza de Nossa Senhora da Assunção, originando a Vila da Fortaleza em 13/04/1726.",
+      "bnccCodes": [
+        "EM13CHS204",
+        "EF07HI11"
+      ],
+      "sourceIds": [
+        "SRC-22"
+      ],
+      "controversySummary": "Tensão entre narrativa lusocêntrica da reconquista militar e lenta consolidação urbana frente a Aquiraz, Icó e Aracati.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-004",
+      "unitIndex": 1,
+      "statement": "A 'Guerra dos Bárbaros' (c. 1650–1720) foi um conflito prolongado causado pela expansão da pecuária extensiva, sesmarias e expropriação de terras indígenas nos sertões do Nordeste.",
+      "bnccCodes": [
+        "EM13CHS203",
+        "EF07HI09"
+      ],
+      "sourceIds": [
+        "SRC-03"
+      ],
+      "controversySummary": "Pedro Puntoni (2002) refuta a ideia clássica de uma 'Confederação dos Cariris' centralizada, mostrando redes fragmentadas de alianças e conflitos.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-005",
+      "unitIndex": 1,
+      "statement": "Análise crítica da dicotomia colonial 'civilização vs. barbárie' usada na Guerra dos Bárbaros para legitimar escravização, 'guerra justa' e desapropriação territorial indígena.",
+      "bnccCodes": [
+        "EM13CHS105",
+        "EF07HI10"
+      ],
+      "sourceIds": [
+        "SRC-01",
+        "SRC-03"
+      ],
+      "controversySummary": "Contraste entre crônicas oitocentistas que naturalizavam a 'pacificação' e a nova história indígena.",
+      "strength": "ALTA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-006",
+      "unitIndex": 1,
+      "statement": "No século XVIII, a Capitania do 'Siará Grande' desenvolveu economia integrada pela pecuária e pelas oficinas de carne seca (charqueadas) em Aracati, Sobral e Icó, articulada ao complexo açucareiro e atlântico.",
+      "bnccCodes": [
+        "EM13CHS201",
+        "EF07HI13"
+      ],
+      "sourceIds": [
+        "SRC-06"
+      ],
+      "controversySummary": "Superação da tese de capitania 'isolada' pela historiografia econômica recente.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-007",
+      "unitIndex": 1,
+      "statement": "As secas de 1777–1778 e 1790–1793 dizimaram os rebanhos cearenses e provocaram o colapso do ciclo pioneiro das charqueadas, impulsionando a transferência de empresários e técnicas para o Rio Grande do Sul (como José Pinto Martins em Pelotas).",
+      "bnccCodes": [
+        "EM13CHS304",
+        "EF07HI13"
+      ],
+      "sourceIds": [
+        "SRC-06"
+      ],
+      "controversySummary": "Combinação de choque climático extremo com concorrência do charque platino e gaúcho.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-008",
+      "unitIndex": 1,
+      "statement": "A presença africana e afrodescendente escravizada no Ceará colonial existiu desde a ocupação pastoril, urbana e das charqueadas, refutando a tese de território exclusivamente 'branco e mestiço'.",
+      "bnccCodes": [
+        "EM13CHS401",
+        "EF07HI12"
+      ],
+      "sourceIds": [
+        "SRC-13",
+        "SRC-14"
+      ],
+      "controversySummary": "Inventários e cartórios (Pedro Alberto Silva; Eurípedes Funes) refutam a dedução tradicional de ausência de trabalho escravizado na pecuária.",
+      "strength": "ALTA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-009",
+      "unitIndex": 1,
+      "statement": "O Relatório Provincial de 1863 declarou oficialmente a inexistência de indígenas no Ceará para extinguir aldeamentos e converter terras coletivas em devolutas, alimentando o mito do 'Ceará sem índios'.",
+      "bnccCodes": [
+        "EM13CHS102",
+        "EF08HI21"
+      ],
+      "sourceIds": [
+        "SRC-04",
+        "SRC-05"
+      ],
+      "controversySummary": "Confronto entre o discurso estatal de 'assimilação/desaparecimento' e a antropologia histórica sobre ocultamento identitário.",
+      "strength": "ALTA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-010",
+      "unitIndex": 1,
+      "statement": "Relação entre o apagamento jurídico de 1863 e os processos contemporâneos de etnogênese e demarcação territorial indígena no Ceará (Tremembé, Tapeba, Pitaguary, Jenipapo-Kanindé, Anacé, Potiguara, Tabajara, Kariri) desde 1970–1980.",
+      "bnccCodes": [
+        "EM13CHS601",
+        "EF09HI36"
+      ],
+      "sourceIds": [
+        "SRC-01",
+        "SRC-05"
+      ],
+      "controversySummary": "Crítica antropológica ao critério racialista estático ('índio puro') usado contra retomadas territoriais.",
+      "strength": "ALTA",
+      "abstractOnly": false,
+      "singleSource": false,
+      "flags": []
+    },
+    {
+      "id": "CL-011",
+      "unitIndex": 2,
+      "statement": "Em 26/08/1824, o Grande Conselho em Fortaleza — presidido por Tristão Gonçalves de Alencar Araripe e secretariado pelo Padre Mororó — formalizou a adesão republicana e federalista do Ceará à Confederação do Equador.",
+      "bnccCodes": [
+        "EM13CHS603",
+        "EF08HI16"
+      ],
+      "sourceIds": [
+        "SRC-07",
+        "SRC-23"
+      ],
+      "controversySummary": "Leituras críticas apontam disputas oligárquicas Cariri vs. capital e limites da cidadania e abolicionismo no projeto confederado.",
+      "strength": "ALTA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-012",
+      "unitIndex": 2,
+      "statement": "Bárbara de Alencar (1760–1832) atuou politicamente na articulação republicana de 1817 e 1824 no Cariri e sofreu prisão política, demandando leitura crítica de gênero além da exaltação monumental isolada.",
+      "bnccCodes": [
+        "EM13CHS102",
+        "EF08HI15"
+      ],
+      "sourceIds": [
+        "SRC-23"
+      ],
+      "controversySummary": "Tensão entre mito da 'heroína excepcional' e análise das redes familiares e restrições à participação feminina no Império.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-013",
+      "unitIndex": 2,
+      "statement": "A repressão imperial resultou na morte de Tristão Gonçalves em 31/10/1824 (fazenda Santa Rosa, Rio Jaguaribe) e no fuzilamento de líderes como o Padre Mororó em 30/04/1825 no Passeio Público de Fortaleza.",
+      "bnccCodes": [
+        "EM13CHS503",
+        "EF08HI16"
+      ],
+      "sourceIds": [
+        "SRC-23"
+      ],
+      "controversySummary": "Violência exemplar do Primeiro Reinado e construção ambígua do Passeio Público como lugar de memória.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-014",
+      "unitIndex": 2,
+      "statement": "A Grande Seca de 1877–1879 provocou o êxodo de centenas de milhares de retirantes e uma grave epidemia de varíola em Fortaleza, culminando no 'Dia dos Mil Mortos' em dezembro de 1878.",
+      "bnccCodes": [
+        "EM13CHS201",
+        "EF08HI15"
+      ],
+      "sourceIds": [
+        "SRC-08",
+        "SRC-09",
+        "SRC-24"
+      ],
+      "controversySummary": "Divergência entre crônicas sobre 8 ou 10/12/1878 e superação da leitura puramente climática ao apontar falhas político-administrativas.",
+      "strength": "ALTA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-015",
+      "unitIndex": 2,
+      "statement": "Rodolfo Teófilo (História da Secca do Ceará) denunciou a 'habitual incúria' governamental, a falta de prevenção e os desvios nos socorros públicos durante a Grande Seca de 1877–1879.",
+      "bnccCodes": [
+        "EM13CHS304",
+        "EF08HI15"
+      ],
+      "sourceIds": [
+        "SRC-08"
+      ],
+      "controversySummary": "Leitura situada do lugar social de Rodolfo Teófilo entre crítica política/sanitária e visões naturalistas oitocentistas.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-016",
+      "unitIndex": 2,
+      "statement": "O abolicionismo cearense articulou ações legais e extralegais por meio da Sociedade Cearense Libertadora (08/12/1880; 'Sala de Aço' em 30/01/1881) e do jornal O Libertador (01/01/1881), prometendo libertar escravizados 'por todos os meios ao seu alcance'.",
+      "bnccCodes": [
+        "EM13CHS101",
+        "EF08HI19"
+      ],
+      "sourceIds": [
+        "SRC-10",
+        "SRC-11"
+      ],
+      "controversySummary": "Convivência interna entre alas radicais de ação direta/fugas assistidas e alas moderadas/emancipacionistas.",
+      "strength": "ALTA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-017",
+      "unitIndex": 2,
+      "statement": "Em 30/08/1881, a greve dos jangadeiros no porto de Fortaleza, liderada por Francisco José do Nascimento (Chico da Matilde / Dragão do Mar), bloqueou o embarque de escravizados no tráfico interprovincial.",
+      "bnccCodes": [
+        "EM13CHS401",
+        "EF08HI20"
+      ],
+      "sourceIds": [
+        "SRC-11",
+        "SRC-14"
+      ],
+      "controversySummary": "História Social (Funes) destaca a autonomia dos trabalhadores do mar contra a subordinação exclusiva às elites bacharéis (Girão).",
+      "strength": "ALTA",
+      "abstractOnly": false,
+      "singleSource": false,
+      "flags": []
+    },
+    {
+      "id": "CL-018",
+      "unitIndex": 2,
+      "statement": "A Vila de Acarape (atual Redenção) declarou libertos seus escravizados em 01/01/1883, antecedendo a proclamação solene da abolição provincial do Ceará em 25/03/1884 sob governo de Manuel Sátiro de Oliveira Dias.",
+      "bnccCodes": [
+        "EM13CHS605",
+        "EF08HI19"
+      ],
+      "sourceIds": [
+        "SRC-11",
+        "SRC-12"
+      ],
+      "controversySummary": "Distinção jurídica: não foi lei imperial nacional, mas combinação de fundo de emancipação, manumissões coletivas, pressão abolicionista e esgotamento do plantel.",
+      "strength": "ALTA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-019",
+      "unitIndex": 2,
+      "statement": "Controvérsia historiográfica central: Raimundo Girão exaltou o epíteto 'Terra da Luz' minimizando a escravidão no Ceará, enquanto Pedro Alberto Silva (inventários) e Eurípedes Funes (História Social) comprovam escravidão estrutural e o apagamento da população negra.",
+      "bnccCodes": [
+        "EM13CHS102",
+        "EF08HI27"
+      ],
+      "sourceIds": [
+        "SRC-12",
+        "SRC-13",
+        "SRC-14"
+      ],
+      "controversySummary": "Confronto entre três matrizes: tradicional/laudatória (Girão), empírico-arquivística (Silva) e História Social crítica (Funes).",
+      "strength": "ALTA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-020",
+      "unitIndex": 2,
+      "statement": "Limites do pós-abolição após 25/03/1884: ausência de reparação, acesso à terra e cidadania plena manteve populações negras e libertas em exclusão precária na transição para a República.",
+      "bnccCodes": [
+        "EM13CHS601",
+        "EF08HI20"
+      ],
+      "sourceIds": [
+        "SRC-01",
+        "SRC-14"
+      ],
+      "controversySummary": "Contraponto entre celebração cívica da Data Magna (25/03) e crítica ao racismo estrutural.",
+      "strength": "ALTA",
+      "abstractOnly": false,
+      "singleSource": false,
+      "flags": []
+    },
+    {
+      "id": "CL-021",
+      "unitIndex": 3,
+      "statement": "Em 04/10/1911, lideranças políticas firmaram em Juazeiro o Pacto dos Coronéis sob presidência do Padre Cícero Romão Batista e articulação de Floro Bartolomeu para contenção de conflitos armados e coesão oligárquica.",
+      "bnccCodes": [
+        "EM13CHS602",
+        "EF09HI01"
+      ],
+      "sourceIds": [
+        "SRC-15",
+        "SRC-16"
+      ],
+      "controversySummary": "Texto integral cartorário ausente online (ABSTRACT-ONLY); debate sobre autonomia ou subordinação de Padre Cícero ao coronelismo.",
+      "strength": "MÉDIA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-022",
+      "unitIndex": 3,
+      "statement": "A Sedição de Juazeiro (1913–1914) opôs o governador Marcos Franco Rabelo ('Política das Salvações') ao bloco de Padre Cícero e Floro Bartolomeu (aliado ao senador Pinheiro Machado), culminando na deposição de Rabelo em março de 1914.",
+      "bnccCodes": [
+        "EM13CHS603",
+        "EF09HI01"
+      ],
+      "sourceIds": [
+        "SRC-16",
+        "SRC-20"
+      ],
+      "controversySummary": "Cronistas rabelistas acusavam 'fanatismo religioso', enquanto Ralph Della Cava (1970) demonstra simbiose racional entre religiosidade popular, massas rurais e política nacional.",
+      "strength": "ALTA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-023",
+      "unitIndex": 3,
+      "statement": "Durante as secas de 1915 (Alagadiço) e 1932 (sete núcleos, incluindo Patu em Senador Pompeu, Buriti no Crato, Cariús, Ipu, Quixeramobim e Fortaleza), o Estado implantou campos de concentração para confinar retirantes sob justificativa higienista.",
+      "bnccCodes": [
+        "EM13CHS201",
+        "EF09HI05"
+      ],
+      "sourceIds": [
+        "SRC-17",
+        "SRC-18"
+      ],
+      "controversySummary": "Discurso estatal de 'socorro eficiente' vs. crítica historiográfica (Kênia Rios; Frederico Neves) aos dispositivos autoritários e higienistas.",
+      "strength": "ALTA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-024",
+      "unitIndex": 3,
+      "statement": "Análise crítica do discurso da imprensa e relatórios de 1932 que representavam o retirante como 'ameaça à saúde e à tranquilidade públicas', evidenciando controle social e violação de direitos humanos na Era Vargas.",
+      "bnccCodes": [
+        "EM13CHS503",
+        "EF09HI26"
+      ],
+      "sourceIds": [
+        "SRC-17",
+        "SRC-18"
+      ],
+      "controversySummary": "Discussão historiográfica sobre a especificidade brasileira do termo 'campos de concentração' em 1915/1932.",
+      "strength": "ALTA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-025",
+      "unitIndex": 3,
+      "statement": "Fundado em 1926 no Crato pelo Beato José Lourenço, o Caldeirão de Santa Cruz do Deserto reuniu centenas/cerca de mil ou mais camponeses em regime comunitário de trabalho coletivo (mutirão), religiosidade popular e autossustentabilidade.",
+      "bnccCodes": [
+        "EM13CHS501",
+        "EF09HI06"
+      ],
+      "sourceIds": [
+        "SRC-20"
+      ],
+      "controversySummary": "Estigma conservador de 'seita fanática' vs. leitura social sobre autogestão e protocooperativismo camponês.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-026",
+      "unitIndex": 3,
+      "statement": "Invadido pela polícia em 11/09/1936 (Cap. Manoel Cordeiro Neto) e atacado com tropas terrestres e bombardeio aéreo em maio de 1937 (governo Meneses Pimentel e Ministério da Guerra), o Caldeirão sofreu destruição e massacre de camponeses.",
+      "bnccCodes": [
+        "EM13CHS503",
+        "EF09HI26"
+      ],
+      "sourceIds": [
+        "SRC-19",
+        "SRC-20"
+      ],
+      "controversySummary": "Relatórios policiais ('novo Canudos', 'fanatismo comunista') desmentidos por história oral e pesquisas (Régis Lopes Ramos; Domingos Sávio Cordeiro; Luitgarde Barros).",
+      "strength": "ALTA",
+      "abstractOnly": true,
+      "singleSource": false,
+      "flags": [
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-027",
+      "unitIndex": 3,
+      "statement": "O cruzamento metodológico entre inquéritos policiais estatais e depoimentos da História Oral no Caldeirão e nos Campos de Concentração desenvolve o uso crítico de múltiplas evidências.",
+      "bnccCodes": [
+        "EM13CHS103",
+        "EF06HI02"
+      ],
+      "sourceIds": [
+        "SRC-01",
+        "SRC-20"
+      ],
+      "controversySummary": "Crítica documental cruzada equilibrando ressignificações da memória oral e vieses criminalizadores dos arquivos policiais.",
+      "strength": "ALTA",
+      "abstractOnly": false,
+      "singleSource": false,
+      "flags": []
+    },
+    {
+      "id": "CL-028",
+      "unitIndex": 3,
+      "statement": "Instituições públicas como IPHAN, Secult-CE, Museu do Ceará, CDMAC/MCC e MIS-CE atuam na salvaguarda do patrimônio material, imaterial e audiovisual e na democratização da memória social cearense.",
+      "bnccCodes": [
+        "EM13CHS104",
+        "EF09HI23"
+      ],
+      "sourceIds": [
+        "SRC-21"
+      ],
+      "controversySummary": "Debate patrimonial entre preservação de monumentos das elites e tombamento de lugares de memória dolorosa como Campo do Patu e Sítio Caldeirão.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": false,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE"
+      ]
+    },
+    {
+      "id": "CL-029",
+      "unitIndex": 3,
+      "statement": "O Geopark Araripe (URCA, UNESCO desde 2006) e o Museu de Paleontologia Plácido Cidade Nuvens (Santana do Cariri) articulam pesquisa, patrimônio e divulgação científica, incluindo a luta pela repatriação fóssil (ex.: Ubirajara jubatus).",
+      "bnccCodes": [
+        "EM13CHS106",
+        "EF09HI05"
+      ],
+      "sourceIds": [
+        "SRC-21"
+      ],
+      "controversySummary": "Controvérsias sobre tráfico ilegal de fósseis, colonialismo científico e conflitos com extração minerária no Araripe.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": false,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE"
+      ]
+    },
+    {
+      "id": "CL-030",
+      "unitIndex": 3,
+      "statement": "Avaliação das permanências históricas das secas e desigualdades no Ceará contemporâneo, distinguindo clima semiárido natural da vulnerabilidade social ('indústria da seca' vs. convivência com o semiárido).",
+      "bnccCodes": [
+        "EM13CHS606",
+        "EF09HI26"
+      ],
+      "sourceIds": [
+        "SRC-01",
+        "SRC-09",
+        "SRC-17"
+      ],
+      "controversySummary": "Debate entre soluções hidráulicas centralizadas/clientelistas e tecnologias sociais de convivência com o semiárido.",
+      "strength": "ALTA",
+      "abstractOnly": false,
+      "singleSource": false,
+      "flags": []
+    }
   ],
   "primarySources": [
     {
@@ -92,9 +663,18 @@
       "singleSource": true,
       "readingFocus": "Identificar o duplo objetivo da WIC (ocupação e minas) e o papel diplomático estratégico das lideranças indígenas aliadas.",
       "historicalGlossary": [
-        { "term": "WIC", "modernMeaning": "Companhia Neerlandesa das Índias Ocidentais (West-Indische Compagnie)." },
-        { "term": "índios amigos", "modernMeaning": "Designação colonial para povos/lideranças indígenas aliados a uma potência europeia." },
-        { "term": "iate", "modernMeaning": "Embarcação ligeira a vela usada em navegação costeira e expedições." }
+        {
+          "term": "WIC",
+          "modernMeaning": "Companhia Neerlandesa das Índias Ocidentais (West-Indische Compagnie)."
+        },
+        {
+          "term": "índios amigos",
+          "modernMeaning": "Designação colonial para povos/lideranças indígenas aliados a uma potência europeia."
+        },
+        {
+          "term": "iate",
+          "modernMeaning": "Embarcação ligeira a vela usada em navegação costeira e expedições."
+        }
       ]
     },
     {
@@ -110,8 +690,14 @@
       "singleSource": false,
       "readingFocus": "Analisar como documentos administrativos do Império produziram o apagamento jurídico para converter terras coletivas em devolutas.",
       "historicalGlossary": [
-        { "term": "aldeamento", "modernMeaning": "Núcleo territorial imposto pelo Estado/missões para concentrar e controlar populações indígenas." },
-        { "term": "terras devolutas", "modernMeaning": "Terras declaradas sem uso ou título privado, transferidas ao patrimônio público para posterior venda ou apropriação." }
+        {
+          "term": "aldeamento",
+          "modernMeaning": "Núcleo territorial imposto pelo Estado/missões para concentrar e controlar populações indígenas."
+        },
+        {
+          "term": "terras devolutas",
+          "modernMeaning": "Terras declaradas sem uso ou título privado, transferidas ao patrimônio público para posterior venda ou apropriação."
+        }
       ]
     },
     {
@@ -127,8 +713,14 @@
       "singleSource": false,
       "readingFocus": "Identificar o projeto federalista regional e a retórica política antirrecolonizadora contra D. Pedro I.",
       "historicalGlossary": [
-        { "term": "despotismo imperial", "modernMeaning": "Crítica republicana ao poder centralizado de D. Pedro I após a dissolução da Constituinte." },
-        { "term": "escravizar-nos (retórica política)", "modernMeaning": "Uso metafórico do termo para denotar submissão política ao absolutismo, distinto da escravização real de africanos." }
+        {
+          "term": "despotismo imperial",
+          "modernMeaning": "Crítica republicana ao poder centralizado de D. Pedro I após a dissolução da Constituinte."
+        },
+        {
+          "term": "escravizar-nos (retórica política)",
+          "modernMeaning": "Uso metafórico do termo para denotar submissão política ao absolutismo, distinto da escravização real de africanos."
+        }
       ]
     },
     {
@@ -144,8 +736,14 @@
       "singleSource": true,
       "readingFocus": "Distinguir entre fenômeno climático natural e responsabilidade política pela falta de prevenção.",
       "historicalGlossary": [
-        { "term": "incuria (incúria)", "modernMeaning": "Negligência, desleixo administrativo ou omissão do poder público." },
-        { "term": "seccas", "modernMeaning": "Grafia de época para 'secas'." }
+        {
+          "term": "incuria (incúria)",
+          "modernMeaning": "Negligência, desleixo administrativo ou omissão do poder público."
+        },
+        {
+          "term": "seccas",
+          "modernMeaning": "Grafia de época para 'secas'."
+        }
       ]
     },
     {
@@ -161,7 +759,10 @@
       "singleSource": false,
       "readingFocus": "Compreender a ruptura tática com o legalismo escravista por meio da cláusula 'por todos os meios ao seu alcance'.",
       "historicalGlossary": [
-        { "term": "todos os meios ao seu alcance", "modernMeaning": "Disposição para além da compra de alforrias, incluindo fugas assistidas, esconderijos e greve portuária." }
+        {
+          "term": "todos os meios ao seu alcance",
+          "modernMeaning": "Disposição para além da compra de alforrias, incluindo fugas assistidas, esconderijos e greve portuária."
+        }
       ]
     },
     {
@@ -177,8 +778,14 @@
       "singleSource": false,
       "readingFocus": "Contrastar a retórica oficial de 'ordem pública' com os conflitos reais e a construção do mito da 'Terra da Luz'.",
       "historicalGlossary": [
-        { "term": "commettimento", "modernMeaning": "Grafia oitocentista para 'cometimento' (feito, realização)." },
-        { "term": "elemento servil", "modernMeaning": "Expressão jurídico-política imperial para designar a população escravizada." }
+        {
+          "term": "commettimento",
+          "modernMeaning": "Grafia oitocentista para 'cometimento' (feito, realização)."
+        },
+        {
+          "term": "elemento servil",
+          "modernMeaning": "Expressão jurídico-política imperial para designar a população escravizada."
+        }
       ]
     },
     {
@@ -194,7 +801,10 @@
       "singleSource": false,
       "readingFocus": "Analisar a articulação entre poder religioso-carismático, estratégia de Floro Bartolomeu e coronelismo na Primeira República.",
       "historicalGlossary": [
-        { "term": "coronelismo", "modernMeaning": "Sistema político republicano baseado em compromissos entre poder central/estadual e chefes locais." }
+        {
+          "term": "coronelismo",
+          "modernMeaning": "Sistema político republicano baseado em compromissos entre poder central/estadual e chefes locais."
+        }
       ]
     },
     {
@@ -210,8 +820,14 @@
       "singleSource": false,
       "readingFocus": "Identificar o vocabulário higienista e securitário que criminalizava a circulação de retirantes sob discurso de socorro.",
       "historicalGlossary": [
-        { "term": "flagellados", "modernMeaning": "Termo oficial e jornalístico da época para designar retirantes atingidos pela seca e pela fome." },
-        { "term": "concentrações", "modernMeaning": "Campos de confinamento compulsório instalados pelo governo estadual em 1915 e 1932." }
+        {
+          "term": "flagellados",
+          "modernMeaning": "Termo oficial e jornalístico da época para designar retirantes atingidos pela seca e pela fome."
+        },
+        {
+          "term": "concentrações",
+          "modernMeaning": "Campos de confinamento compulsório instalados pelo governo estadual em 1915 e 1932."
+        }
       ]
     },
     {
@@ -227,115 +843,882 @@
       "singleSource": false,
       "readingFocus": "Confrontar o estigma anticomunista dos arquivos policiais com depoimentos da História Oral.",
       "historicalGlossary": [
-        { "term": "A ordem dos penitentes", "modernMeaning": "Título de relatório policial produzido pelo Tenente José Góis de Campos Barros enquadrando grupos religiosos populares." }
+        {
+          "term": "A ordem dos penitentes",
+          "modernMeaning": "Título de relatório policial produzido pelo Tenente José Góis de Campos Barros enquadrando grupos religiosos populares."
+        }
       ]
     }
   ],
   "glossaryTerms": [
-    { "termo": "Tapuia", "grafia_oficial": "Tapuia", "periodo": "Séculos XVI–XVIII", "definicao_concisa": "Designação genérica colonial (de origem Tupi) aplicada pelos portugueses a diversos povos indígenas não-Tupi do interior (muitos de matriz Jê e outras famílias linguísticas), frequentemente associada ao estigma da 'barbárie'.", "claim_ids": ["CL-001", "CL-004", "CL-005"] },
-    { "termo": "Guerra dos Bárbaros", "grafia_oficial": "Guerra dos Bárbaros", "periodo": "c. 1650–1720", "definicao_concisa": "Conjunto prolongado de conflitos armados nos sertões do Nordeste desencadeados pelo avanço da pecuária extensiva, concessão de sesmarias e expropriação de territórios indígenas.", "claim_ids": ["CL-004", "CL-005"] },
-    { "termo": "Confederação dos Cariris", "grafia_oficial": "Confederação dos Cariris", "periodo": "c. 1683–1713 (historiografia clássica)", "definicao_concisa": "Denominação tradicional para a resistência indígena na Guerra dos Bárbaros; relativizada pela historiografia contemporânea (Pedro Puntoni), que identifica redes fragmentadas de alianças em vez de um bloco unificado.", "claim_ids": ["CL-004"] },
-    { "termo": "Sesmaria", "grafia_oficial": "Sesmaria", "periodo": "Séculos XVII–XVIII", "definicao_concisa": "Lote de terra concedido pela Coroa portuguesa a colonos para exploração econômica, instrumento central da expansão pecuarista e da expropriação territorial indígena no sertão cearense.", "claim_ids": ["CL-004"] },
-    { "termo": "Charqueadas (Oficinas de carne seca)", "grafia_oficial": "Charqueadas", "periodo": "Século XVIII", "definicao_concisa": "Estabelecimentos coloniais litorâneos e fluviais (sobretudo em Aracati, Sobral e com articulação de Icó) destinados à salga e secagem da carne bovina para abastecimento inter-regional.", "claim_ids": ["CL-006", "CL-007", "CL-008"] },
-    { "termo": "Etnogênese", "grafia_oficial": "Etnogênese", "periodo": "Séculos XX–XXI", "definicao_concisa": "Processo histórico, social e político pelo qual coletividades indígenas antes silenciadas ou ocultadas rearticulam sua identidade étnica, memórias e luta territorial frente ao Estado.", "claim_ids": ["CL-009", "CL-010"] },
-    { "termo": "Confederação do Equador", "grafia_oficial": "Confederação do Equador", "periodo": "1824", "definicao_concisa": "Movimento revolucionário republicano e federalista contra o centralismo autoritário de D. Pedro I no Nordeste, formalizado no Ceará em 26/08/1824 e duramente reprimido pelo Império.", "claim_ids": ["CL-011", "CL-012", "CL-013"] },
-    { "termo": "Retirantes", "grafia_oficial": "Retirantes", "periodo": "Séculos XIX–XX", "definicao_concisa": "Populações sertanejas forçadas a migrar de suas terras durante as grandes secas (como 1877–1879, 1915 e 1932) em busca de sobrevivência e socorro público nas cidades e no litoral.", "claim_ids": ["CL-014", "CL-015", "CL-023", "CL-024"] },
-    { "termo": "Dia dos Mil Mortos", "grafia_oficial": "Dia dos Mil Mortos", "periodo": "Dezembro de 1878", "definicao_concisa": "Episódio símbolo do auge da crise sanitária da Grande Seca de 1877–1879 em Fortaleza, quando o número de óbitos diários por fome e epidemia de varíola superou mil pessoas.", "claim_ids": ["CL-014"] },
-    { "termo": "Greve dos Jangadeiros", "grafia_oficial": "Greve dos Jangadeiros", "periodo": "1881 (marco de 30/08/1881)", "definicao_concisa": "Paralisação dos trabalhadores das jangadas do porto de Fortaleza, liderada por Francisco José do Nascimento (Dragão do Mar), que bloqueou o embarque de escravizados no tráfico interprovincial.", "claim_ids": ["CL-017"] },
-    { "termo": "Terra da Luz", "grafia_oficial": "Terra da Luz", "periodo": "1884–Contemporâneo", "definicao_concisa": "Epíteto atribuído ao Ceará após a abolição provincial de 25/03/1884 (popularizado por José do Patrocínio); alvo de crítica historiográfica quando usado para sustentar o mito da ausência de escravidão e apagar a população negra.", "claim_ids": ["CL-018", "CL-019", "CL-020"] },
-    { "termo": "Data Magna do Ceará", "grafia_oficial": "Data Magna do Ceará", "periodo": "25 de março (referência a 1884)", "definicao_concisa": "Feriado estadual cearense que rememora o 25/03/1884, data da proclamação da extinção da escravidão na Província do Ceará.", "claim_ids": ["CL-018", "CL-020"] },
-    { "termo": "Pacto dos Coronéis", "grafia_oficial": "Pacto dos Coronéis", "periodo": "04/10/1911", "definicao_concisa": "Acordo político firmado em Juazeiro do Norte sob presidência de Padre Cícero por lideranças de municípios caririenses visando pacificação entre facções locais e coesão oligárquica.", "claim_ids": ["CL-021"] },
-    { "termo": "Sedição de Juazeiro", "grafia_oficial": "Sedição de Juazeiro", "periodo": "1913–1914", "definicao_concisa": "Conflito armado e político que opôs romeiros e coronéis ligados a Padre Cícero e Floro Bartolomeu ao governador Franco Rabelo, culminando na deposição deste em março de 1914.", "claim_ids": ["CL-022"] },
-    { "termo": "Política das Salvações", "grafia_oficial": "Política das Salvações", "periodo": "1910–1914", "definicao_concisa": "Estratégia do governo federal de Hermes da Fonseca para substituir oligarquias estaduais tradicionais por interventores ou lideranças militares, levando Marcos Franco Rabelo ao poder no Ceará em 1912.", "claim_ids": ["CL-022"] },
-    { "termo": "Campos de Concentração das Secas", "grafia_oficial": "Campos de Concentração das Secas", "periodo": "1915 e 1932", "definicao_concisa": "Espaços de confinamento compulsório criados pelo Estado no Ceará (Alagadiço em 1915; sete concentrações em 1932, incluindo Patu em Senador Pompeu e Buriti no Crato) para isolar retirantes e impedir sua entrada em Fortaleza.", "claim_ids": ["CL-023", "CL-024", "CL-028", "CL-030"] },
-    { "termo": "Caldeirão de Santa Cruz do Deserto", "grafia_oficial": "Caldeirão de Santa Cruz do Deserto", "periodo": "1926–1937", "definicao_concisa": "Comunidade camponesa autossustentável e religiosa liderada pelo Beato José Lourenço no Crato, baseada no trabalho coletivo (mutirão), invadida pela polícia em 1936 e massacrada com bombardeio aéreo em maio de 1937.", "claim_ids": ["CL-025", "CL-026", "CL-027", "CL-028"] },
-    { "termo": "História Oral", "grafia_oficial": "História Oral", "periodo": "Metodologia contemporânea", "definicao_concisa": "Metodologia de pesquisa histórica baseada no registro e análise crítica de testemunhos e memórias de sujeitos sociais, essencial para confrontar silêncios de arquivos policiais e estatais.", "claim_ids": ["CL-027"] },
-    { "termo": "Divulgação Científica", "grafia_oficial": "Divulgação Científica", "periodo": "Contemporâneo", "definicao_concisa": "Prática de democratização e comunicação pública do conhecimento histórico, arqueológico, antropológico e paleontológico produzido em universidades, museus e geoparques.", "claim_ids": ["CL-028", "CL-029"] },
-    { "termo": "Convivência com o Semiárido", "grafia_oficial": "Convivência com o Semiárido", "periodo": "Contemporâneo", "definicao_concisa": "Paradigma socioambiental e político que substitui a lógica emergencial e clientelista de 'combate à seca' por tecnologias sociais, gestão hídrica descentralizada e autonomia comunitária.", "claim_ids": ["CL-030"] }
+    {
+      "termo": "Tapuia",
+      "grafia_oficial": "Tapuia",
+      "periodo": "Séculos XVI–XVIII",
+      "definicao_concisa": "Designação genérica colonial (de origem Tupi) aplicada pelos portugueses a diversos povos indígenas não-Tupi do interior (muitos de matriz Jê e outras famílias linguísticas), frequentemente associada ao estigma da 'barbárie'.",
+      "claim_ids": [
+        "CL-001",
+        "CL-004",
+        "CL-005"
+      ]
+    },
+    {
+      "termo": "Guerra dos Bárbaros",
+      "grafia_oficial": "Guerra dos Bárbaros",
+      "periodo": "c. 1650–1720",
+      "definicao_concisa": "Conjunto prolongado de conflitos armados nos sertões do Nordeste desencadeados pelo avanço da pecuária extensiva, concessão de sesmarias e expropriação de territórios indígenas.",
+      "claim_ids": [
+        "CL-004",
+        "CL-005"
+      ]
+    },
+    {
+      "termo": "Confederação dos Cariris",
+      "grafia_oficial": "Confederação dos Cariris",
+      "periodo": "c. 1683–1713 (historiografia clássica)",
+      "definicao_concisa": "Denominação tradicional para a resistência indígena na Guerra dos Bárbaros; relativizada pela historiografia contemporânea (Pedro Puntoni), que identifica redes fragmentadas de alianças em vez de um bloco unificado.",
+      "claim_ids": [
+        "CL-004"
+      ]
+    },
+    {
+      "termo": "Sesmaria",
+      "grafia_oficial": "Sesmaria",
+      "periodo": "Séculos XVII–XVIII",
+      "definicao_concisa": "Lote de terra concedido pela Coroa portuguesa a colonos para exploração econômica, instrumento central da expansão pecuarista e da expropriação territorial indígena no sertão cearense.",
+      "claim_ids": [
+        "CL-004"
+      ]
+    },
+    {
+      "termo": "Charqueadas (Oficinas de carne seca)",
+      "grafia_oficial": "Charqueadas",
+      "periodo": "Século XVIII",
+      "definicao_concisa": "Estabelecimentos coloniais litorâneos e fluviais (sobretudo em Aracati, Sobral e com articulação de Icó) destinados à salga e secagem da carne bovina para abastecimento inter-regional.",
+      "claim_ids": [
+        "CL-006",
+        "CL-007",
+        "CL-008"
+      ]
+    },
+    {
+      "termo": "Etnogênese",
+      "grafia_oficial": "Etnogênese",
+      "periodo": "Séculos XX–XXI",
+      "definicao_concisa": "Processo histórico, social e político pelo qual coletividades indígenas antes silenciadas ou ocultadas rearticulam sua identidade étnica, memórias e luta territorial frente ao Estado.",
+      "claim_ids": [
+        "CL-009",
+        "CL-010"
+      ]
+    },
+    {
+      "termo": "Confederação do Equador",
+      "grafia_oficial": "Confederação do Equador",
+      "periodo": "1824",
+      "definicao_concisa": "Movimento revolucionário republicano e federalista contra o centralismo autoritário de D. Pedro I no Nordeste, formalizado no Ceará em 26/08/1824 e duramente reprimido pelo Império.",
+      "claim_ids": [
+        "CL-011",
+        "CL-012",
+        "CL-013"
+      ]
+    },
+    {
+      "termo": "Retirantes",
+      "grafia_oficial": "Retirantes",
+      "periodo": "Séculos XIX–XX",
+      "definicao_concisa": "Populações sertanejas forçadas a migrar de suas terras durante as grandes secas (como 1877–1879, 1915 e 1932) em busca de sobrevivência e socorro público nas cidades e no litoral.",
+      "claim_ids": [
+        "CL-014",
+        "CL-015",
+        "CL-023",
+        "CL-024"
+      ]
+    },
+    {
+      "termo": "Dia dos Mil Mortos",
+      "grafia_oficial": "Dia dos Mil Mortos",
+      "periodo": "Dezembro de 1878",
+      "definicao_concisa": "Episódio símbolo do auge da crise sanitária da Grande Seca de 1877–1879 em Fortaleza, quando o número de óbitos diários por fome e epidemia de varíola superou mil pessoas.",
+      "claim_ids": [
+        "CL-014"
+      ]
+    },
+    {
+      "termo": "Greve dos Jangadeiros",
+      "grafia_oficial": "Greve dos Jangadeiros",
+      "periodo": "1881 (marco de 30/08/1881)",
+      "definicao_concisa": "Paralisação dos trabalhadores das jangadas do porto de Fortaleza, liderada por Francisco José do Nascimento (Dragão do Mar), que bloqueou o embarque de escravizados no tráfico interprovincial.",
+      "claim_ids": [
+        "CL-017"
+      ]
+    },
+    {
+      "termo": "Terra da Luz",
+      "grafia_oficial": "Terra da Luz",
+      "periodo": "1884–Contemporâneo",
+      "definicao_concisa": "Epíteto atribuído ao Ceará após a abolição provincial de 25/03/1884 (popularizado por José do Patrocínio); alvo de crítica historiográfica quando usado para sustentar o mito da ausência de escravidão e apagar a população negra.",
+      "claim_ids": [
+        "CL-018",
+        "CL-019",
+        "CL-020"
+      ]
+    },
+    {
+      "termo": "Data Magna do Ceará",
+      "grafia_oficial": "Data Magna do Ceará",
+      "periodo": "25 de março (referência a 1884)",
+      "definicao_concisa": "Feriado estadual cearense que rememora o 25/03/1884, data da proclamação da extinção da escravidão na Província do Ceará.",
+      "claim_ids": [
+        "CL-018",
+        "CL-020"
+      ]
+    },
+    {
+      "termo": "Pacto dos Coronéis",
+      "grafia_oficial": "Pacto dos Coronéis",
+      "periodo": "04/10/1911",
+      "definicao_concisa": "Acordo político firmado em Juazeiro do Norte sob presidência de Padre Cícero por lideranças de municípios caririenses visando pacificação entre facções locais e coesão oligárquica.",
+      "claim_ids": [
+        "CL-021"
+      ]
+    },
+    {
+      "termo": "Sedição de Juazeiro",
+      "grafia_oficial": "Sedição de Juazeiro",
+      "periodo": "1913–1914",
+      "definicao_concisa": "Conflito armado e político que opôs romeiros e coronéis ligados a Padre Cícero e Floro Bartolomeu ao governador Franco Rabelo, culminando na deposição deste em março de 1914.",
+      "claim_ids": [
+        "CL-022"
+      ]
+    },
+    {
+      "termo": "Política das Salvações",
+      "grafia_oficial": "Política das Salvações",
+      "periodo": "1910–1914",
+      "definicao_concisa": "Estratégia do governo federal de Hermes da Fonseca para substituir oligarquias estaduais tradicionais por interventores ou lideranças militares, levando Marcos Franco Rabelo ao poder no Ceará em 1912.",
+      "claim_ids": [
+        "CL-022"
+      ]
+    },
+    {
+      "termo": "Campos de Concentração das Secas",
+      "grafia_oficial": "Campos de Concentração das Secas",
+      "periodo": "1915 e 1932",
+      "definicao_concisa": "Espaços de confinamento compulsório criados pelo Estado no Ceará (Alagadiço em 1915; sete concentrações em 1932, incluindo Patu em Senador Pompeu e Buriti no Crato) para isolar retirantes e impedir sua entrada em Fortaleza.",
+      "claim_ids": [
+        "CL-023",
+        "CL-024",
+        "CL-028",
+        "CL-030"
+      ]
+    },
+    {
+      "termo": "Caldeirão de Santa Cruz do Deserto",
+      "grafia_oficial": "Caldeirão de Santa Cruz do Deserto",
+      "periodo": "1926–1937",
+      "definicao_concisa": "Comunidade camponesa autossustentável e religiosa liderada pelo Beato José Lourenço no Crato, baseada no trabalho coletivo (mutirão), invadida pela polícia em 1936 e massacrada com bombardeio aéreo em maio de 1937.",
+      "claim_ids": [
+        "CL-025",
+        "CL-026",
+        "CL-027",
+        "CL-028"
+      ]
+    },
+    {
+      "termo": "História Oral",
+      "grafia_oficial": "História Oral",
+      "periodo": "Metodologia contemporânea",
+      "definicao_concisa": "Metodologia de pesquisa histórica baseada no registro e análise crítica de testemunhos e memórias de sujeitos sociais, essencial para confrontar silêncios de arquivos policiais e estatais.",
+      "claim_ids": [
+        "CL-027"
+      ]
+    },
+    {
+      "termo": "Divulgação Científica",
+      "grafia_oficial": "Divulgação Científica",
+      "periodo": "Contemporâneo",
+      "definicao_concisa": "Prática de democratização e comunicação pública do conhecimento histórico, arqueológico, antropológico e paleontológico produzido em universidades, museus e geoparques.",
+      "claim_ids": [
+        "CL-028",
+        "CL-029"
+      ]
+    },
+    {
+      "termo": "Convivência com o Semiárido",
+      "grafia_oficial": "Convivência com o Semiárido",
+      "periodo": "Contemporâneo",
+      "definicao_concisa": "Paradigma socioambiental e político que substitui a lógica emergencial e clientelista de 'combate à seca' por tecnologias sociais, gestão hídrica descentralizada e autonomia comunitária.",
+      "claim_ids": [
+        "CL-030"
+      ]
+    }
   ],
   "keyDates": [
-    { "data_br": "20/03/1649", "evento": "Partida da frota neerlandesa de Matias Beck do Recife rumo ao Ceará em busca das supostas minas de prata.", "claim_ids": ["CL-002"] },
-    { "data_br": "03/04/1649", "evento": "Desembarque da expedição de Matias Beck na enseada do Mucuripe, antecedendo a construção do Forte Schoonenborch às margens do riacho Pajeú.", "claim_ids": ["CL-002"] },
-    { "data_br": "1654", "evento": "Expulsão dos neerlandeses e retomada do Forte Schoonenborch pelos portugueses, renomeado Fortaleza de Nossa Senhora da Assunção.", "claim_ids": ["CL-003"] },
-    { "data_br": "1650–1720", "evento": "Arco temporal principal da Guerra dos Bárbaros nos sertões nordestinos (incluindo o Ceará).", "claim_ids": ["CL-004", "CL-005"] },
-    { "data_br": "13/04/1726", "evento": "Criação oficial da Vila da Fortaleza.", "claim_ids": ["CL-003"] },
-    { "data_br": "1777–1778", "evento": "Seca severa no Ceará que dizima rebanhos e abala o ciclo das charqueadas.", "claim_ids": ["CL-007"] },
-    { "data_br": "1790–1793", "evento": "Grande seca que provoca o colapso do ciclo pioneiro das charqueadas no Ceará.", "claim_ids": ["CL-007"] },
-    { "data_br": "26/08/1824", "evento": "Sessão do Grande Conselho Provincial em Fortaleza formaliza a adesão do Ceará à Confederação do Equador (presidência de Tristão Gonçalves e secretaria do Padre Mororó).", "claim_ids": ["CL-011"] },
-    { "data_br": "31/10/1824", "evento": "Morte de Tristão Gonçalves de Alencar Araripe na fazenda Santa Rosa, às margens do rio Jaguaribe.", "claim_ids": ["CL-013"] },
-    { "data_br": "30/04/1825", "evento": "Fuzilamento do Padre Mororó no Passeio Público (Campo da Pólvora / Campo dos Mártires), em Fortaleza.", "claim_ids": ["CL-013"] },
-    { "data_br": "1863", "evento": "Relatório Provincial do Ceará declara oficialmente não existirem mais índios na província, extinguindo aldeamentos.", "claim_ids": ["CL-009", "CL-010"] },
-    { "data_br": "1877–1879", "evento": "Grande Seca do Ceará, êxodo de retirantes e grave crise sanitária.", "claim_ids": ["CL-014", "CL-015"] },
-    { "data_br": "12/1878", "evento": "Auge da mortalidade por fome e epidemia de varíola em Fortaleza, marcado pelo episódio conhecido como 'Dia dos Mil Mortos'.", "claim_ids": ["CL-014"] },
-    { "data_br": "08/12/1880", "evento": "Fundação da Sociedade Cearense Libertadora em Fortaleza.", "claim_ids": ["CL-016"] },
-    { "data_br": "01/01/1881", "evento": "Lançamento do jornal abolicionista 'O Libertador'.", "claim_ids": ["CL-016"] },
-    { "data_br": "30/01/1881", "evento": "Reunião secreta da 'Sala de Aço' da Sociedade Cearense Libertadora (compromisso de libertar escravizados por todos os meios ao alcance).", "claim_ids": ["CL-016"] },
-    { "data_br": "30/08/1881", "evento": "Greve dos jangadeiros no porto de Fortaleza liderada por Francisco José do Nascimento (Dragão do Mar), bloqueando o tráfico interprovincial de escravizados.", "claim_ids": ["CL-017"] },
-    { "data_br": "01/01/1883", "evento": "A Vila de Acarape (atual Redenção) torna-se o primeiro município brasileiro a declarar libertos todos os escravizados em seu território.", "claim_ids": ["CL-018"] },
-    { "data_br": "25/03/1884", "evento": "Proclamação solene da extinção da escravidão na Província do Ceará, na Praça Senador Castro Carreira.", "claim_ids": ["CL-018", "CL-019", "CL-020"] },
-    { "data_br": "04/10/1911", "evento": "Assinatura do Pacto dos Coronéis em Juazeiro do Norte sob presidência de Padre Cícero.", "claim_ids": ["CL-021"] },
-    { "data_br": "1913–1914", "evento": "Sedição de Juazeiro, culminando na deposição do governador Marcos Franco Rabelo em março de 1914.", "claim_ids": ["CL-022"] },
-    { "data_br": "1915", "evento": "Instalação do primeiro campo de concentração de retirantes no Ceará, no Alagadiço, em Fortaleza.", "claim_ids": ["CL-023"] },
-    { "data_br": "1926", "evento": "Fundação da comunidade do Caldeirão de Santa Cruz do Deserto no Crato pelo Beato José Lourenço.", "claim_ids": ["CL-025"] },
-    { "data_br": "1932", "evento": "Implantação de sete campos de concentração de retirantes no Ceará durante a seca (Patu, Buriti, Cariús, Ipu, Quixeramobim e Fortaleza).", "claim_ids": ["CL-023", "CL-024"] },
-    { "data_br": "11/09/1936", "evento": "Primeira invasão policial e destruição inicial do Caldeirão de Santa Cruz do Deserto sob comando do Capitão Manoel Cordeiro Neto.", "claim_ids": ["CL-026"] },
-    { "data_br": "05/1937", "evento": "Ataque militar final com tropas terrestres e bombardeio aéreo que resultou no massacre de camponeses do Caldeirão.", "claim_ids": ["CL-026"] },
-    { "data_br": "2006", "evento": "Reconhecimento do Geopark Araripe (URCA) pela Rede Global de Geoparques da UNESCO.", "claim_ids": ["CL-029"] }
+    {
+      "data_br": "20/03/1649",
+      "evento": "Partida da frota neerlandesa de Matias Beck do Recife rumo ao Ceará em busca das supostas minas de prata.",
+      "claim_ids": [
+        "CL-002"
+      ]
+    },
+    {
+      "data_br": "03/04/1649",
+      "evento": "Desembarque da expedição de Matias Beck na enseada do Mucuripe, antecedendo a construção do Forte Schoonenborch às margens do riacho Pajeú.",
+      "claim_ids": [
+        "CL-002"
+      ]
+    },
+    {
+      "data_br": "1654",
+      "evento": "Expulsão dos neerlandeses e retomada do Forte Schoonenborch pelos portugueses, renomeado Fortaleza de Nossa Senhora da Assunção.",
+      "claim_ids": [
+        "CL-003"
+      ]
+    },
+    {
+      "data_br": "1650–1720",
+      "evento": "Arco temporal principal da Guerra dos Bárbaros nos sertões nordestinos (incluindo o Ceará).",
+      "claim_ids": [
+        "CL-004",
+        "CL-005"
+      ]
+    },
+    {
+      "data_br": "13/04/1726",
+      "evento": "Criação oficial da Vila da Fortaleza.",
+      "claim_ids": [
+        "CL-003"
+      ]
+    },
+    {
+      "data_br": "1777–1778",
+      "evento": "Seca severa no Ceará que dizima rebanhos e abala o ciclo das charqueadas.",
+      "claim_ids": [
+        "CL-007"
+      ]
+    },
+    {
+      "data_br": "1790–1793",
+      "evento": "Grande seca que provoca o colapso do ciclo pioneiro das charqueadas no Ceará.",
+      "claim_ids": [
+        "CL-007"
+      ]
+    },
+    {
+      "data_br": "26/08/1824",
+      "evento": "Sessão do Grande Conselho Provincial em Fortaleza formaliza a adesão do Ceará à Confederação do Equador (presidência de Tristão Gonçalves e secretaria do Padre Mororó).",
+      "claim_ids": [
+        "CL-011"
+      ]
+    },
+    {
+      "data_br": "31/10/1824",
+      "evento": "Morte de Tristão Gonçalves de Alencar Araripe na fazenda Santa Rosa, às margens do rio Jaguaribe.",
+      "claim_ids": [
+        "CL-013"
+      ]
+    },
+    {
+      "data_br": "30/04/1825",
+      "evento": "Fuzilamento do Padre Mororó no Passeio Público (Campo da Pólvora / Campo dos Mártires), em Fortaleza.",
+      "claim_ids": [
+        "CL-013"
+      ]
+    },
+    {
+      "data_br": "1863",
+      "evento": "Relatório Provincial do Ceará declara oficialmente não existirem mais índios na província, extinguindo aldeamentos.",
+      "claim_ids": [
+        "CL-009",
+        "CL-010"
+      ]
+    },
+    {
+      "data_br": "1877–1879",
+      "evento": "Grande Seca do Ceará, êxodo de retirantes e grave crise sanitária.",
+      "claim_ids": [
+        "CL-014",
+        "CL-015"
+      ]
+    },
+    {
+      "data_br": "12/1878",
+      "evento": "Auge da mortalidade por fome e epidemia de varíola em Fortaleza, marcado pelo episódio conhecido como 'Dia dos Mil Mortos'.",
+      "claim_ids": [
+        "CL-014"
+      ]
+    },
+    {
+      "data_br": "08/12/1880",
+      "evento": "Fundação da Sociedade Cearense Libertadora em Fortaleza.",
+      "claim_ids": [
+        "CL-016"
+      ]
+    },
+    {
+      "data_br": "01/01/1881",
+      "evento": "Lançamento do jornal abolicionista 'O Libertador'.",
+      "claim_ids": [
+        "CL-016"
+      ]
+    },
+    {
+      "data_br": "30/01/1881",
+      "evento": "Reunião secreta da 'Sala de Aço' da Sociedade Cearense Libertadora (compromisso de libertar escravizados por todos os meios ao alcance).",
+      "claim_ids": [
+        "CL-016"
+      ]
+    },
+    {
+      "data_br": "30/08/1881",
+      "evento": "Greve dos jangadeiros no porto de Fortaleza liderada por Francisco José do Nascimento (Dragão do Mar), bloqueando o tráfico interprovincial de escravizados.",
+      "claim_ids": [
+        "CL-017"
+      ]
+    },
+    {
+      "data_br": "01/01/1883",
+      "evento": "A Vila de Acarape (atual Redenção) torna-se o primeiro município brasileiro a declarar libertos todos os escravizados em seu território.",
+      "claim_ids": [
+        "CL-018"
+      ]
+    },
+    {
+      "data_br": "25/03/1884",
+      "evento": "Proclamação solene da extinção da escravidão na Província do Ceará, na Praça Senador Castro Carreira.",
+      "claim_ids": [
+        "CL-018",
+        "CL-019",
+        "CL-020"
+      ]
+    },
+    {
+      "data_br": "04/10/1911",
+      "evento": "Assinatura do Pacto dos Coronéis em Juazeiro do Norte sob presidência de Padre Cícero.",
+      "claim_ids": [
+        "CL-021"
+      ]
+    },
+    {
+      "data_br": "1913–1914",
+      "evento": "Sedição de Juazeiro, culminando na deposição do governador Marcos Franco Rabelo em março de 1914.",
+      "claim_ids": [
+        "CL-022"
+      ]
+    },
+    {
+      "data_br": "1915",
+      "evento": "Instalação do primeiro campo de concentração de retirantes no Ceará, no Alagadiço, em Fortaleza.",
+      "claim_ids": [
+        "CL-023"
+      ]
+    },
+    {
+      "data_br": "1926",
+      "evento": "Fundação da comunidade do Caldeirão de Santa Cruz do Deserto no Crato pelo Beato José Lourenço.",
+      "claim_ids": [
+        "CL-025"
+      ]
+    },
+    {
+      "data_br": "1932",
+      "evento": "Implantação de sete campos de concentração de retirantes no Ceará durante a seca (Patu, Buriti, Cariús, Ipu, Quixeramobim e Fortaleza).",
+      "claim_ids": [
+        "CL-023",
+        "CL-024"
+      ]
+    },
+    {
+      "data_br": "11/09/1936",
+      "evento": "Primeira invasão policial e destruição inicial do Caldeirão de Santa Cruz do Deserto sob comando do Capitão Manoel Cordeiro Neto.",
+      "claim_ids": [
+        "CL-026"
+      ]
+    },
+    {
+      "data_br": "05/1937",
+      "evento": "Ataque militar final com tropas terrestres e bombardeio aéreo que resultou no massacre de camponeses do Caldeirão.",
+      "claim_ids": [
+        "CL-026"
+      ]
+    },
+    {
+      "data_br": "2006",
+      "evento": "Reconhecimento do Geopark Araripe (URCA) pela Rede Global de Geoparques da UNESCO.",
+      "claim_ids": [
+        "CL-029"
+      ]
+    }
   ],
   "properNouns": [
-    { "nome": "Tremembé", "categoria": "povo_indigena", "grafia_oficial": "Tremembé", "claim_ids": ["CL-001", "CL-010"] },
-    { "nome": "Potiguara", "categoria": "povo_indigena", "grafia_oficial": "Potiguara", "claim_ids": ["CL-001", "CL-010"] },
-    { "nome": "Tabajara", "categoria": "povo_indigena", "grafia_oficial": "Tabajara", "claim_ids": ["CL-001", "CL-010"] },
-    { "nome": "Kariri / Cariri", "categoria": "povo_indigena", "grafia_oficial": "Kariri (grafia histórica: Cariri)", "claim_ids": ["CL-001", "CL-004", "CL-010"] },
-    { "nome": "Tapeba", "categoria": "povo_indigena", "grafia_oficial": "Tapeba", "claim_ids": ["CL-010"] },
-    { "nome": "Pitaguary", "categoria": "povo_indigena", "grafia_oficial": "Pitaguary", "claim_ids": ["CL-010"] },
-    { "nome": "Jenipapo-Kanindé", "categoria": "povo_indigena", "grafia_oficial": "Jenipapo-Kanindé", "claim_ids": ["CL-010"] },
-    { "nome": "Anacé", "categoria": "povo_indigena", "grafia_oficial": "Anacé", "claim_ids": ["CL-010"] },
-    { "nome": "Forte de São Sebastião", "categoria": "toponimo", "grafia_oficial": "Forte de São Sebastião", "claim_ids": ["CL-002"] },
-    { "nome": "Forte Schoonenborch", "categoria": "toponimo", "grafia_oficial": "Forte Schoonenborch", "claim_ids": ["CL-002", "CL-003"] },
-    { "nome": "Fortaleza de Nossa Senhora da Assunção", "categoria": "toponimo", "grafia_oficial": "Fortaleza de Nossa Senhora da Assunção", "claim_ids": ["CL-003"] },
-    { "nome": "Matias Beck", "categoria": "pessoa", "grafia_oficial": "Matias Beck", "claim_ids": ["CL-002"] },
-    { "nome": "Martim Soares Moreno", "categoria": "pessoa", "grafia_oficial": "Martim Soares Moreno", "claim_ids": ["CL-002"] },
-    { "nome": "Pedro Puntoni", "categoria": "pessoa", "grafia_oficial": "Pedro Puntoni", "claim_ids": ["CL-001", "CL-004", "CL-005"] },
-    { "nome": "Estêvão Martins Palitot", "categoria": "pessoa", "grafia_oficial": "Estêvão Martins Palitot", "claim_ids": ["CL-001", "CL-009", "CL-010"] },
-    { "nome": "Aracati", "categoria": "toponimo", "grafia_oficial": "Aracati", "claim_ids": ["CL-003", "CL-006", "CL-007"] },
-    { "nome": "Icó", "categoria": "toponimo", "grafia_oficial": "Icó", "claim_ids": ["CL-003", "CL-006"] },
-    { "nome": "Sobral", "categoria": "toponimo", "grafia_oficial": "Sobral", "claim_ids": ["CL-006"] },
-    { "nome": "Bárbara de Alencar", "categoria": "pessoa", "grafia_oficial": "Bárbara de Alencar", "claim_ids": ["CL-012"] },
-    { "nome": "Tristão Gonçalves de Alencar Araripe", "categoria": "pessoa", "grafia_oficial": "Tristão Gonçalves de Alencar Araripe", "claim_ids": ["CL-011", "CL-013"] },
-    { "nome": "Padre Mororó", "categoria": "pessoa", "grafia_oficial": "Gonçalo Inácio de Loyola Albuquerque e Melo (Padre Mororó)", "claim_ids": ["CL-011", "CL-013"] },
-    { "nome": "Passeio Público de Fortaleza", "categoria": "toponimo", "grafia_oficial": "Passeio Público", "claim_ids": ["CL-013"] },
-    { "nome": "Rodolfo Teófilo", "categoria": "pessoa", "grafia_oficial": "Rodolfo Teófilo", "claim_ids": ["CL-014", "CL-015", "CL-022"] },
-    { "nome": "Sociedade Cearense Libertadora", "categoria": "instituicao", "grafia_oficial": "Sociedade Cearense Libertadora", "claim_ids": ["CL-016", "CL-017"] },
-    { "nome": "O Libertador", "categoria": "obra_periodico", "grafia_oficial": "O Libertador", "claim_ids": ["CL-016", "CL-018"] },
-    { "nome": "Dragão do Mar", "categoria": "pessoa", "grafia_oficial": "Francisco José do Nascimento (Dragão do Mar / Chico da Matilde)", "claim_ids": ["CL-017"] },
-    { "nome": "Acarape (Redenção)", "categoria": "toponimo", "grafia_oficial": "Acarape (atual Redenção)", "claim_ids": ["CL-018"] },
-    { "nome": "Manuel Sátiro de Oliveira Dias", "categoria": "pessoa", "grafia_oficial": "Manuel Sátiro de Oliveira Dias", "claim_ids": ["CL-018"] },
-    { "nome": "Raimundo Girão", "categoria": "pessoa", "grafia_oficial": "Raimundo Girão", "claim_ids": ["CL-017", "CL-019"] },
-    { "nome": "Pedro Alberto de Oliveira Silva", "categoria": "pessoa", "grafia_oficial": "Pedro Alberto de Oliveira Silva", "claim_ids": ["CL-008", "CL-019"] },
-    { "nome": "Eurípedes Antônio Funes", "categoria": "pessoa", "grafia_oficial": "Eurípedes Antônio Funes", "claim_ids": ["CL-008", "CL-017", "CL-019", "CL-020"] },
-    { "nome": "Padre Cícero Romão Batista", "categoria": "pessoa", "grafia_oficial": "Padre Cícero Romão Batista", "claim_ids": ["CL-021", "CL-022", "CL-025"] },
-    { "nome": "Floro Bartolomeu da Costa", "categoria": "pessoa", "grafia_oficial": "Floro Bartolomeu da Costa", "claim_ids": ["CL-021", "CL-022"] },
-    { "nome": "Marcos Franco Rabelo", "categoria": "pessoa", "grafia_oficial": "Marcos Franco Rabelo", "claim_ids": ["CL-022"] },
-    { "nome": "Ralph Della Cava", "categoria": "pessoa", "grafia_oficial": "Ralph Della Cava", "claim_ids": ["CL-021", "CL-022"] },
-    { "nome": "Beato José Lourenço", "categoria": "pessoa", "grafia_oficial": "José Lourenço da Silva (Beato José Lourenço)", "claim_ids": ["CL-025", "CL-026"] },
-    { "nome": "Manoel Cordeiro Neto", "categoria": "pessoa", "grafia_oficial": "Capitão Manoel Cordeiro Neto", "claim_ids": ["CL-026"] },
-    { "nome": "Francisco de Meneses Pimentel", "categoria": "pessoa", "grafia_oficial": "Francisco de Meneses Pimentel", "claim_ids": ["CL-026"] },
-    { "nome": "Francisco Régis Lopes Ramos", "categoria": "pessoa", "grafia_oficial": "Francisco Régis Lopes Ramos", "claim_ids": ["CL-026", "CL-027"] },
-    { "nome": "Domingos Sávio de Almeida Cordeiro", "categoria": "pessoa", "grafia_oficial": "Domingos Sávio de Almeida Cordeiro", "claim_ids": ["CL-025", "CL-026", "CL-027"] },
-    { "nome": "Luitgarde Oliveira Cavalcante Barros", "categoria": "pessoa", "grafia_oficial": "Luitgarde Oliveira Cavalcante Barros", "claim_ids": ["CL-025", "CL-026"] },
-    { "nome": "Frederico de Castro Neves", "categoria": "pessoa", "grafia_oficial": "Frederico de Castro Neves", "claim_ids": ["CL-014", "CL-023", "CL-030"] },
-    { "nome": "Kênia Sousa Rios", "categoria": "pessoa", "grafia_oficial": "Kênia Sousa Rios", "claim_ids": ["CL-023", "CL-024", "CL-030"] },
-    { "nome": "Campo do Patu (Senador Pompeu)", "categoria": "toponimo", "grafia_oficial": "Campo do Patu (Senador Pompeu)", "claim_ids": ["CL-023", "CL-028"] },
-    { "nome": "Alagadiço", "categoria": "toponimo", "grafia_oficial": "Alagadiço (Fortaleza)", "claim_ids": ["CL-023"] },
-    { "nome": "Instituto do Ceará", "categoria": "instituicao", "grafia_oficial": "Instituto do Ceará (Histórico, Geográfico e Antropológico)", "claim_ids": ["CL-002", "CL-006", "CL-011", "CL-019"] },
-    { "nome": "Arquivo Público do Estado do Ceará (APEC)", "categoria": "instituicao", "grafia_oficial": "Arquivo Público do Estado do Ceará (APEC)", "claim_ids": ["CL-009", "CL-011"] },
-    { "nome": "IPHAN", "categoria": "instituicao", "grafia_oficial": "Instituto do Patrimônio Histórico e Artístico Nacional (IPHAN)", "claim_ids": ["CL-028"] },
-    { "nome": "Centro Dragão do Mar de Arte e Cultura (CDMAC)", "categoria": "instituicao", "grafia_oficial": "Centro Dragão do Mar de Arte e Cultura (CDMAC)", "claim_ids": ["CL-017", "CL-028"] },
-    { "nome": "Museu do Ceará", "categoria": "instituicao", "grafia_oficial": "Museu do Ceará", "claim_ids": ["CL-028"] },
-    { "nome": "Museu da Imagem e do Som do Ceará (MIS-CE)", "categoria": "instituicao", "grafia_oficial": "Museu da Imagem e do Som do Ceará (MIS-CE)", "claim_ids": ["CL-028", "CL-029"] },
-    { "nome": "Geopark Araripe", "categoria": "instituicao", "grafia_oficial": "Geopark Araripe (URCA)", "claim_ids": ["CL-029"] },
-    { "nome": "Museu de Paleontologia Plácido Cidade Nuvens", "categoria": "instituicao", "grafia_oficial": "Museu de Paleontologia Plácido Cidade Nuvens (Santana do Cariri)", "claim_ids": ["CL-029"] }
+    {
+      "nome": "Tremembé",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Tremembé",
+      "claim_ids": [
+        "CL-001",
+        "CL-010"
+      ]
+    },
+    {
+      "nome": "Potiguara",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Potiguara",
+      "claim_ids": [
+        "CL-001",
+        "CL-010"
+      ]
+    },
+    {
+      "nome": "Tabajara",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Tabajara",
+      "claim_ids": [
+        "CL-001",
+        "CL-010"
+      ]
+    },
+    {
+      "nome": "Kariri / Cariri",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Kariri (grafia histórica: Cariri)",
+      "claim_ids": [
+        "CL-001",
+        "CL-004",
+        "CL-010"
+      ]
+    },
+    {
+      "nome": "Tapeba",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Tapeba",
+      "claim_ids": [
+        "CL-010"
+      ]
+    },
+    {
+      "nome": "Pitaguary",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Pitaguary",
+      "claim_ids": [
+        "CL-010"
+      ]
+    },
+    {
+      "nome": "Jenipapo-Kanindé",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Jenipapo-Kanindé",
+      "claim_ids": [
+        "CL-010"
+      ]
+    },
+    {
+      "nome": "Anacé",
+      "categoria": "povo_indigena",
+      "grafia_oficial": "Anacé",
+      "claim_ids": [
+        "CL-010"
+      ]
+    },
+    {
+      "nome": "Forte de São Sebastião",
+      "categoria": "toponimo",
+      "grafia_oficial": "Forte de São Sebastião",
+      "claim_ids": [
+        "CL-002"
+      ]
+    },
+    {
+      "nome": "Forte Schoonenborch",
+      "categoria": "toponimo",
+      "grafia_oficial": "Forte Schoonenborch",
+      "claim_ids": [
+        "CL-002",
+        "CL-003"
+      ]
+    },
+    {
+      "nome": "Fortaleza de Nossa Senhora da Assunção",
+      "categoria": "toponimo",
+      "grafia_oficial": "Fortaleza de Nossa Senhora da Assunção",
+      "claim_ids": [
+        "CL-003"
+      ]
+    },
+    {
+      "nome": "Matias Beck",
+      "categoria": "pessoa",
+      "grafia_oficial": "Matias Beck",
+      "claim_ids": [
+        "CL-002"
+      ]
+    },
+    {
+      "nome": "Martim Soares Moreno",
+      "categoria": "pessoa",
+      "grafia_oficial": "Martim Soares Moreno",
+      "claim_ids": [
+        "CL-002"
+      ]
+    },
+    {
+      "nome": "Pedro Puntoni",
+      "categoria": "pessoa",
+      "grafia_oficial": "Pedro Puntoni",
+      "claim_ids": [
+        "CL-001",
+        "CL-004",
+        "CL-005"
+      ]
+    },
+    {
+      "nome": "Estêvão Martins Palitot",
+      "categoria": "pessoa",
+      "grafia_oficial": "Estêvão Martins Palitot",
+      "claim_ids": [
+        "CL-001",
+        "CL-009",
+        "CL-010"
+      ]
+    },
+    {
+      "nome": "Aracati",
+      "categoria": "toponimo",
+      "grafia_oficial": "Aracati",
+      "claim_ids": [
+        "CL-003",
+        "CL-006",
+        "CL-007"
+      ]
+    },
+    {
+      "nome": "Icó",
+      "categoria": "toponimo",
+      "grafia_oficial": "Icó",
+      "claim_ids": [
+        "CL-003",
+        "CL-006"
+      ]
+    },
+    {
+      "nome": "Sobral",
+      "categoria": "toponimo",
+      "grafia_oficial": "Sobral",
+      "claim_ids": [
+        "CL-006"
+      ]
+    },
+    {
+      "nome": "Bárbara de Alencar",
+      "categoria": "pessoa",
+      "grafia_oficial": "Bárbara de Alencar",
+      "claim_ids": [
+        "CL-012"
+      ]
+    },
+    {
+      "nome": "Tristão Gonçalves de Alencar Araripe",
+      "categoria": "pessoa",
+      "grafia_oficial": "Tristão Gonçalves de Alencar Araripe",
+      "claim_ids": [
+        "CL-011",
+        "CL-013"
+      ]
+    },
+    {
+      "nome": "Padre Mororó",
+      "categoria": "pessoa",
+      "grafia_oficial": "Gonçalo Inácio de Loyola Albuquerque e Melo (Padre Mororó)",
+      "claim_ids": [
+        "CL-011",
+        "CL-013"
+      ]
+    },
+    {
+      "nome": "Passeio Público de Fortaleza",
+      "categoria": "toponimo",
+      "grafia_oficial": "Passeio Público",
+      "claim_ids": [
+        "CL-013"
+      ]
+    },
+    {
+      "nome": "Rodolfo Teófilo",
+      "categoria": "pessoa",
+      "grafia_oficial": "Rodolfo Teófilo",
+      "claim_ids": [
+        "CL-014",
+        "CL-015",
+        "CL-022"
+      ]
+    },
+    {
+      "nome": "Sociedade Cearense Libertadora",
+      "categoria": "instituicao",
+      "grafia_oficial": "Sociedade Cearense Libertadora",
+      "claim_ids": [
+        "CL-016",
+        "CL-017"
+      ]
+    },
+    {
+      "nome": "O Libertador",
+      "categoria": "obra_periodico",
+      "grafia_oficial": "O Libertador",
+      "claim_ids": [
+        "CL-016",
+        "CL-018"
+      ]
+    },
+    {
+      "nome": "Dragão do Mar",
+      "categoria": "pessoa",
+      "grafia_oficial": "Francisco José do Nascimento (Dragão do Mar / Chico da Matilde)",
+      "claim_ids": [
+        "CL-017"
+      ]
+    },
+    {
+      "nome": "Acarape (Redenção)",
+      "categoria": "toponimo",
+      "grafia_oficial": "Acarape (atual Redenção)",
+      "claim_ids": [
+        "CL-018"
+      ]
+    },
+    {
+      "nome": "Manuel Sátiro de Oliveira Dias",
+      "categoria": "pessoa",
+      "grafia_oficial": "Manuel Sátiro de Oliveira Dias",
+      "claim_ids": [
+        "CL-018"
+      ]
+    },
+    {
+      "nome": "Raimundo Girão",
+      "categoria": "pessoa",
+      "grafia_oficial": "Raimundo Girão",
+      "claim_ids": [
+        "CL-017",
+        "CL-019"
+      ]
+    },
+    {
+      "nome": "Pedro Alberto de Oliveira Silva",
+      "categoria": "pessoa",
+      "grafia_oficial": "Pedro Alberto de Oliveira Silva",
+      "claim_ids": [
+        "CL-008",
+        "CL-019"
+      ]
+    },
+    {
+      "nome": "Eurípedes Antônio Funes",
+      "categoria": "pessoa",
+      "grafia_oficial": "Eurípedes Antônio Funes",
+      "claim_ids": [
+        "CL-008",
+        "CL-017",
+        "CL-019",
+        "CL-020"
+      ]
+    },
+    {
+      "nome": "Padre Cícero Romão Batista",
+      "categoria": "pessoa",
+      "grafia_oficial": "Padre Cícero Romão Batista",
+      "claim_ids": [
+        "CL-021",
+        "CL-022",
+        "CL-025"
+      ]
+    },
+    {
+      "nome": "Floro Bartolomeu da Costa",
+      "categoria": "pessoa",
+      "grafia_oficial": "Floro Bartolomeu da Costa",
+      "claim_ids": [
+        "CL-021",
+        "CL-022"
+      ]
+    },
+    {
+      "nome": "Marcos Franco Rabelo",
+      "categoria": "pessoa",
+      "grafia_oficial": "Marcos Franco Rabelo",
+      "claim_ids": [
+        "CL-022"
+      ]
+    },
+    {
+      "nome": "Ralph Della Cava",
+      "categoria": "pessoa",
+      "grafia_oficial": "Ralph Della Cava",
+      "claim_ids": [
+        "CL-021",
+        "CL-022"
+      ]
+    },
+    {
+      "nome": "Beato José Lourenço",
+      "categoria": "pessoa",
+      "grafia_oficial": "José Lourenço da Silva (Beato José Lourenço)",
+      "claim_ids": [
+        "CL-025",
+        "CL-026"
+      ]
+    },
+    {
+      "nome": "Manoel Cordeiro Neto",
+      "categoria": "pessoa",
+      "grafia_oficial": "Capitão Manoel Cordeiro Neto",
+      "claim_ids": [
+        "CL-026"
+      ]
+    },
+    {
+      "nome": "Francisco de Meneses Pimentel",
+      "categoria": "pessoa",
+      "grafia_oficial": "Francisco de Meneses Pimentel",
+      "claim_ids": [
+        "CL-026"
+      ]
+    },
+    {
+      "nome": "Francisco Régis Lopes Ramos",
+      "categoria": "pessoa",
+      "grafia_oficial": "Francisco Régis Lopes Ramos",
+      "claim_ids": [
+        "CL-026",
+        "CL-027"
+      ]
+    },
+    {
+      "nome": "Domingos Sávio de Almeida Cordeiro",
+      "categoria": "pessoa",
+      "grafia_oficial": "Domingos Sávio de Almeida Cordeiro",
+      "claim_ids": [
+        "CL-025",
+        "CL-026",
+        "CL-027"
+      ]
+    },
+    {
+      "nome": "Luitgarde Oliveira Cavalcante Barros",
+      "categoria": "pessoa",
+      "grafia_oficial": "Luitgarde Oliveira Cavalcante Barros",
+      "claim_ids": [
+        "CL-025",
+        "CL-026"
+      ]
+    },
+    {
+      "nome": "Frederico de Castro Neves",
+      "categoria": "pessoa",
+      "grafia_oficial": "Frederico de Castro Neves",
+      "claim_ids": [
+        "CL-014",
+        "CL-023",
+        "CL-030"
+      ]
+    },
+    {
+      "nome": "Kênia Sousa Rios",
+      "categoria": "pessoa",
+      "grafia_oficial": "Kênia Sousa Rios",
+      "claim_ids": [
+        "CL-023",
+        "CL-024",
+        "CL-030"
+      ]
+    },
+    {
+      "nome": "Campo do Patu (Senador Pompeu)",
+      "categoria": "toponimo",
+      "grafia_oficial": "Campo do Patu (Senador Pompeu)",
+      "claim_ids": [
+        "CL-023",
+        "CL-028"
+      ]
+    },
+    {
+      "nome": "Alagadiço",
+      "categoria": "toponimo",
+      "grafia_oficial": "Alagadiço (Fortaleza)",
+      "claim_ids": [
+        "CL-023"
+      ]
+    },
+    {
+      "nome": "Instituto do Ceará",
+      "categoria": "instituicao",
+      "grafia_oficial": "Instituto do Ceará (Histórico, Geográfico e Antropológico)",
+      "claim_ids": [
+        "CL-002",
+        "CL-006",
+        "CL-011",
+        "CL-019"
+      ]
+    },
+    {
+      "nome": "Arquivo Público do Estado do Ceará (APEC)",
+      "categoria": "instituicao",
+      "grafia_oficial": "Arquivo Público do Estado do Ceará (APEC)",
+      "claim_ids": [
+        "CL-009",
+        "CL-011"
+      ]
+    },
+    {
+      "nome": "IPHAN",
+      "categoria": "instituicao",
+      "grafia_oficial": "Instituto do Patrimônio Histórico e Artístico Nacional (IPHAN)",
+      "claim_ids": [
+        "CL-028"
+      ]
+    },
+    {
+      "nome": "Centro Dragão do Mar de Arte e Cultura (CDMAC)",
+      "categoria": "instituicao",
+      "grafia_oficial": "Centro Dragão do Mar de Arte e Cultura (CDMAC)",
+      "claim_ids": [
+        "CL-017",
+        "CL-028"
+      ]
+    },
+    {
+      "nome": "Museu do Ceará",
+      "categoria": "instituicao",
+      "grafia_oficial": "Museu do Ceará",
+      "claim_ids": [
+        "CL-028"
+      ]
+    },
+    {
+      "nome": "Museu da Imagem e do Som do Ceará (MIS-CE)",
+      "categoria": "instituicao",
+      "grafia_oficial": "Museu da Imagem e do Som do Ceará (MIS-CE)",
+      "claim_ids": [
+        "CL-028",
+        "CL-029"
+      ]
+    },
+    {
+      "nome": "Geopark Araripe",
+      "categoria": "instituicao",
+      "grafia_oficial": "Geopark Araripe (URCA)",
+      "claim_ids": [
+        "CL-029"
+      ]
+    },
+    {
+      "nome": "Museu de Paleontologia Plácido Cidade Nuvens",
+      "categoria": "instituicao",
+      "grafia_oficial": "Museu de Paleontologia Plácido Cidade Nuvens (Santana do Cariri)",
+      "claim_ids": [
+        "CL-029"
+      ]
+    }
   ],
   "nodes": [
     {
@@ -350,10 +1733,23 @@
       "title": "Povos Originários e Territorialidades",
       "subtitle": "Tremembé, Potiguara, Tabajara, Kariri e a crítica ao rótulo 'Tapuia'",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS104", "EF06HI08"],
-      "claimIds": ["CL-001"],
-      "sourceIds": ["SRC-01", "SRC-05"],
-      "jandaiaIntro": "Antes de qualquer forte europeu, o território cearense já era habitado por diversos povos indígenas com línguas e territorialidades distintas."
+      "bnccCodes": [
+        "EM13CHS104",
+        "EF06HI08"
+      ],
+      "claimIds": [
+        "CL-001"
+      ],
+      "sourceIds": [
+        "SRC-01",
+        "SRC-05"
+      ],
+      "jandaiaIntro": "Antes de qualquer forte europeu, o território cearense já era habitado por diversos povos indígenas com línguas e territorialidades distintas.",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ]
     },
     {
       "id": "u1-n2-matias-beck",
@@ -367,10 +1763,32 @@
       "title": "Diário de Matias Beck e Fortes (1649–1726)",
       "subtitle": "Mucuripe, Pajeú, Forte Schoonenborch e Vila da Fortaleza (13/04/1726)",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS101", "EF07HI10", "EM13CHS204", "EF07HI11"],
-      "claimIds": ["CL-002", "CL-003"],
-      "sourceIds": ["SRC-02", "SRC-22"],
-      "jandaiaIntro": "Vamos abrir o Diário de 1649 (PS-01) e observar como a expedição neerlandesa dependeu de mediadores indígenas."
+      "bnccCodes": [
+        "EM13CHS101",
+        "EF07HI10",
+        "EM13CHS204",
+        "EF07HI11"
+      ],
+      "claimIds": [
+        "CL-002",
+        "CL-003"
+      ],
+      "sourceIds": [
+        "SRC-02",
+        "SRC-22"
+      ],
+      "jandaiaIntro": "Vamos abrir o Diário de 1649 (PS-01) e observar como a expedição neerlandesa dependeu de mediadores indígenas.",
+      "examTags": [
+        "BNCC",
+        "UECE",
+        "IFCE"
+      ],
+      "icebergPortal": {
+        "dossierId": "dos-arqueologia-cariri",
+        "areaId": "arqueologia_patrimonio",
+        "label": "Portal: Patrimônio & Arqueologia",
+        "questionTeaser": "Compare marcos coloniais com o Geopark Araripe e cultura material."
+      }
     },
     {
       "id": "u1-n3-guerra-barbaros",
@@ -384,10 +1802,24 @@
       "title": "Guerra dos Bárbaros (1650–1720)",
       "subtitle": "Sesmarias, pecuária e o debate sobre a 'Confederação dos Cariris'",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS203", "EF07HI09", "EM13CHS105"],
-      "claimIds": ["CL-004", "CL-005"],
-      "sourceIds": ["SRC-03"],
-      "jandaiaIntro": "Cuidado com o anacronismo: por que 'Confederação dos Cariris' não descreve um Estado militar unificado?"
+      "bnccCodes": [
+        "EM13CHS203",
+        "EF07HI09",
+        "EM13CHS105"
+      ],
+      "claimIds": [
+        "CL-004",
+        "CL-005"
+      ],
+      "sourceIds": [
+        "SRC-03"
+      ],
+      "jandaiaIntro": "Cuidado com o anacronismo: por que 'Confederação dos Cariris' não descreve um Estado militar unificado?",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ]
     },
     {
       "id": "u1-n4-charqueadas-escravidao",
@@ -401,10 +1833,30 @@
       "title": "Charqueadas, Secas e Escravidão Colonial",
       "subtitle": "Aracati, Sobral, Icó, crises de 1777–1778 / 1790–1793 e trabalho cativo",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS201", "EF07HI13", "EM13CHS304", "EM13CHS401", "EF07HI12"],
-      "claimIds": ["CL-006", "CL-007", "CL-008"],
-      "sourceIds": ["SRC-06", "SRC-13", "SRC-14"],
-      "jandaiaIntro": "O sertão cearense não era isolado: suas oficinas de carne seca conectavam o Ceará ao mercado atlântico."
+      "bnccCodes": [
+        "EM13CHS201",
+        "EF07HI13",
+        "EM13CHS304",
+        "EM13CHS401",
+        "EF07HI12"
+      ],
+      "claimIds": [
+        "CL-006",
+        "CL-007",
+        "CL-008"
+      ],
+      "sourceIds": [
+        "SRC-06",
+        "SRC-13",
+        "SRC-14"
+      ],
+      "jandaiaIntro": "O sertão cearense não era isolado: suas oficinas de carne seca conectavam o Ceará ao mercado atlântico.",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ]
     },
     {
       "id": "u1-n5-bau-colonial",
@@ -418,10 +1870,19 @@
       "title": "Baú de Arquivo Colonial",
       "subtitle": "Recompensa em Sementes (SMT) pela jornada na Unidade 1",
       "totalSessions": 1,
-      "bnccCodes": ["EM13CHS104"],
-      "claimIds": ["CL-001"],
-      "sourceIds": ["SRC-01"],
-      "chestSmtReward": 30
+      "bnccCodes": [
+        "EM13CHS104"
+      ],
+      "claimIds": [
+        "CL-001"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "chestSmtReward": 30,
+      "examTags": [
+        "BNCC"
+      ]
     },
     {
       "id": "u1-n6-apagamento-etnogenese",
@@ -435,10 +1896,32 @@
       "title": "Relatório de 1863 e Etnogênese",
       "subtitle": "Do apagamento jurídico oficial às retomadas indígenas contemporâneas",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS102", "EF08HI21", "EM13CHS601", "EF09HI36"],
-      "claimIds": ["CL-009", "CL-010"],
-      "sourceIds": ["SRC-04", "SRC-05"],
-      "jandaiaIntro": "Atenção ao selo ABSTRACT-ONLY em PS-02: vamos analisar como o Relatório de 1863 tentou apagar identidades indígenas."
+      "bnccCodes": [
+        "EM13CHS102",
+        "EF08HI21",
+        "EM13CHS601",
+        "EF09HI36"
+      ],
+      "claimIds": [
+        "CL-009",
+        "CL-010"
+      ],
+      "sourceIds": [
+        "SRC-04",
+        "SRC-05"
+      ],
+      "jandaiaIntro": "Atenção ao selo ABSTRACT-ONLY em PS-02: vamos analisar como o Relatório de 1863 tentou apagar identidades indígenas.",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ],
+      "icebergPortal": {
+        "dossierId": "dos-indigena-etnogenese",
+        "areaId": "indigena_afro",
+        "label": "Portal: Relatório de 1863 & Etnogênese",
+        "questionTeaser": "Cruze o apagamento burocrático com a memória oral indígena."
+      }
     },
     {
       "id": "u1-n7-revisao-u1",
@@ -452,10 +1935,31 @@
       "title": "Revisão da Unidade 1",
       "subtitle": "Síntese de fontes, cronologias e conceitos coloniais",
       "totalSessions": 1,
-      "bnccCodes": ["EM13CHS101", "EM13CHS105", "EM13CHS601"],
-      "claimIds": ["CL-001", "CL-004", "CL-007", "CL-009", "CL-010"],
-      "sourceIds": ["SRC-02", "SRC-03", "SRC-04", "SRC-05"],
-      "fixedXpAward": 20
+      "bnccCodes": [
+        "EM13CHS101",
+        "EM13CHS105",
+        "EM13CHS601"
+      ],
+      "claimIds": [
+        "CL-001",
+        "CL-004",
+        "CL-007",
+        "CL-009",
+        "CL-010"
+      ],
+      "sourceIds": [
+        "SRC-02",
+        "SRC-03",
+        "SRC-04",
+        "SRC-05"
+      ],
+      "fixedXpAward": 20,
+      "examTags": [
+        "BNCC",
+        "UECE",
+        "IFCE"
+      ],
+      "isCapstoneDossier": true
     },
     {
       "id": "u1-n8-teste-u1",
@@ -469,10 +1973,31 @@
       "title": "Avaliação da Unidade 1",
       "subtitle": "Salto ou validação integral da Unidade 1",
       "totalSessions": 1,
-      "bnccCodes": ["EM13CHS101", "EM13CHS203", "EM13CHS304"],
-      "claimIds": ["CL-002", "CL-003", "CL-004", "CL-006", "CL-008"],
-      "sourceIds": ["SRC-02", "SRC-03", "SRC-06", "SRC-22"],
-      "fixedXpAward": 20
+      "bnccCodes": [
+        "EM13CHS101",
+        "EM13CHS203",
+        "EM13CHS304"
+      ],
+      "claimIds": [
+        "CL-002",
+        "CL-003",
+        "CL-004",
+        "CL-006",
+        "CL-008"
+      ],
+      "sourceIds": [
+        "SRC-02",
+        "SRC-03",
+        "SRC-06",
+        "SRC-22"
+      ],
+      "fixedXpAward": 20,
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ]
     },
     {
       "id": "u2-n1-confederacao-equador",
@@ -486,10 +2011,35 @@
       "title": "Confederação do Equador (1824–1825)",
       "subtitle": "Grande Conselho (26/08/1824), Bárbara de Alencar, Tristão Gonçalves e Padre Mororó",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS603", "EF08HI16", "EM13CHS102", "EF08HI15", "EM13CHS503"],
-      "claimIds": ["CL-011", "CL-012", "CL-013"],
-      "sourceIds": ["SRC-07", "SRC-23"],
-      "jandaiaIntro": "Analisemos a ata de 26/08/1824 (PS-03) e o sentido político de 'escravizar-nos' frente ao Primeiro Reinado."
+      "bnccCodes": [
+        "EM13CHS603",
+        "EF08HI16",
+        "EM13CHS102",
+        "EF08HI15",
+        "EM13CHS503"
+      ],
+      "claimIds": [
+        "CL-011",
+        "CL-012",
+        "CL-013"
+      ],
+      "sourceIds": [
+        "SRC-07",
+        "SRC-23"
+      ],
+      "jandaiaIntro": "Analisemos a ata de 26/08/1824 (PS-03) e o sentido político de 'escravizar-nos' frente ao Primeiro Reinado.",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ],
+      "icebergPortal": {
+        "dossierId": "dos-politica-equador",
+        "areaId": "politica_estado",
+        "label": "Portal: Ata de 1824 em Debate",
+        "questionTeaser": "Analise a disputa retórica entre o Conselho e o Império."
+      }
     },
     {
       "id": "u2-n2-grande-seca-1877",
@@ -503,10 +2053,26 @@
       "title": "Grande Seca de 1877–1879 e Rodolfo Teófilo",
       "subtitle": "Retirantes, epidemia de varíola ('Dia dos Mil Mortos') e crítica à 'habitual incúria'",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS201", "EF08HI15", "EM13CHS304"],
-      "claimIds": ["CL-014", "CL-015"],
-      "sourceIds": ["SRC-08", "SRC-09", "SRC-24"],
-      "jandaiaIntro": "Tratamos este tema com sobriedade documental: o testemunho de Rodolfo Teófilo (PS-04) denuncia a omissão estatal."
+      "bnccCodes": [
+        "EM13CHS201",
+        "EF08HI15",
+        "EM13CHS304"
+      ],
+      "claimIds": [
+        "CL-014",
+        "CL-015"
+      ],
+      "sourceIds": [
+        "SRC-08",
+        "SRC-09",
+        "SRC-24"
+      ],
+      "jandaiaIntro": "Tratamos este tema com sobriedade documental: o testemunho de Rodolfo Teófilo (PS-04) denuncia a omissão estatal.",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ]
     },
     {
       "id": "u2-n3-libertadora-jangadeiros",
@@ -520,10 +2086,36 @@
       "title": "Abolicionismo Cearense (1880–1884)",
       "subtitle": "Sala de Aço (30/01/1881), Dragão do Mar (30/08/1881), Acarape (01/01/1883) e 25/03/1884",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS101", "EF08HI19", "EM13CHS401", "EF08HI20", "EM13CHS605"],
-      "claimIds": ["CL-016", "CL-017", "CL-018"],
-      "sourceIds": ["SRC-10", "SRC-11", "SRC-14"],
-      "jandaiaIntro": "Compare a radicalidade da 'Sala de Aço' (PS-05) com o ofício oficial de Sátiro Dias (PS-06)."
+      "bnccCodes": [
+        "EM13CHS101",
+        "EF08HI19",
+        "EM13CHS401",
+        "EF08HI20",
+        "EM13CHS605"
+      ],
+      "claimIds": [
+        "CL-016",
+        "CL-017",
+        "CL-018"
+      ],
+      "sourceIds": [
+        "SRC-10",
+        "SRC-11",
+        "SRC-14"
+      ],
+      "jandaiaIntro": "Compare a radicalidade da 'Sala de Aço' (PS-05) com o ofício oficial de Sátiro Dias (PS-06).",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ],
+      "icebergPortal": {
+        "dossierId": "dos-social-jangadeiros",
+        "areaId": "social_popular",
+        "label": "Portal: Jangadeiros & o Porto (1881)",
+        "questionTeaser": "Confronte a ata da elite letrada com o bloqueio popular no litoral."
+      }
     },
     {
       "id": "u2-n4-bau-abolicionismo",
@@ -537,10 +2129,19 @@
       "title": "Baú da Data Magna",
       "subtitle": "Recompensa em Sementes (SMT) pelas fontes do século XIX",
       "totalSessions": 1,
-      "bnccCodes": ["EM13CHS605"],
-      "claimIds": ["CL-018"],
-      "sourceIds": ["SRC-11"],
-      "chestSmtReward": 30
+      "bnccCodes": [
+        "EM13CHS605"
+      ],
+      "claimIds": [
+        "CL-018"
+      ],
+      "sourceIds": [
+        "SRC-11"
+      ],
+      "chestSmtReward": 30,
+      "examTags": [
+        "BNCC"
+      ]
     },
     {
       "id": "u2-n5-mito-terra-da-luz",
@@ -554,10 +2155,33 @@
       "title": "Controvérsia: O Mito da 'Terra da Luz'",
       "subtitle": "Raimundo Girão vs. Pedro Alberto Silva e Eurípedes Funes, e os limites pós-1884",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS102", "EF08HI27", "EM13CHS601", "EF08HI20"],
-      "claimIds": ["CL-019", "CL-020"],
-      "sourceIds": ["SRC-12", "SRC-13", "SRC-14"],
-      "jandaiaIntro": "Aqui colocamos três vertentes historiográficas em diálogo direto para desconstruir o mito da ausência de escravidão."
+      "bnccCodes": [
+        "EM13CHS102",
+        "EF08HI27",
+        "EM13CHS601",
+        "EF08HI20"
+      ],
+      "claimIds": [
+        "CL-019",
+        "CL-020"
+      ],
+      "sourceIds": [
+        "SRC-12",
+        "SRC-13",
+        "SRC-14"
+      ],
+      "jandaiaIntro": "Aqui colocamos três vertentes historiográficas em diálogo direto para desconstruir o mito da ausência de escravidão.",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ],
+      "icebergPortal": {
+        "dossierId": "dos-cultural-terra-da-luz",
+        "areaId": "cultural_imprensa",
+        "label": "Portal: Crítica da Terra da Luz",
+        "questionTeaser": "Investigue o título como monumento e memória pública (Le Goff)."
+      }
     },
     {
       "id": "u2-n6-revisao-u2",
@@ -571,10 +2195,31 @@
       "title": "Revisão da Unidade 2",
       "subtitle": "Século XIX cearense: república, secas e pós-abolição",
       "totalSessions": 1,
-      "bnccCodes": ["EM13CHS102", "EM13CHS401", "EM13CHS603"],
-      "claimIds": ["CL-011", "CL-014", "CL-017", "CL-019", "CL-020"],
-      "sourceIds": ["SRC-07", "SRC-08", "SRC-11", "SRC-14"],
-      "fixedXpAward": 20
+      "bnccCodes": [
+        "EM13CHS102",
+        "EM13CHS401",
+        "EM13CHS603"
+      ],
+      "claimIds": [
+        "CL-011",
+        "CL-014",
+        "CL-017",
+        "CL-019",
+        "CL-020"
+      ],
+      "sourceIds": [
+        "SRC-07",
+        "SRC-08",
+        "SRC-11",
+        "SRC-14"
+      ],
+      "fixedXpAward": 20,
+      "examTags": [
+        "BNCC",
+        "UECE",
+        "IFCE"
+      ],
+      "isCapstoneDossier": true
     },
     {
       "id": "u2-n7-teste-u2",
@@ -588,10 +2233,31 @@
       "title": "Avaliação da Unidade 2",
       "subtitle": "Validação integral dos marcos de 1824 a 1884",
       "totalSessions": 1,
-      "bnccCodes": ["EM13CHS101", "EM13CHS102", "EM13CHS605"],
-      "claimIds": ["CL-012", "CL-013", "CL-015", "CL-016", "CL-018"],
-      "sourceIds": ["SRC-08", "SRC-10", "SRC-11", "SRC-23"],
-      "fixedXpAward": 20
+      "bnccCodes": [
+        "EM13CHS101",
+        "EM13CHS102",
+        "EM13CHS605"
+      ],
+      "claimIds": [
+        "CL-012",
+        "CL-013",
+        "CL-015",
+        "CL-016",
+        "CL-018"
+      ],
+      "sourceIds": [
+        "SRC-08",
+        "SRC-10",
+        "SRC-11",
+        "SRC-23"
+      ],
+      "fixedXpAward": 20,
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ]
     },
     {
       "id": "u3-n1-pacto-sedicao-juazeiro",
@@ -605,10 +2271,27 @@
       "title": "Pacto dos Coronéis e Sedição de Juazeiro",
       "subtitle": "04/10/1911 (PS-07 ABSTRACT-ONLY), Franco Rabelo, Floro Bartolomeu e Ralph Della Cava",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS602", "EF09HI01", "EM13CHS603"],
-      "claimIds": ["CL-021", "CL-022"],
-      "sourceIds": ["SRC-15", "SRC-16", "SRC-20"],
-      "jandaiaIntro": "Vamos examinar como Juazeiro articulou religiosidade popular, coronelismo e política federal em 1911–1914."
+      "bnccCodes": [
+        "EM13CHS602",
+        "EF09HI01",
+        "EM13CHS603"
+      ],
+      "claimIds": [
+        "CL-021",
+        "CL-022"
+      ],
+      "sourceIds": [
+        "SRC-15",
+        "SRC-16",
+        "SRC-20"
+      ],
+      "jandaiaIntro": "Vamos examinar como Juazeiro articulou religiosidade popular, coronelismo e política federal em 1911–1914.",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ]
     },
     {
       "id": "u3-n2-campos-concentracao",
@@ -622,10 +2305,32 @@
       "title": "Campos de Concentração das Secas (1915/1932)",
       "subtitle": "Alagadiço, Patu, Buriti, Cariús e o discurso higienista em O Povo (PS-08)",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS201", "EF09HI05", "EM13CHS503", "EF09HI26"],
-      "claimIds": ["CL-023", "CL-024"],
-      "sourceIds": ["SRC-17", "SRC-18"],
-      "jandaiaIntro": "Leia os recortes de O Povo e o Relatório de 1932 com olhar crítico sobre o vocabulário higienista."
+      "bnccCodes": [
+        "EM13CHS201",
+        "EF09HI05",
+        "EM13CHS503",
+        "EF09HI26"
+      ],
+      "claimIds": [
+        "CL-023",
+        "CL-024"
+      ],
+      "sourceIds": [
+        "SRC-17",
+        "SRC-18"
+      ],
+      "jandaiaIntro": "Leia os recortes de O Povo e o Relatório de 1932 com olhar crítico sobre o vocabulário higienista.",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ],
+      "icebergPortal": {
+        "dossierId": "dos-economica-secas-1915",
+        "areaId": "economica_sertao",
+        "label": "Portal: Secas e Campos de 1932",
+        "questionTeaser": "Confronte o relatório da Interventoria com o jornal O Povo."
+      }
     },
     {
       "id": "u3-n3-caldeirao-historia-oral",
@@ -639,10 +2344,35 @@
       "title": "Caldeirão (1926–1937) e História Oral",
       "subtitle": "Beato José Lourenço, invasão (11/09/1936), maio de 1937 e arquivos policiais vs. História Oral",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS501", "EF09HI06", "EM13CHS503", "EF09HI26", "EM13CHS103", "EF06HI02"],
-      "claimIds": ["CL-025", "CL-026", "CL-027"],
-      "sourceIds": ["SRC-19", "SRC-20"],
-      "jandaiaIntro": "Como confrontar inquéritos policiais marcados pelo estigma anticomunista com a História Oral de sobreviventes?"
+      "bnccCodes": [
+        "EM13CHS501",
+        "EF09HI06",
+        "EM13CHS503",
+        "EF09HI26",
+        "EM13CHS103",
+        "EF06HI02"
+      ],
+      "claimIds": [
+        "CL-025",
+        "CL-026",
+        "CL-027"
+      ],
+      "sourceIds": [
+        "SRC-19",
+        "SRC-20"
+      ],
+      "jandaiaIntro": "Como confrontar inquéritos policiais marcados pelo estigma anticomunista com a História Oral de sobreviventes?",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ],
+      "icebergPortal": {
+        "dossierId": "dos-onhb-caldeirao-1936",
+        "areaId": "social_popular",
+        "label": "Portal ONHB: Inquérito do Caldeirão",
+        "questionTeaser": "Leia um processo policial hostil a contrapelo (Marc Bloch)."
+      }
     },
     {
       "id": "u3-n4-bau-memoria",
@@ -656,10 +2386,19 @@
       "title": "Baú da Memória e Patrimônio",
       "subtitle": "Recompensa em Sementes (SMT) pelos estudos republicanos",
       "totalSessions": 1,
-      "bnccCodes": ["EM13CHS104"],
-      "claimIds": ["CL-028"],
-      "sourceIds": ["SRC-21"],
-      "chestSmtReward": 30
+      "bnccCodes": [
+        "EM13CHS104"
+      ],
+      "claimIds": [
+        "CL-028"
+      ],
+      "sourceIds": [
+        "SRC-21"
+      ],
+      "chestSmtReward": 30,
+      "examTags": [
+        "BNCC"
+      ]
     },
     {
       "id": "u3-n5-patrimonio-geopark",
@@ -673,10 +2412,31 @@
       "title": "Patrimônio, Geopark Araripe e Semiárido",
       "subtitle": "Museus públicos, Ubirajara jubatus e convivência com o semiárido",
       "totalSessions": 2,
-      "bnccCodes": ["EM13CHS104", "EF09HI23", "EM13CHS106", "EF09HI05", "EM13CHS606"],
-      "claimIds": ["CL-028", "CL-029", "CL-030"],
-      "sourceIds": ["SRC-21", "SRC-09", "SRC-17"],
-      "jandaiaIntro": "Da repatriação fóssil no Araripe às tecnologias sociais de convivência com o semiárido!"
+      "bnccCodes": [
+        "EM13CHS104",
+        "EF09HI23",
+        "EM13CHS106",
+        "EF09HI05",
+        "EM13CHS606"
+      ],
+      "claimIds": [
+        "CL-028",
+        "CL-029",
+        "CL-030"
+      ],
+      "sourceIds": [
+        "SRC-21",
+        "SRC-09",
+        "SRC-17"
+      ],
+      "jandaiaIntro": "Da repatriação fóssil no Araripe às tecnologias sociais de convivência com o semiárido!",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ],
+      "isCapstoneDossier": true
     },
     {
       "id": "u3-n6-revisao-u3",
@@ -690,10 +2450,31 @@
       "title": "Revisão da Unidade 3",
       "subtitle": "Síntese crítica de fontes republicanas e patrimônio",
       "totalSessions": 1,
-      "bnccCodes": ["EM13CHS103", "EM13CHS503", "EM13CHS606"],
-      "claimIds": ["CL-022", "CL-023", "CL-026", "CL-027", "CL-030"],
-      "sourceIds": ["SRC-16", "SRC-18", "SRC-20", "SRC-21"],
-      "fixedXpAward": 20
+      "bnccCodes": [
+        "EM13CHS103",
+        "EM13CHS503",
+        "EM13CHS606"
+      ],
+      "claimIds": [
+        "CL-022",
+        "CL-023",
+        "CL-026",
+        "CL-027",
+        "CL-030"
+      ],
+      "sourceIds": [
+        "SRC-16",
+        "SRC-18",
+        "SRC-20",
+        "SRC-21"
+      ],
+      "fixedXpAward": 20,
+      "examTags": [
+        "BNCC",
+        "UECE",
+        "IFCE"
+      ],
+      "isCapstoneDossier": true
     },
     {
       "id": "u3-n7-teste-u3",
@@ -707,10 +2488,31 @@
       "title": "Avaliação Final do Curso Piloto",
       "subtitle": "Integração das Unidades 1, 2 e 3 da História do Ceará",
       "totalSessions": 1,
-      "bnccCodes": ["EM13CHS101", "EM13CHS106", "EM13CHS606"],
-      "claimIds": ["CL-021", "CL-024", "CL-025", "CL-028", "CL-029"],
-      "sourceIds": ["SRC-15", "SRC-18", "SRC-20", "SRC-21"],
-      "fixedXpAward": 20
+      "bnccCodes": [
+        "EM13CHS101",
+        "EM13CHS106",
+        "EM13CHS606"
+      ],
+      "claimIds": [
+        "CL-021",
+        "CL-024",
+        "CL-025",
+        "CL-028",
+        "CL-029"
+      ],
+      "sourceIds": [
+        "SRC-15",
+        "SRC-18",
+        "SRC-20",
+        "SRC-21"
+      ],
+      "fixedXpAward": 20,
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ]
     }
   ],
   "challenges": [
@@ -728,10 +2530,22 @@
       "prompt": "Antes da chegada dos colonizadores europeus, o território hoje chamado Ceará abrigava povos como Potiguara, Tabajara, Tremembé e Kariri. Por que a historiografia contemporânea critica o uso do rótulo colonial 'Tapuia'?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Porque 'Tapuia' homogeneizava dezenas de povos não-Tupi distintos sob o estigma colonial de alteridade e 'barbárie'." },
-          { "id": "opt-b", "text": "Porque 'Tapuia' era o nome próprio de um único império centralizado que governava todo o litoral cearense." },
-          { "id": "opt-c", "text": "Porque não havia populações indígenas no interior do semiárido antes do século XVIII." },
-          { "id": "opt-d", "text": "Porque todos os povos indígenas do Ceará falavam exclusivamente a língua Tupi-Guarani." }
+          {
+            "id": "opt-a",
+            "text": "Porque 'Tapuia' homogeneizava dezenas de povos não-Tupi distintos sob o estigma colonial de alteridade e 'barbárie'."
+          },
+          {
+            "id": "opt-b",
+            "text": "Porque 'Tapuia' era o nome próprio de um único império centralizado que governava todo o litoral cearense."
+          },
+          {
+            "id": "opt-c",
+            "text": "Porque não havia populações indígenas no interior do semiárido antes do século XVIII."
+          },
+          {
+            "id": "opt-d",
+            "text": "Porque todos os povos indígenas do Ceará falavam exclusivamente a língua Tupi-Guarani."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -757,10 +2571,26 @@
       "prompt": "Associe os termos e povos da história colonial cearense às suas definições oficiais no glossário:",
       "payload": {
         "pairs": [
-          { "id": "p1", "term": "Tapuia", "definition": "Designação genérica colonial aplicada a povos indígenas não-Tupi do interior, associada ao estigma da 'barbárie'." },
-          { "id": "p2", "term": "Sesmaria", "definition": "Lote de terra concedido pela Coroa portuguesa a colonos, instrumento central da expansão pecuarista." },
-          { "id": "p3", "term": "Etnogênese", "definition": "Processo pelo qual coletividades indígenas antes ocultadas rearticulam sua identidade e luta territorial." },
-          { "id": "p4", "term": "Charqueadas", "definition": "Estabelecimentos coloniais litorâneos e fluviais destinados à salga e secagem da carne bovina." }
+          {
+            "id": "p1",
+            "term": "Tapuia",
+            "definition": "Designação genérica colonial aplicada a povos indígenas não-Tupi do interior, associada ao estigma da 'barbárie'."
+          },
+          {
+            "id": "p2",
+            "term": "Sesmaria",
+            "definition": "Lote de terra concedido pela Coroa portuguesa a colonos, instrumento central da expansão pecuarista."
+          },
+          {
+            "id": "p3",
+            "term": "Etnogênese",
+            "definition": "Processo pelo qual coletividades indígenas antes ocultadas rearticulam sua identidade e luta territorial."
+          },
+          {
+            "id": "p4",
+            "term": "Charqueadas",
+            "definition": "Estabelecimentos coloniais litorâneos e fluviais destinados à salga e secagem da carne bovina."
+          }
         ]
       },
       "explanation": {
@@ -793,14 +2623,32 @@
         "singleSource": true,
         "archivalRef": "Revista Trimensal do Instituto do Ceará, Tomo XVII, 1903 (SRC-02; restante do diário: ABSTRACT-ONLY; SINGLE-SOURCE)",
         "historicalGlossary": [
-          { "term": "WIC", "modernMeaning": "Companhia Neerlandesa das Índias Ocidentais." },
-          { "term": "índios amigos", "modernMeaning": "Lideranças e grupos indígenas aliados aos neerlandeses na mediação diplomática." }
+          {
+            "term": "WIC",
+            "modernMeaning": "Companhia Neerlandesa das Índias Ocidentais."
+          },
+          {
+            "term": "índios amigos",
+            "modernMeaning": "Lideranças e grupos indígenas aliados aos neerlandeses na mediação diplomática."
+          }
         ],
         "options": [
-          { "id": "opt-a", "text": "A expedição unia ocupação militar e busca de minas de prata, dependendo da mediação diplomática de lideranças indígenas aliadas." },
-          { "id": "opt-b", "text": "A frota neerlandesa encontrou o litoral desabitado e ergueu o forte sem qualquer contato indígena." },
-          { "id": "opt-c", "text": "Matias Beck desembarcou exclusivamente para instalar charqueadas em Aracati em 1649." },
-          { "id": "opt-d", "text": "Os neerlandeses romperam toda aliança com indígenas antes de sair do Recife." }
+          {
+            "id": "opt-a",
+            "text": "A expedição unia ocupação militar e busca de minas de prata, dependendo da mediação diplomática de lideranças indígenas aliadas."
+          },
+          {
+            "id": "opt-b",
+            "text": "A frota neerlandesa encontrou o litoral desabitado e ergueu o forte sem qualquer contato indígena."
+          },
+          {
+            "id": "opt-c",
+            "text": "Matias Beck desembarcou exclusivamente para instalar charqueadas em Aracati em 1649."
+          },
+          {
+            "id": "opt-d",
+            "text": "Os neerlandeses romperam toda aliança com indígenas antes de sair do Recife."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -826,12 +2674,33 @@
       "prompt": "Ordene cronologicamente os marcos da ocupação militar e institucional que originaram a Vila da Fortaleza:",
       "payload": {
         "items": [
-          { "id": "ev-1", "label": "Partida da frota de Matias Beck do Recife rumo ao Ceará", "dateBr": "20/03/1649" },
-          { "id": "ev-2", "label": "Desembarque no Mucuripe e início do Forte Schoonenborch no riacho Pajeú", "dateBr": "03/04/1649" },
-          { "id": "ev-3", "label": "Retomada portuguesa e renomeação para Fortaleza de Nossa Senhora da Assunção", "dateBr": "1654" },
-          { "id": "ev-4", "label": "Criação oficial da Vila da Fortaleza", "dateBr": "13/04/1726" }
+          {
+            "id": "ev-1",
+            "label": "Partida da frota de Matias Beck do Recife rumo ao Ceará",
+            "dateBr": "20/03/1649"
+          },
+          {
+            "id": "ev-2",
+            "label": "Desembarque no Mucuripe e início do Forte Schoonenborch no riacho Pajeú",
+            "dateBr": "03/04/1649"
+          },
+          {
+            "id": "ev-3",
+            "label": "Retomada portuguesa e renomeação para Fortaleza de Nossa Senhora da Assunção",
+            "dateBr": "1654"
+          },
+          {
+            "id": "ev-4",
+            "label": "Criação oficial da Vila da Fortaleza",
+            "dateBr": "13/04/1726"
+          }
         ],
-        "expectedOrderIds": ["ev-1", "ev-2", "ev-3", "ev-4"]
+        "expectedOrderIds": [
+          "ev-1",
+          "ev-2",
+          "ev-3",
+          "ev-4"
+        ]
       },
       "explanation": {
         "summary": "Do desembarque neerlandês no Mucuripe (03/04/1649) à retomada portuguesa (1654) e à criação oficial da Vila da Fortaleza em 13/04/1726.",
@@ -855,13 +2724,30 @@
       "payload": {
         "flawedStatement": "Entre 1650 e 1720, a Guerra dos Bárbaros opôs bandeirantes e sesmeiros a um Estado indígena centralizado e unificado chamado Confederação dos Cariris.",
         "segments": [
-          { "id": "seg-1", "text": "Entre 1650 e 1720, a Guerra dos Bárbaros opôs bandeirantes e sesmeiros", "isFlawed": false },
-          { "id": "seg-2", "text": "a um Estado indígena centralizado e unificado chamado Confederação dos Cariris.", "isFlawed": true }
+          {
+            "id": "seg-1",
+            "text": "Entre 1650 e 1720, a Guerra dos Bárbaros opôs bandeirantes e sesmeiros",
+            "isFlawed": false
+          },
+          {
+            "id": "seg-2",
+            "text": "a um Estado indígena centralizado e unificado chamado Confederação dos Cariris.",
+            "isFlawed": true
+          }
         ],
         "refutations": [
-          { "id": "ref-1", "text": "Pedro Puntoni (2002) demonstra que não houve confederação centralizada, mas redes dinâmicas e fragmentadas de alianças, resistências e negociações entre diversos povos." },
-          { "id": "ref-2", "text": "Não houve conflito armado envolvendo pecuária ou sesmarias no sertão cearense antes de 1824." },
-          { "id": "ref-3", "text": "Os conflitos ocorreram exclusivamente entre portugueses e neerlandeses no litoral de Fortaleza." }
+          {
+            "id": "ref-1",
+            "text": "Pedro Puntoni (2002) demonstra que não houve confederação centralizada, mas redes dinâmicas e fragmentadas de alianças, resistências e negociações entre diversos povos."
+          },
+          {
+            "id": "ref-2",
+            "text": "Não houve conflito armado envolvendo pecuária ou sesmarias no sertão cearense antes de 1824."
+          },
+          {
+            "id": "ref-3",
+            "text": "Os conflitos ocorreram exclusivamente entre portugueses e neerlandeses no litoral de Fortaleza."
+          }
         ],
         "correctSegmentId": "seg-2",
         "correctRefutationId": "ref-1"
@@ -887,10 +2773,22 @@
       "prompt": "Qual função ideológica e jurídica cumpria a dicotomia 'civilização vs. barbárie' no nome 'Guerra dos Bárbaros' e nos documentos coloniais?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Legitimar a 'guerra justa', a escravização indígena e a expropriação de suas terras em favor da pecuária colonial." },
-          { "id": "opt-b", "text": "Garantir a demarcação imediata de terras coletivas indígenas pela Coroa portuguesa no século XVII." },
-          { "id": "opt-c", "text": "Impedir a concessão de sesmarias no Vale do Jaguaribe e no Cariri." },
-          { "id": "opt-d", "text": "Reconhecer os costumes indígenas como iguais aos códigos jurídicos europeus." }
+          {
+            "id": "opt-a",
+            "text": "Legitimar a 'guerra justa', a escravização indígena e a expropriação de suas terras em favor da pecuária colonial."
+          },
+          {
+            "id": "opt-b",
+            "text": "Garantir a demarcação imediata de terras coletivas indígenas pela Coroa portuguesa no século XVII."
+          },
+          {
+            "id": "opt-c",
+            "text": "Impedir a concessão de sesmarias no Vale do Jaguaribe e no Cariri."
+          },
+          {
+            "id": "opt-d",
+            "text": "Reconhecer os costumes indígenas como iguais aos códigos jurídicos europeus."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -923,18 +2821,37 @@
         "gaps": [
           {
             "id": "g1",
-            "acceptedAnswers": ["charqueadas", "oficinas de carne seca"],
-            "wordBankOptions": ["charqueadas", "sesmarias", "aldeamentos"]
+            "acceptedAnswers": [
+              "charqueadas",
+              "oficinas de carne seca"
+            ],
+            "wordBankOptions": [
+              "charqueadas",
+              "sesmarias",
+              "aldeamentos"
+            ]
           },
           {
             "id": "g2",
-            "acceptedAnswers": ["Aracati"],
-            "wordBankOptions": ["Aracati", "Juazeiro", "Quixeramobim"]
+            "acceptedAnswers": [
+              "Aracati"
+            ],
+            "wordBankOptions": [
+              "Aracati",
+              "Juazeiro",
+              "Quixeramobim"
+            ]
           },
           {
             "id": "g3",
-            "acceptedAnswers": ["Icó"],
-            "wordBankOptions": ["Icó", "Acarape", "Mucuripe"]
+            "acceptedAnswers": [
+              "Icó"
+            ],
+            "wordBankOptions": [
+              "Icó",
+              "Acarape",
+              "Mucuripe"
+            ]
           }
         ],
         "allowTextInput": true
@@ -960,10 +2877,22 @@
       "prompt": "Qual fator climático e econômico combinado provocou o colapso do ciclo pioneiro das charqueadas cearenses no final do século XVIII?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "As grandes secas de 1777–1778 e 1790–1793, somadas à concorrência do charque gaúcho e platino após a transferência de empresários como José Pinto Martins." },
-          { "id": "opt-b", "text": "A proibição imediata da pecuária bovina pela Confederação do Equador em 1790." },
-          { "id": "opt-c", "text": "A abolição provincial da escravidão em 1777, que fechou as fazendas de Aracati." },
-          { "id": "opt-d", "text": "O esgotamento das minas de prata encontradas por Matias Beck no Mucuripe." }
+          {
+            "id": "opt-a",
+            "text": "As grandes secas de 1777–1778 e 1790–1793, somadas à concorrência do charque gaúcho e platino após a transferência de empresários como José Pinto Martins."
+          },
+          {
+            "id": "opt-b",
+            "text": "A proibição imediata da pecuária bovina pela Confederação do Equador em 1790."
+          },
+          {
+            "id": "opt-c",
+            "text": "A abolição provincial da escravidão em 1777, que fechou as fazendas de Aracati."
+          },
+          {
+            "id": "opt-d",
+            "text": "O esgotamento das minas de prata encontradas por Matias Beck no Mucuripe."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -989,13 +2918,30 @@
       "payload": {
         "flawedStatement": "Como a economia do Ceará colonial baseava-se na pecuária extensiva, não houve trabalho escravizado africano e afrodescendente nas fazendas, serras e charqueadas.",
         "segments": [
-          { "id": "seg-1", "text": "Como a economia do Ceará colonial baseava-se na pecuária extensiva,", "isFlawed": false },
-          { "id": "seg-2", "text": "não houve trabalho escravizado africano e afrodescendente nas fazendas, serras e charqueadas.", "isFlawed": true }
+          {
+            "id": "seg-1",
+            "text": "Como a economia do Ceará colonial baseava-se na pecuária extensiva,",
+            "isFlawed": false
+          },
+          {
+            "id": "seg-2",
+            "text": "não houve trabalho escravizado africano e afrodescendente nas fazendas, serras e charqueadas.",
+            "isFlawed": true
+          }
         ],
         "refutations": [
-          { "id": "ref-1", "text": "Levantamentos cartoriais e inventários (Pedro Alberto de Oliveira Silva; Eurípedes Funes) comprovam presença contínua de cativos em fazendas, oficinas de charque, serviços urbanos e serras." },
-          { "id": "ref-2", "text": "A escravidão africana só chegou ao Ceará após a Proclamação da República em 1889." },
-          { "id": "ref-3", "text": "Os rebanhos cearenses eram cuidados exclusivamente por trabalhadores assalariados europeus no século XVII." }
+          {
+            "id": "ref-1",
+            "text": "Levantamentos cartoriais e inventários (Pedro Alberto de Oliveira Silva; Eurípedes Funes) comprovam presença contínua de cativos em fazendas, oficinas de charque, serviços urbanos e serras."
+          },
+          {
+            "id": "ref-2",
+            "text": "A escravidão africana só chegou ao Ceará após a Proclamação da República em 1889."
+          },
+          {
+            "id": "ref-3",
+            "text": "Os rebanhos cearenses eram cuidados exclusivamente por trabalhadores assalariados europeus no século XVII."
+          }
         ],
         "correctSegmentId": "seg-2",
         "correctRefutationId": "ref-1"
@@ -1030,14 +2976,32 @@
         "singleSource": false,
         "archivalRef": "CEARÁ (Província). Relatório Provincial de 1863 (SRC-04, ABSTRACT-ONLY; analisado em SRC-05)",
         "historicalGlossary": [
-          { "term": "aldeamento", "modernMeaning": "Território coletivo indígena administrado sob tutela colonial/imperial." },
-          { "term": "terras devolutas", "modernMeaning": "Terras incorporadas ao domínio público estadual/imperial para venda ou apropriação privada." }
+          {
+            "term": "aldeamento",
+            "modernMeaning": "Território coletivo indígena administrado sob tutela colonial/imperial."
+          },
+          {
+            "term": "terras devolutas",
+            "modernMeaning": "Terras incorporadas ao domínio público estadual/imperial para venda ou apropriação privada."
+          }
         ],
         "options": [
-          { "id": "opt-a", "text": "Serviu de manobra jurídica para extinguir antigos aldeamentos e converter terras indígenas coletivas em terras devolutas ou privadas." },
-          { "id": "opt-b", "text": "Comprovou demograficamente que todos os povos indígenas haviam migrado voluntariamente para fora do Brasil." },
-          { "id": "opt-c", "text": "Criou as primeiras demarcações indígenas autônomas no Ceará do século XIX." },
-          { "id": "opt-d", "text": "Foi um censo antropológico moderno elaborado em parceria com lideranças Tremembé e Tapeba." }
+          {
+            "id": "opt-a",
+            "text": "Serviu de manobra jurídica para extinguir antigos aldeamentos e converter terras indígenas coletivas em terras devolutas ou privadas."
+          },
+          {
+            "id": "opt-b",
+            "text": "Comprovou demograficamente que todos os povos indígenas haviam migrado voluntariamente para fora do Brasil."
+          },
+          {
+            "id": "opt-c",
+            "text": "Criou as primeiras demarcações indígenas autônomas no Ceará do século XIX."
+          },
+          {
+            "id": "opt-d",
+            "text": "Foi um censo antropológico moderno elaborado em parceria com lideranças Tremembé e Tapeba."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1063,13 +3027,52 @@
       "payload": {
         "guidingPrompt": "Articule em sua resposta: (1) o papel do Relatório de 1863 na extinção de aldeamentos, (2) o conceito de etnogênese, e (3) exemplos de povos indígenas no Ceará contemporâneo.",
         "evidenceBank": [
-          { "id": "ev-1", "sourceOrClaim": "CL-009 / PS-02 (1863)", "excerpt": "Declaração oficial de inexistência de indígenas extinguiu aldeamentos para converter terras em devolutas." },
-          { "id": "ev-2", "sourceOrClaim": "CL-010 / SRC-05 (Palitot, 2009)", "excerpt": "Desde os anos 1970–1980, povos como Tremembé, Tapeba, Pitaguary, Jenipapo-Kanindé, Anacé, Potiguara, Tabajara e Kariri rearticulam identidade e demarcação." }
+          {
+            "id": "ev-1",
+            "sourceOrClaim": "CL-009 / PS-02 (1863)",
+            "excerpt": "Declaração oficial de inexistência de indígenas extinguiu aldeamentos para converter terras em devolutas."
+          },
+          {
+            "id": "ev-2",
+            "sourceOrClaim": "CL-010 / SRC-05 (Palitot, 2009)",
+            "excerpt": "Desde os anos 1970–1980, povos como Tremembé, Tapeba, Pitaguary, Jenipapo-Kanindé, Anacé, Potiguara, Tabajara e Kariri rearticulam identidade e demarcação."
+          }
         ],
         "requiredConceptGroups": [
-          { "label": "Apagamento de 1863 / aldeamentos", "keywords": ["1863", "aldeamento", "aldeamentos", "apagamento", "devolutas", "relatorio"] },
-          { "label": "Conceito de etnogênese / retomada", "keywords": ["etnogenese", "identidade", "demarcacao", "retomada", "territorio"] },
-          { "label": "Povos indígenas no Ceará", "keywords": ["tremembe", "tapeba", "pitaguary", "jenipapo", "anace", "kariri", "potiguara", "tabajara"] }
+          {
+            "label": "Apagamento de 1863 / aldeamentos",
+            "keywords": [
+              "1863",
+              "aldeamento",
+              "aldeamentos",
+              "apagamento",
+              "devolutas",
+              "relatorio"
+            ]
+          },
+          {
+            "label": "Conceito de etnogênese / retomada",
+            "keywords": [
+              "etnogenese",
+              "identidade",
+              "demarcacao",
+              "retomada",
+              "territorio"
+            ]
+          },
+          {
+            "label": "Povos indígenas no Ceará",
+            "keywords": [
+              "tremembe",
+              "tapeba",
+              "pitaguary",
+              "jenipapo",
+              "anace",
+              "kariri",
+              "potiguara",
+              "tabajara"
+            ]
+          }
         ],
         "minLength": 45,
         "suggestedStructuredBlocks": [
@@ -1100,10 +3103,22 @@
       "prompt": "No debate público contemporâneo, por que a antropologia rejeita o argumento de que indígenas cearenses em processo de etnogênese 'não seriam autênticos'?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Porque critérios racialistas de 'pureza estática' ignoram a historicidade dinâmica das identidades étnicas e a violência do apagamento de 1863." },
-          { "id": "opt-b", "text": "Porque todos os povos indígenas contemporâneos surgiram apenas no século XXI sem vínculo histórico." },
-          { "id": "opt-c", "text": "Porque a identidade indígena depende exclusivamente de aprovação de governadores provinciais." },
-          { "id": "opt-d", "text": "Porque a língua portuguesa nunca substituiu línguas indígenas em nenhum aldeamento." }
+          {
+            "id": "opt-a",
+            "text": "Porque critérios racialistas de 'pureza estática' ignoram a historicidade dinâmica das identidades étnicas e a violência do apagamento de 1863."
+          },
+          {
+            "id": "opt-b",
+            "text": "Porque todos os povos indígenas contemporâneos surgiram apenas no século XXI sem vínculo histórico."
+          },
+          {
+            "id": "opt-c",
+            "text": "Porque a identidade indígena depende exclusivamente de aprovação de governadores provinciais."
+          },
+          {
+            "id": "opt-d",
+            "text": "Porque a língua portuguesa nunca substituiu línguas indígenas em nenhum aldeamento."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1137,14 +3152,32 @@
         "singleSource": false,
         "archivalRef": "Revista do Instituto do Ceará, Tomo XXV (SRC-07; ata completa ABSTRACT-ONLY)",
         "historicalGlossary": [
-          { "term": "despotismo imperial", "modernMeaning": "Autoritarismo centralizador atribuído a D. Pedro I após o fechamento da Constituinte." },
-          { "term": "escravizar-nos", "modernMeaning": "Metáfora política de submissão à recolonização, distinta da escravidão africana." }
+          {
+            "term": "despotismo imperial",
+            "modernMeaning": "Autoritarismo centralizador atribuído a D. Pedro I após o fechamento da Constituinte."
+          },
+          {
+            "term": "escravizar-nos",
+            "modernMeaning": "Metáfora política de submissão à recolonização, distinta da escravidão africana."
+          }
         ],
         "options": [
-          { "id": "opt-a", "text": "Um projeto republicano e federalista de união das províncias do Norte/Nordeste contra o centralismo de D. Pedro I." },
-          { "id": "opt-b", "text": "Um manifesto de apoio incondicional ao poder moderador e à recolonização portuguesa." },
-          { "id": "opt-c", "text": "Um decreto imediato de abolição da escravidão africana em todo o Império." },
-          { "id": "opt-d", "text": "Uma aliança militar com a Companhia Neerlandesa das Índias Ocidentais." }
+          {
+            "id": "opt-a",
+            "text": "Um projeto republicano e federalista de união das províncias do Norte/Nordeste contra o centralismo de D. Pedro I."
+          },
+          {
+            "id": "opt-b",
+            "text": "Um manifesto de apoio incondicional ao poder moderador e à recolonização portuguesa."
+          },
+          {
+            "id": "opt-c",
+            "text": "Um decreto imediato de abolição da escravidão africana em todo o Império."
+          },
+          {
+            "id": "opt-d",
+            "text": "Uma aliança militar com a Companhia Neerlandesa das Índias Ocidentais."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1169,10 +3202,22 @@
       "prompt": "Sobre Bárbara de Alencar (1760–1832) nos movimentos de 1817 e 1824 no Cariri, qual leitura historiográfica evita reducionismos?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Analisar sua atuação e prisão política dentro das redes familiares de poder no Cariri e das restrições reais impostas às mulheres no Império, sem reduzi-la a 'heroína mítica isolada'." },
-          { "id": "opt-b", "text": "Considerar que todas as mulheres tinham pleno direito ao voto e cargos provinciais no Ceará em 1824." },
-          { "id": "opt-c", "text": "Limitar sua biografia a funções domésticas alheias às articulações republicanas." },
-          { "id": "opt-d", "text": "Atribuir exclusivamente a ela a criação do Jornal O Libertador em 1881." }
+          {
+            "id": "opt-a",
+            "text": "Analisar sua atuação e prisão política dentro das redes familiares de poder no Cariri e das restrições reais impostas às mulheres no Império, sem reduzi-la a 'heroína mítica isolada'."
+          },
+          {
+            "id": "opt-b",
+            "text": "Considerar que todas as mulheres tinham pleno direito ao voto e cargos provinciais no Ceará em 1824."
+          },
+          {
+            "id": "opt-c",
+            "text": "Limitar sua biografia a funções domésticas alheias às articulações republicanas."
+          },
+          {
+            "id": "opt-d",
+            "text": "Atribuir exclusivamente a ela a criação do Jornal O Libertador em 1881."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1205,18 +3250,38 @@
         "gaps": [
           {
             "id": "g1",
-            "acceptedAnswers": ["Tristão Gonçalves", "Tristão Gonçalves de Alencar Araripe"],
-            "wordBankOptions": ["Tristão Gonçalves", "Matias Beck", "Rodolfo Teófilo"]
+            "acceptedAnswers": [
+              "Tristão Gonçalves",
+              "Tristão Gonçalves de Alencar Araripe"
+            ],
+            "wordBankOptions": [
+              "Tristão Gonçalves",
+              "Matias Beck",
+              "Rodolfo Teófilo"
+            ]
           },
           {
             "id": "g2",
-            "acceptedAnswers": ["Padre Mororó", "Gonçalo Inácio de Loyola Albuquerque e Melo"],
-            "wordBankOptions": ["Padre Mororó", "Padre Cícero", "Beato José Lourenço"]
+            "acceptedAnswers": [
+              "Padre Mororó",
+              "Gonçalo Inácio de Loyola Albuquerque e Melo"
+            ],
+            "wordBankOptions": [
+              "Padre Mororó",
+              "Padre Cícero",
+              "Beato José Lourenço"
+            ]
           },
           {
             "id": "g3",
-            "acceptedAnswers": ["30/04/1825"],
-            "wordBankOptions": ["30/04/1825", "26/08/1824", "25/03/1884"],
+            "acceptedAnswers": [
+              "30/04/1825"
+            ],
+            "wordBankOptions": [
+              "30/04/1825",
+              "26/08/1824",
+              "25/03/1884"
+            ],
             "isExactToken": true
           }
         ],
@@ -1252,14 +3317,32 @@
         "singleSource": true,
         "archivalRef": "TEÓFILO, Rodolfo. História da Secca do Ceará (SRC-08, SINGLE-SOURCE / ABSTRACT-ONLY)",
         "historicalGlossary": [
-          { "term": "incuria (incúria)", "modernMeaning": "Desleixo, omissão ou negligência administrativa." },
-          { "term": "seccas", "modernMeaning": "Grafia histórica para 'secas'." }
+          {
+            "term": "incuria (incúria)",
+            "modernMeaning": "Desleixo, omissão ou negligência administrativa."
+          },
+          {
+            "term": "seccas",
+            "modernMeaning": "Grafia histórica para 'secas'."
+          }
         ],
         "options": [
-          { "id": "opt-a", "text": "À 'habitual incúria' do governo, que ignorou o crescimento populacional desde 1846 e não planejou meios preventivos." },
-          { "id": "opt-b", "text": "Exclusivamente a uma suposta falta de crescimento demográfico antes de 1877." },
-          { "id": "opt-c", "text": "Às populações retirantes que migraram sem motivo econômico ou climático." },
-          { "id": "opt-d", "text": "À política de convivência com o semiárido do século XXI." }
+          {
+            "id": "opt-a",
+            "text": "À 'habitual incúria' do governo, que ignorou o crescimento populacional desde 1846 e não planejou meios preventivos."
+          },
+          {
+            "id": "opt-b",
+            "text": "Exclusivamente a uma suposta falta de crescimento demográfico antes de 1877."
+          },
+          {
+            "id": "opt-c",
+            "text": "Às populações retirantes que migraram sem motivo econômico ou climático."
+          },
+          {
+            "id": "opt-d",
+            "text": "À política de convivência com o semiárido do século XXI."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1285,10 +3368,22 @@
       "prompt": "Qual processo social e sanitário marcou o auge da Grande Seca de 1877–1879 em Fortaleza, simbolizado pelo episódio conhecido como 'Dia dos Mil Mortos' (12/1878)?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "O deslocamento em massa de centenas de milhares de retirantes para Fortaleza, onde a falta de saneamento e assistência agravou uma grave epidemia de varíola." },
-          { "id": "opt-b", "text": "Um terremoto ocorrido no porto do Mucuripe durante a greve dos jangadeiros." },
-          { "id": "opt-c", "text": "A evacuação completa da capital cearense para o interior do Cariri." },
-          { "id": "opt-d", "text": "Um confronto militar direto entre tropas imperiais e a WIC." }
+          {
+            "id": "opt-a",
+            "text": "O deslocamento em massa de centenas de milhares de retirantes para Fortaleza, onde a falta de saneamento e assistência agravou uma grave epidemia de varíola."
+          },
+          {
+            "id": "opt-b",
+            "text": "Um terremoto ocorrido no porto do Mucuripe durante a greve dos jangadeiros."
+          },
+          {
+            "id": "opt-c",
+            "text": "A evacuação completa da capital cearense para o interior do Cariri."
+          },
+          {
+            "id": "opt-d",
+            "text": "Um confronto militar direto entre tropas imperiais e a WIC."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1323,13 +3418,28 @@
         "singleSource": false,
         "archivalRef": "Revista do Instituto do Ceará / SRC-10 (ata integral ABSTRACT-ONLY)",
         "historicalGlossary": [
-          { "term": "todos os meios ao seu alcance", "modernMeaning": "Ações que ultrapassavam a via estritamente parlamentar, abrangendo fugas assistidas, esconderijos e greves." }
+          {
+            "term": "todos os meios ao seu alcance",
+            "modernMeaning": "Ações que ultrapassavam a via estritamente parlamentar, abrangendo fugas assistidas, esconderijos e greves."
+          }
         ],
         "options": [
-          { "id": "opt-a", "text": "A disposição de romper com os limites da legalidade escravista, combinando ações institucionais e medidas diretas como fugas assistidas e bloqueios." },
-          { "id": "opt-b", "text": "A decisão de aguardar passivamente uma lei imperial vinda do Rio de Janeiro sem mobilização local." },
-          { "id": "opt-c", "text": "O compromisso de indenizar exclusivamente grandes proprietários antes de qualquer alforria." },
-          { "id": "opt-d", "text": "A proibição de publicar jornais abolicionistas em Fortaleza." }
+          {
+            "id": "opt-a",
+            "text": "A disposição de romper com os limites da legalidade escravista, combinando ações institucionais e medidas diretas como fugas assistidas e bloqueios."
+          },
+          {
+            "id": "opt-b",
+            "text": "A decisão de aguardar passivamente uma lei imperial vinda do Rio de Janeiro sem mobilização local."
+          },
+          {
+            "id": "opt-c",
+            "text": "O compromisso de indenizar exclusivamente grandes proprietários antes de qualquer alforria."
+          },
+          {
+            "id": "opt-d",
+            "text": "A proibição de publicar jornais abolicionistas em Fortaleza."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1354,13 +3464,39 @@
       "prompt": "Ordene cronologicamente os marcos do movimento abolicionista cearense até 25/03/1884:",
       "payload": {
         "items": [
-          { "id": "ab-1", "label": "Fundação da Sociedade Cearense Libertadora em Fortaleza", "dateBr": "08/12/1880" },
-          { "id": "ab-2", "label": "Reunião secreta da 'Sala de Aço' da Libertadora", "dateBr": "30/01/1881" },
-          { "id": "ab-3", "label": "Greve dos jangadeiros liderada por Dragão do Mar no porto de Fortaleza", "dateBr": "30/08/1881" },
-          { "id": "ab-4", "label": "A Vila de Acarape (atual Redenção) declara libertos seus escravizados", "dateBr": "01/01/1883" },
-          { "id": "ab-5", "label": "Proclamação solene da extinção da escravidão na Província do Ceará", "dateBr": "25/03/1884" }
+          {
+            "id": "ab-1",
+            "label": "Fundação da Sociedade Cearense Libertadora em Fortaleza",
+            "dateBr": "08/12/1880"
+          },
+          {
+            "id": "ab-2",
+            "label": "Reunião secreta da 'Sala de Aço' da Libertadora",
+            "dateBr": "30/01/1881"
+          },
+          {
+            "id": "ab-3",
+            "label": "Greve dos jangadeiros liderada por Dragão do Mar no porto de Fortaleza",
+            "dateBr": "30/08/1881"
+          },
+          {
+            "id": "ab-4",
+            "label": "A Vila de Acarape (atual Redenção) declara libertos seus escravizados",
+            "dateBr": "01/01/1883"
+          },
+          {
+            "id": "ab-5",
+            "label": "Proclamação solene da extinção da escravidão na Província do Ceará",
+            "dateBr": "25/03/1884"
+          }
         ],
-        "expectedOrderIds": ["ab-1", "ab-2", "ab-3", "ab-4", "ab-5"]
+        "expectedOrderIds": [
+          "ab-1",
+          "ab-2",
+          "ab-3",
+          "ab-4",
+          "ab-5"
+        ]
       },
       "explanation": {
         "summary": "A sequência mostra a escalada entre organização associativa (1880–1881), ação direta portuária dos jangadeiros (30/08/1881), marco municipal em Acarape/Redenção (01/01/1883) e proclamação provincial (25/03/1884).",
@@ -1383,10 +3519,22 @@
       "prompt": "Qual foi a importância da greve dos jangadeiros de 30/08/1881 no porto de Fortaleza, liderada por Francisco José do Nascimento (Dragão do Mar)?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Paralisou o embarque de pessoas escravizadas nas jangadas para o tráfico interprovincial, afirmando a autonomia organizativa dos trabalhadores do mar." },
-          { "id": "opt-b", "text": "Foi uma greve exclusivamente de proprietários de navios a vapor a favor do tráfico negreiro." },
-          { "id": "opt-c", "text": "Substituiu os trabalhadores livres do porto por mão de obra escravizada." },
-          { "id": "opt-d", "text": "Ocorreu apenas depois da Lei Áurea de 1888, sem impacto sobre o tráfico interprovincial." }
+          {
+            "id": "opt-a",
+            "text": "Paralisou o embarque de pessoas escravizadas nas jangadas para o tráfico interprovincial, afirmando a autonomia organizativa dos trabalhadores do mar."
+          },
+          {
+            "id": "opt-b",
+            "text": "Foi uma greve exclusivamente de proprietários de navios a vapor a favor do tráfico negreiro."
+          },
+          {
+            "id": "opt-c",
+            "text": "Substituiu os trabalhadores livres do porto por mão de obra escravizada."
+          },
+          {
+            "id": "opt-d",
+            "text": "Ocorreu apenas depois da Lei Áurea de 1888, sem impacto sobre o tráfico interprovincial."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1472,13 +3620,52 @@
       "payload": {
         "guidingPrompt": "Explique por que a proclamação de 25/03/1884 não garantiu igualdade social plena, articulando: (1) ausência de políticas de reparação/terra, (2) exclusão pós-abolição, e (3) crítica ao apagamento da memória afro-cearense.",
         "evidenceBank": [
-          { "id": "ev-1", "sourceOrClaim": "PS-06 (Sátiro Dias, 05/1884)", "excerpt": "O ofício celebra o fim do elemento servil sem atentado 'contra a ordem publica ou direitos individuaes' dos proprietários." },
-          { "id": "ev-2", "sourceOrClaim": "CL-020 / SRC-14 (Funes)", "excerpt": "Ausência de acesso à terra, reparação e cidadania plena manteve populações libertas em inclusão precária e invisibilização." }
+          {
+            "id": "ev-1",
+            "sourceOrClaim": "PS-06 (Sátiro Dias, 05/1884)",
+            "excerpt": "O ofício celebra o fim do elemento servil sem atentado 'contra a ordem publica ou direitos individuaes' dos proprietários."
+          },
+          {
+            "id": "ev-2",
+            "sourceOrClaim": "CL-020 / SRC-14 (Funes)",
+            "excerpt": "Ausência de acesso à terra, reparação e cidadania plena manteve populações libertas em inclusão precária e invisibilização."
+          }
         ],
         "requiredConceptGroups": [
-          { "label": "Falta de reparação / acesso à terra", "keywords": ["reparacao", "terra", "terras", "indenizacao", "cidadania", "direitos"] },
-          { "label": "Exclusão social / racismo pós-abolição", "keywords": ["exclusao", "precaria", "racismo", "desigualdade", "marginalizacao", "trabalho"] },
-          { "label": "Memória negra / crítica à Terra da Luz", "keywords": ["negra", "negros", "afro", "apagamento", "invisibilizacao", "terra da luz", "1884"] }
+          {
+            "label": "Falta de reparação / acesso à terra",
+            "keywords": [
+              "reparacao",
+              "terra",
+              "terras",
+              "indenizacao",
+              "cidadania",
+              "direitos"
+            ]
+          },
+          {
+            "label": "Exclusão social / racismo pós-abolição",
+            "keywords": [
+              "exclusao",
+              "precaria",
+              "racismo",
+              "desigualdade",
+              "marginalizacao",
+              "trabalho"
+            ]
+          },
+          {
+            "label": "Memória negra / crítica à Terra da Luz",
+            "keywords": [
+              "negra",
+              "negros",
+              "afro",
+              "apagamento",
+              "invisibilizacao",
+              "terra da luz",
+              "1884"
+            ]
+          }
         ],
         "minLength": 45,
         "suggestedStructuredBlocks": [
@@ -1518,14 +3705,32 @@
         "singleSource": false,
         "archivalRef": "Ofício de transmissão de cargo de Manuel Sátiro Dias, maio/1884 (SRC-11, ABSTRACT-ONLY)",
         "historicalGlossary": [
-          { "term": "elemento servil", "modernMeaning": "Termo jurídico imperial para pessoas escravizadas." },
-          { "term": "ordem publica", "modernMeaning": "Manutenção da hierarquia social e institucional vigente." }
+          {
+            "term": "elemento servil",
+            "modernMeaning": "Termo jurídico imperial para pessoas escravizadas."
+          },
+          {
+            "term": "ordem publica",
+            "modernMeaning": "Manutenção da hierarquia social e institucional vigente."
+          }
         ],
         "options": [
-          { "id": "opt-a", "text": "Enfatizar uma abolição ordeira e sem ruptura social ('sem atentado contra a ordem pública'), suavizando os conflitos reais das fugas e greves." },
-          { "id": "opt-b", "text": "Convocar os jangadeiros a ocupar fazendas de sesmaria em todo o sertão." },
-          { "id": "opt-c", "text": "Negar que a proclamação de 25/03/1884 tivesse ocorrido na Praça Castro Carreira." },
-          { "id": "opt-d", "text": "Propor a reforma agrária imediata para todos os ex-cativos em maio de 1884." }
+          {
+            "id": "opt-a",
+            "text": "Enfatizar uma abolição ordeira e sem ruptura social ('sem atentado contra a ordem pública'), suavizando os conflitos reais das fugas e greves."
+          },
+          {
+            "id": "opt-b",
+            "text": "Convocar os jangadeiros a ocupar fazendas de sesmaria em todo o sertão."
+          },
+          {
+            "id": "opt-c",
+            "text": "Negar que a proclamação de 25/03/1884 tivesse ocorrido na Praça Castro Carreira."
+          },
+          {
+            "id": "opt-d",
+            "text": "Propor a reforma agrária imediata para todos os ex-cativos em maio de 1884."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1559,13 +3764,28 @@
         "singleSource": false,
         "archivalRef": "Acervos do Cariri / FGV CPDOC / Della Cava (SRC-15 e SRC-16, ABSTRACT-ONLY)",
         "historicalGlossary": [
-          { "term": "coronelismo", "modernMeaning": "Pacto de poder local e estadual típico da Primeira República baseado em chefes municipais." }
+          {
+            "term": "coronelismo",
+            "modernMeaning": "Pacto de poder local e estadual típico da Primeira República baseado em chefes municipais."
+          }
         ],
         "options": [
-          { "id": "opt-a", "text": "Anistia recíproca entre coronéis locais, coesão política estadual frente à crise da oligarquia Accioly e defesa territorial mútua." },
-          { "id": "opt-b", "text": "Instalação de um governo socialista independente no Crato em 1911." },
-          { "id": "opt-c", "text": "Transferência da capital federal do Rio de Janeiro para Juazeiro do Norte." },
-          { "id": "opt-d", "text": "Extinção imediata de todas as oligarquias regionais e implantação do voto secreto." }
+          {
+            "id": "opt-a",
+            "text": "Anistia recíproca entre coronéis locais, coesão política estadual frente à crise da oligarquia Accioly e defesa territorial mútua."
+          },
+          {
+            "id": "opt-b",
+            "text": "Instalação de um governo socialista independente no Crato em 1911."
+          },
+          {
+            "id": "opt-c",
+            "text": "Transferência da capital federal do Rio de Janeiro para Juazeiro do Norte."
+          },
+          {
+            "id": "opt-d",
+            "text": "Extinção imediata de todas as oligarquias regionais e implantação do voto secreto."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1652,14 +3872,32 @@
         "singleSource": false,
         "archivalRef": "O Povo (1932) e Relatório da Interventoria (1932), apud RIOS, Kênia Sousa (2014) (SRC-17, SRC-18)",
         "historicalGlossary": [
-          { "term": "flagellados", "modernMeaning": "Termo de época para retirantes da seca." },
-          { "term": "saúde e tranquilidade publicas", "modernMeaning": "Vocabulário higienista e securitário usado para justificar o cerco policial a pobres." }
+          {
+            "term": "flagellados",
+            "modernMeaning": "Termo de época para retirantes da seca."
+          },
+          {
+            "term": "saúde e tranquilidade publicas",
+            "modernMeaning": "Vocabulário higienista e securitário usado para justificar o cerco policial a pobres."
+          }
         ],
         "options": [
-          { "id": "opt-a", "text": "Apresentava o confinamento compulsório como 'socorro eficiente', mas tratava a circulação dos retirantes pobres como ameaça sanitária e policial a Fortaleza." },
-          { "id": "opt-b", "text": "Convidava todos os retirantes a fixar residência livre nos bairros centrais de Fortaleza." },
-          { "id": "opt-c", "text": "Condenava o Departamento das Secas por construir sete campos de concentração no interior." },
-          { "id": "opt-d", "text": "Descrevia tecnologias sociais de convivência com o semiárido implantadas em 1932." }
+          {
+            "id": "opt-a",
+            "text": "Apresentava o confinamento compulsório como 'socorro eficiente', mas tratava a circulação dos retirantes pobres como ameaça sanitária e policial a Fortaleza."
+          },
+          {
+            "id": "opt-b",
+            "text": "Convidava todos os retirantes a fixar residência livre nos bairros centrais de Fortaleza."
+          },
+          {
+            "id": "opt-c",
+            "text": "Condenava o Departamento das Secas por construir sete campos de concentração no interior."
+          },
+          {
+            "id": "opt-d",
+            "text": "Descrevia tecnologias sociais de convivência com o semiárido implantadas em 1932."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1693,19 +3931,38 @@
         "gaps": [
           {
             "id": "g1",
-            "acceptedAnswers": ["1915"],
-            "wordBankOptions": ["1915", "1884", "1937"],
+            "acceptedAnswers": [
+              "1915"
+            ],
+            "wordBankOptions": [
+              "1915",
+              "1884",
+              "1937"
+            ],
             "isExactToken": true
           },
           {
             "id": "g2",
-            "acceptedAnswers": ["Alagadiço", "Alagadico"],
-            "wordBankOptions": ["Alagadiço", "Mucuripe", "Passeio Público"]
+            "acceptedAnswers": [
+              "Alagadiço",
+              "Alagadico"
+            ],
+            "wordBankOptions": [
+              "Alagadiço",
+              "Mucuripe",
+              "Passeio Público"
+            ]
           },
           {
             "id": "g3",
-            "acceptedAnswers": ["1932"],
-            "wordBankOptions": ["1932", "1911", "1878"],
+            "acceptedAnswers": [
+              "1932"
+            ],
+            "wordBankOptions": [
+              "1932",
+              "1911",
+              "1878"
+            ],
             "isExactToken": true
           }
         ],
@@ -1732,10 +3989,22 @@
       "prompt": "Como se organizava o Caldeirão de Santa Cruz do Deserto, fundado em 1926 no Crato pelo Beato José Lourenço?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Como comunidade camponesa e religiosa baseada no trabalho coletivo (mutirão), solidariedade e autossustentabilidade econômica." },
-          { "id": "opt-b", "text": "Como guarnição militar ligada ao Ministério da Guerra na Serra do Araripe." },
-          { "id": "opt-c", "text": "Como usina estatal de charque financiada pela República Velha." },
-          { "id": "opt-d", "text": "Como campo de confinamento montado pelo Departamento das Secas em 1915." }
+          {
+            "id": "opt-a",
+            "text": "Como comunidade camponesa e religiosa baseada no trabalho coletivo (mutirão), solidariedade e autossustentabilidade econômica."
+          },
+          {
+            "id": "opt-b",
+            "text": "Como guarnição militar ligada ao Ministério da Guerra na Serra do Araripe."
+          },
+          {
+            "id": "opt-c",
+            "text": "Como usina estatal de charque financiada pela República Velha."
+          },
+          {
+            "id": "opt-d",
+            "text": "Como campo de confinamento montado pelo Departamento das Secas em 1915."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1814,10 +4083,22 @@
       "prompt": "Por que a metodologia da História Oral é indispensável ao estudar episódios como o Caldeirão e os Campos de Concentração das Secas?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Porque permite confrontar os silêncios e vieses criminalizadores dos arquivos estatais com as memórias dos sujeitos subalternos." },
-          { "id": "opt-b", "text": "Porque substitui inteiramente a análise crítica e dispensa qualquer comparação com documentos escritos." },
-          { "id": "opt-c", "text": "Porque garante que toda lembrança individual seja aceita sem contextualização temporal." },
-          { "id": "opt-d", "text": "Porque os inquéritos policiais são sempre neutros e isentos de interesses políticos." }
+          {
+            "id": "opt-a",
+            "text": "Porque permite confrontar os silêncios e vieses criminalizadores dos arquivos estatais com as memórias dos sujeitos subalternos."
+          },
+          {
+            "id": "opt-b",
+            "text": "Porque substitui inteiramente a análise crítica e dispensa qualquer comparação com documentos escritos."
+          },
+          {
+            "id": "opt-c",
+            "text": "Porque garante que toda lembrança individual seja aceita sem contextualização temporal."
+          },
+          {
+            "id": "opt-d",
+            "text": "Porque os inquéritos policiais são sempre neutros e isentos de interesses políticos."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -1842,10 +4123,26 @@
       "prompt": "Relacione as instituições públicas cearenses e nacionais à sua atuação na preservação da memória e divulgação científica:",
       "payload": {
         "pairs": [
-          { "id": "i1", "term": "Geopark Araripe (URCA)", "definition": "Primeiro geoparque das Américas reconhecido pela UNESCO (2006), focado em geoconservação e paleontologia." },
-          { "id": "i2", "term": "Museu Plácido Cidade Nuvens", "definition": "Instituição em Santana do Cariri dedicada à preservação fóssil e à divulgação científica na Bacia do Araripe." },
-          { "id": "i3", "term": "MIS-CE", "definition": "Museu da Imagem e do Som do Ceará, voltado à salvaguarda de acervos audiovisuais e mostras de memória." },
-          { "id": "i4", "term": "IPHAN", "definition": "Órgão federal responsável pelo tombamento e salvaguarda do patrimônio histórico e cultural brasileiro." }
+          {
+            "id": "i1",
+            "term": "Geopark Araripe (URCA)",
+            "definition": "Primeiro geoparque das Américas reconhecido pela UNESCO (2006), focado em geoconservação e paleontologia."
+          },
+          {
+            "id": "i2",
+            "term": "Museu Plácido Cidade Nuvens",
+            "definition": "Instituição em Santana do Cariri dedicada à preservação fóssil e à divulgação científica na Bacia do Araripe."
+          },
+          {
+            "id": "i3",
+            "term": "MIS-CE",
+            "definition": "Museu da Imagem e do Som do Ceará, voltado à salvaguarda de acervos audiovisuais e mostras de memória."
+          },
+          {
+            "id": "i4",
+            "term": "IPHAN",
+            "definition": "Órgão federal responsável pelo tombamento e salvaguarda do patrimônio histórico e cultural brasileiro."
+          }
         ]
       },
       "explanation": {
@@ -1870,12 +4167,41 @@
       "payload": {
         "guidingPrompt": "Mencione: (1) o papel educativo/científico do Geopark Araripe ou do Museu em Santana do Cariri, e (2) o combate ao tráfico ilegal / colonialismo científico na repatriação de fósseis.",
         "evidenceBank": [
-          { "id": "ev-1", "sourceOrClaim": "CL-029 / SRC-21", "excerpt": "Geopark Araripe (URCA, UNESCO desde 2006) e Museu Plácido Cidade Nuvens articulam pesquisa paleontológica e turismo sustentável." },
-          { "id": "ev-2", "sourceOrClaim": "CL-029 / MIS-CE & URCA", "excerpt": "Campanha pública contra tráfico de fósseis e pela repatriação científica de espécimes como Ubirajara jubatus." }
+          {
+            "id": "ev-1",
+            "sourceOrClaim": "CL-029 / SRC-21",
+            "excerpt": "Geopark Araripe (URCA, UNESCO desde 2006) e Museu Plácido Cidade Nuvens articulam pesquisa paleontológica e turismo sustentável."
+          },
+          {
+            "id": "ev-2",
+            "sourceOrClaim": "CL-029 / MIS-CE & URCA",
+            "excerpt": "Campanha pública contra tráfico de fósseis e pela repatriação científica de espécimes como Ubirajara jubatus."
+          }
         ],
         "requiredConceptGroups": [
-          { "label": "Geopark Araripe / Museu / URCA", "keywords": ["geopark", "araripe", "urca", "placido", "museu", "unesco", "divulgacao"] },
-          { "label": "Patrimônio fóssil e repatriação", "keywords": ["fossil", "fosseis", "repatriacao", "ubirajara", "trafico", "colonialismo"] }
+          {
+            "label": "Geopark Araripe / Museu / URCA",
+            "keywords": [
+              "geopark",
+              "araripe",
+              "urca",
+              "placido",
+              "museu",
+              "unesco",
+              "divulgacao"
+            ]
+          },
+          {
+            "label": "Patrimônio fóssil e repatriação",
+            "keywords": [
+              "fossil",
+              "fosseis",
+              "repatriacao",
+              "ubirajara",
+              "trafico",
+              "colonialismo"
+            ]
+          }
         ],
         "minLength": 35,
         "suggestedStructuredBlocks": [
@@ -1906,13 +4232,30 @@
       "payload": {
         "flawedStatement": "No semiárido cearense, a irregularidade das chuvas é uma característica climática natural que condena inevitavelmente a população rural à fome e à dependência eterna de favores emergenciais.",
         "segments": [
-          { "id": "seg-1", "text": "No semiárido cearense, a irregularidade das chuvas é uma característica climática natural", "isFlawed": false },
-          { "id": "seg-2", "text": "que condena inevitavelmente a população rural à fome e à dependência eterna de favores emergenciais.", "isFlawed": true }
+          {
+            "id": "seg-1",
+            "text": "No semiárido cearense, a irregularidade das chuvas é uma característica climática natural",
+            "isFlawed": false
+          },
+          {
+            "id": "seg-2",
+            "text": "que condena inevitavelmente a população rural à fome e à dependência eterna de favores emergenciais.",
+            "isFlawed": true
+          }
         ],
         "refutations": [
-          { "id": "ref-1", "text": "A vulnerabilidade social é historicamente construída (concentração fundiária e 'indústria da seca') e pode ser enfrentada pela convivência com o semiárido e tecnologias sociais." },
-          { "id": "ref-2", "text": "As secas nunca existiram antes do século XX no Ceará." },
-          { "id": "ref-3", "text": "Os campos de concentração de 1932 resolveram definitivamente a desigualdade hídrica no Nordeste." }
+          {
+            "id": "ref-1",
+            "text": "A vulnerabilidade social é historicamente construída (concentração fundiária e 'indústria da seca') e pode ser enfrentada pela convivência com o semiárido e tecnologias sociais."
+          },
+          {
+            "id": "ref-2",
+            "text": "As secas nunca existiram antes do século XX no Ceará."
+          },
+          {
+            "id": "ref-3",
+            "text": "Os campos de concentração de 1932 resolveram definitivamente a desigualdade hídrica no Nordeste."
+          }
         ],
         "correctSegmentId": "seg-2",
         "correctRefutationId": "ref-1"
@@ -1938,13 +4281,39 @@
       "prompt": "Ordene os marcos históricos do Ceará republicano e contemporâneo da Unidade 3:",
       "payload": {
         "items": [
-          { "id": "r-1", "label": "Assinatura do Pacto dos Coronéis em Juazeiro do Norte", "dateBr": "04/10/1911" },
-          { "id": "r-2", "label": "Instalação do campo de concentração do Alagadiço (Fortaleza)", "dateBr": "1915" },
-          { "id": "r-3", "label": "Fundação do Caldeirão de Santa Cruz do Deserto pelo Beato José Lourenço", "dateBr": "1926" },
-          { "id": "r-4", "label": "Primeira invasão policial ao Caldeirão (Cap. Manoel Cordeiro Neto)", "dateBr": "11/09/1936" },
-          { "id": "r-5", "label": "Massacre com bombardeio aéreo no Caldeirão", "dateBr": "05/1937" }
+          {
+            "id": "r-1",
+            "label": "Assinatura do Pacto dos Coronéis em Juazeiro do Norte",
+            "dateBr": "04/10/1911"
+          },
+          {
+            "id": "r-2",
+            "label": "Instalação do campo de concentração do Alagadiço (Fortaleza)",
+            "dateBr": "1915"
+          },
+          {
+            "id": "r-3",
+            "label": "Fundação do Caldeirão de Santa Cruz do Deserto pelo Beato José Lourenço",
+            "dateBr": "1926"
+          },
+          {
+            "id": "r-4",
+            "label": "Primeira invasão policial ao Caldeirão (Cap. Manoel Cordeiro Neto)",
+            "dateBr": "11/09/1936"
+          },
+          {
+            "id": "r-5",
+            "label": "Massacre com bombardeio aéreo no Caldeirão",
+            "dateBr": "05/1937"
+          }
         ],
-        "expectedOrderIds": ["r-1", "r-2", "r-3", "r-4", "r-5"]
+        "expectedOrderIds": [
+          "r-1",
+          "r-2",
+          "r-3",
+          "r-4",
+          "r-5"
+        ]
       },
       "explanation": {
         "summary": "A sequência acompanha o Ceará da Primeira República (1911–1915) à Era Vargas (1936–1937).",
@@ -1975,18 +4344,37 @@
         "gaps": [
           {
             "id": "g1",
-            "acceptedAnswers": ["Patu"],
-            "wordBankOptions": ["Patu", "Pajeú", "Acarape"]
+            "acceptedAnswers": [
+              "Patu"
+            ],
+            "wordBankOptions": [
+              "Patu",
+              "Pajeú",
+              "Acarape"
+            ]
           },
           {
             "id": "g2",
-            "acceptedAnswers": ["Caldeirão", "Caldeirao"],
-            "wordBankOptions": ["Caldeirão", "Schoonenborch", "Alagadiço"]
+            "acceptedAnswers": [
+              "Caldeirão",
+              "Caldeirao"
+            ],
+            "wordBankOptions": [
+              "Caldeirão",
+              "Schoonenborch",
+              "Alagadiço"
+            ]
           },
           {
             "id": "g3",
-            "acceptedAnswers": ["Geopark Araripe"],
-            "wordBankOptions": ["Geopark Araripe", "Passeio Público", "Forte de São Sebastião"]
+            "acceptedAnswers": [
+              "Geopark Araripe"
+            ],
+            "wordBankOptions": [
+              "Geopark Araripe",
+              "Passeio Público",
+              "Forte de São Sebastião"
+            ]
           }
         ],
         "allowTextInput": true
@@ -2012,10 +4400,22 @@
       "prompt": "Por que a historiografia urbana destaca que a elevação da Fortaleza à condição de vila em 13/04/1726 não significou domínio imediato sobre a capitania?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Porque no século XVIII vilas como Aquiraz, Icó e Aracati tinham maior dinamismo econômico frente à lenta consolidação de Fortaleza." },
-          { "id": "opt-b", "text": "Porque Fortaleza permaneceu sob domínio neerlandês até 1824." },
-          { "id": "opt-c", "text": "Porque não havia nenhum forte português na enseada do Pajeú após 1654." },
-          { "id": "opt-d", "text": "Porque Aracati era apenas um aldeamento jesuíta sem comércio de charque." }
+          {
+            "id": "opt-a",
+            "text": "Porque no século XVIII vilas como Aquiraz, Icó e Aracati tinham maior dinamismo econômico frente à lenta consolidação de Fortaleza."
+          },
+          {
+            "id": "opt-b",
+            "text": "Porque Fortaleza permaneceu sob domínio neerlandês até 1824."
+          },
+          {
+            "id": "opt-c",
+            "text": "Porque não havia nenhum forte português na enseada do Pajeú após 1654."
+          },
+          {
+            "id": "opt-d",
+            "text": "Porque Aracati era apenas um aldeamento jesuíta sem comércio de charque."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -2040,10 +4440,22 @@
       "prompt": "Na perspectiva do 7º ano (EF07HI09), o que desencadeou os conflitos prolongados da Guerra dos Bárbaros (c. 1650–1720) no sertão cearense?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "A expansão da pecuária extensiva, a doação de sesmarias e a expropriação violenta das terras indígenas." },
-          { "id": "opt-b", "text": "A abertura de ferrovias entre Fortaleza e Senador Pompeu em 1660." },
-          { "id": "opt-c", "text": "A disputa pela exportação de algodão industrial na Era Vargas." },
-          { "id": "opt-d", "text": "Um acordo pacífico de divisão igualitária das terras entre bandeirantes e povos Kariri." }
+          {
+            "id": "opt-a",
+            "text": "A expansão da pecuária extensiva, a doação de sesmarias e a expropriação violenta das terras indígenas."
+          },
+          {
+            "id": "opt-b",
+            "text": "A abertura de ferrovias entre Fortaleza e Senador Pompeu em 1660."
+          },
+          {
+            "id": "opt-c",
+            "text": "A disputa pela exportação de algodão industrial na Era Vargas."
+          },
+          {
+            "id": "opt-d",
+            "text": "Um acordo pacífico de divisão igualitária das terras entre bandeirantes e povos Kariri."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -2068,10 +4480,22 @@
       "prompt": "No Diário de Matias Beck (03/04/1649), qual função desempenhavam nomes como o capitão Francisco Cayaba e o mestre-escola João Gonçalves?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Eram lideranças indígenas aliadas encarregadas de mediar o contato inicial com os povos locais no Mucuripe." },
-          { "id": "opt-b", "text": "Eram governadores portugueses expulsos do Forte de São Sebastião em 1649." },
-          { "id": "opt-c", "text": "Eram comerciantes de charque estabelecidos em Sobral em 1790." },
-          { "id": "opt-d", "text": "Eram autores do Relatório Provincial de 1863." }
+          {
+            "id": "opt-a",
+            "text": "Eram lideranças indígenas aliadas encarregadas de mediar o contato inicial com os povos locais no Mucuripe."
+          },
+          {
+            "id": "opt-b",
+            "text": "Eram governadores portugueses expulsos do Forte de São Sebastião em 1649."
+          },
+          {
+            "id": "opt-c",
+            "text": "Eram comerciantes de charque estabelecidos em Sobral em 1790."
+          },
+          {
+            "id": "opt-d",
+            "text": "Eram autores do Relatório Provincial de 1863."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -2096,10 +4520,22 @@
       "prompt": "Considerando a diversidade étnico-racial e étnico-cultural no Ceará colonial (EF07HI12), o que os inventários pesquisados por Pedro Alberto Silva demonstram?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Que africanos e afrodescendentes escravizados integravam o trabalho nas fazendas pastoris, serras, charqueadas e cidades." },
-          { "id": "opt-b", "text": "Que a população cearense colonial era formada exclusivamente por imigrantes europeus sem contato com indígenas ou africanos." },
-          { "id": "opt-c", "text": "Que a escravidão africana foi proibida no Ceará em 1726." },
-          { "id": "opt-d", "text": "Que os povos indígenas ocupavam apenas as serras do Rio Grande do Sul." }
+          {
+            "id": "opt-a",
+            "text": "Que africanos e afrodescendentes escravizados integravam o trabalho nas fazendas pastoris, serras, charqueadas e cidades."
+          },
+          {
+            "id": "opt-b",
+            "text": "Que a população cearense colonial era formada exclusivamente por imigrantes europeus sem contato com indígenas ou africanos."
+          },
+          {
+            "id": "opt-c",
+            "text": "Que a escravidão africana foi proibida no Ceará em 1726."
+          },
+          {
+            "id": "opt-d",
+            "text": "Que os povos indígenas ocupavam apenas as serras do Rio Grande do Sul."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -2124,10 +4560,22 @@
       "prompt": "Como a produção das charqueadas em Aracati, Sobral e Icó inseria o 'Siará Grande' nas lógicas mercantis atlânticas (EF07HI13)?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Fornecia carne seca (charque) e couro para abastecer regiões açucareiras escravistas do Nordeste e circuitos comerciais atlânticos." },
-          { "id": "opt-b", "text": "Exportava apenas livros impressos para a Inglaterra." },
-          { "id": "opt-c", "text": "Operava em total isolamento, sem navegação ou troca com outras capitanias." },
-          { "id": "opt-d", "text": "Destinava-se apenas ao consumo interno da Vila da Fortaleza sem ligação portuária." }
+          {
+            "id": "opt-a",
+            "text": "Fornecia carne seca (charque) e couro para abastecer regiões açucareiras escravistas do Nordeste e circuitos comerciais atlânticos."
+          },
+          {
+            "id": "opt-b",
+            "text": "Exportava apenas livros impressos para a Inglaterra."
+          },
+          {
+            "id": "opt-c",
+            "text": "Operava em total isolamento, sem navegação ou troca com outras capitanias."
+          },
+          {
+            "id": "opt-d",
+            "text": "Destinava-se apenas ao consumo interno da Vila da Fortaleza sem ligação portuária."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -2152,10 +4600,22 @@
       "prompt": "À luz das políticas oficiais para indígenas no Império (EF08HI21), qual foi o objetivo da declaração do Relatório Provincial de 1863 no Ceará?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Justificar a extinção dos aldeamentos e a apropriação das terras coletivas sob o argumento de 'assimilação' ou desaparecimento." },
-          { "id": "opt-b", "text": "Ampliar as áreas demarcadas dos povos Tapeba e Pitaguary." },
-          { "id": "opt-c", "text": "Substituir o português pelas línguas Kariri nas escolas imperiais." },
-          { "id": "opt-d", "text": "Anular a Lei de Terras de 1850 em favor das comunidades indígenas." }
+          {
+            "id": "opt-a",
+            "text": "Justificar a extinção dos aldeamentos e a apropriação das terras coletivas sob o argumento de 'assimilação' ou desaparecimento."
+          },
+          {
+            "id": "opt-b",
+            "text": "Ampliar as áreas demarcadas dos povos Tapeba e Pitaguary."
+          },
+          {
+            "id": "opt-c",
+            "text": "Substituir o português pelas línguas Kariri nas escolas imperiais."
+          },
+          {
+            "id": "opt-d",
+            "text": "Anular a Lei de Terras de 1850 em favor das comunidades indígenas."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -2180,10 +4640,22 @@
       "prompt": "Durante o Segundo Reinado (EF08HI15), por que a obra de Rodolfo Teófilo sobre a seca de 1877–1879 é considerada uma fonte crítica relevante?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Porque denuncia a omissão administrativa do governo imperial ('habitual incúria') e os desvios nos socorros aos retirantes." },
-          { "id": "opt-b", "text": "Porque defende que nenhum socorro público deveria existir no Império." },
-          { "id": "opt-c", "text": "Porque nega a ocorrência de epidemia de varíola em dezembro de 1878." },
-          { "id": "opt-d", "text": "Porque foi escrita no século XVII durante o governo de Matias Beck." }
+          {
+            "id": "opt-a",
+            "text": "Porque denuncia a omissão administrativa do governo imperial ('habitual incúria') e os desvios nos socorros aos retirantes."
+          },
+          {
+            "id": "opt-b",
+            "text": "Porque defende que nenhum socorro público deveria existir no Império."
+          },
+          {
+            "id": "opt-c",
+            "text": "Porque nega a ocorrência de epidemia de varíola em dezembro de 1878."
+          },
+          {
+            "id": "opt-d",
+            "text": "Porque foi escrita no século XVII durante o governo de Matias Beck."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -2208,10 +4680,22 @@
       "prompt": "Em relação às rebeliões contestatórias ao poder centralizado do Primeiro Reinado (EF08HI16), o que representou a adesão do Ceará à Confederação do Equador em 26/08/1824?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Uma aliança republicana e federalista de províncias do Norte/Nordeste contra a centralização autoritária de D. Pedro I." },
-          { "id": "opt-b", "text": "Uma campanha pela coroação de Tristão Gonçalves como imperador do Brasil." },
-          { "id": "opt-c", "text": "Um movimento exclusivo da capital sem participação de lideranças do Cariri como Bárbara de Alencar." },
-          { "id": "opt-d", "text": "Uma revolta republicana ocorrida apenas após a proclamação da República em 1889." }
+          {
+            "id": "opt-a",
+            "text": "Uma aliança republicana e federalista de províncias do Norte/Nordeste contra a centralização autoritária de D. Pedro I."
+          },
+          {
+            "id": "opt-b",
+            "text": "Uma campanha pela coroação de Tristão Gonçalves como imperador do Brasil."
+          },
+          {
+            "id": "opt-c",
+            "text": "Um movimento exclusivo da capital sem participação de lideranças do Cariri como Bárbara de Alencar."
+          },
+          {
+            "id": "opt-d",
+            "text": "Uma revolta republicana ocorrida apenas após a proclamação da República em 1889."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -2236,10 +4720,22 @@
       "prompt": "Ao comparar o jornal O Libertador (01/01/1881) e a ata da 'Sala de Aço' (30/01/1881) (EF08HI19), que papel desempenhou a imprensa e o associativismo no Ceará?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Articularam propaganda abolicionista pública com ações diretas e clandestinas de libertação de escravizados." },
-          { "id": "opt-b", "text": "Defenderam a ampliação do tráfico interprovincial de escravizados pelo porto de Fortaleza." },
-          { "id": "opt-c", "text": "Impediram a proclamação municipal da abolição em Acarape/Redenção." },
-          { "id": "opt-d", "text": "Substituíram completamente a participação dos jangadeiros." }
+          {
+            "id": "opt-a",
+            "text": "Articularam propaganda abolicionista pública com ações diretas e clandestinas de libertação de escravizados."
+          },
+          {
+            "id": "opt-b",
+            "text": "Defenderam a ampliação do tráfico interprovincial de escravizados pelo porto de Fortaleza."
+          },
+          {
+            "id": "opt-c",
+            "text": "Impediram a proclamação municipal da abolição em Acarape/Redenção."
+          },
+          {
+            "id": "opt-d",
+            "text": "Substituíram completamente a participação dos jangadeiros."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -2264,10 +4760,22 @@
       "prompt": "Relacionando os legados da escravidão no Brasil às demandas atuais (EF08HI20), por que movimentos negros questionam a celebração acrítica do 25/03/1884?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Porque a ausência de reparação, terra e cidadania plena manteve desigualdades raciais e ocultou a história afro-cearense." },
-          { "id": "opt-b", "text": "Porque a abolição cearense nunca foi proclamada antes de 1888." },
-          { "id": "opt-c", "text": "Porque Acarape não mudou de nome para Redenção." },
-          { "id": "opt-d", "text": "Porque o 25 de março celebra a Confederação do Equador." }
+          {
+            "id": "opt-a",
+            "text": "Porque a ausência de reparação, terra e cidadania plena manteve desigualdades raciais e ocultou a história afro-cearense."
+          },
+          {
+            "id": "opt-b",
+            "text": "Porque a abolição cearense nunca foi proclamada antes de 1888."
+          },
+          {
+            "id": "opt-c",
+            "text": "Porque Acarape não mudou de nome para Redenção."
+          },
+          {
+            "id": "opt-d",
+            "text": "Porque o 25 de março celebra a Confederação do Equador."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -2292,10 +4800,22 @@
       "prompt": "Sob a ótica das contradições da modernização urbana (EF09HI05), por que o Estado instalou campos de concentração em 1915 e 1932 fora do centro de Fortaleza?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Para barrar a entrada de retirantes pobres na capital, mantendo controle sanitário, policial e da força de trabalho." },
-          { "id": "opt-b", "text": "Para transformar Senador Pompeu na nova capital federal da República." },
-          { "id": "opt-c", "text": "Para garantir moradia definitiva e reforma agrária urbana em Fortaleza." },
-          { "id": "opt-d", "text": "Porque não havia ferrovias conectando o interior ao litoral em 1932." }
+          {
+            "id": "opt-a",
+            "text": "Para barrar a entrada de retirantes pobres na capital, mantendo controle sanitário, policial e da força de trabalho."
+          },
+          {
+            "id": "opt-b",
+            "text": "Para transformar Senador Pompeu na nova capital federal da República."
+          },
+          {
+            "id": "opt-c",
+            "text": "Para garantir moradia definitiva e reforma agrária urbana em Fortaleza."
+          },
+          {
+            "id": "opt-d",
+            "text": "Porque não havia ferrovias conectando o interior ao litoral em 1932."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -2320,10 +4840,22 @@
       "prompt": "No contexto do Ceará durante a Era Vargas (EF09HI06), por que o trabalho coletivo no Caldeirão de Santa Cruz do Deserto incomodava oligarquias e autoridades?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Porque demonstrava autonomia camponesa fora do controle dos coronéis locais e das relações tradicionais de dependência fundiária." },
-          { "id": "opt-b", "text": "Porque o Beato José Lourenço recebia salários oficiais do Ministério da Guerra." },
-          { "id": "opt-c", "text": "Porque a comunidade proibia qualquer atividade agrícola ou mutirão no Crato." },
-          { "id": "opt-d", "text": "Porque o Caldeirão foi fundado pelo governador Meneses Pimentel em 1937." }
+          {
+            "id": "opt-a",
+            "text": "Porque demonstrava autonomia camponesa fora do controle dos coronéis locais e das relações tradicionais de dependência fundiária."
+          },
+          {
+            "id": "opt-b",
+            "text": "Porque o Beato José Lourenço recebia salários oficiais do Ministério da Guerra."
+          },
+          {
+            "id": "opt-c",
+            "text": "Porque a comunidade proibia qualquer atividade agrícola ou mutirão no Crato."
+          },
+          {
+            "id": "opt-d",
+            "text": "Porque o Caldeirão foi fundado pelo governador Meneses Pimentel em 1937."
+          }
         ],
         "correctOptionId": "opt-a"
       },
@@ -2348,10 +4880,22 @@
       "prompt": "Em defesa dos Direitos Humanos e contra a violência a populações marginalizadas (EF09HI26), o que ensinam os casos de 1915/1932 e do Caldeirão (1936–1937)?",
       "payload": {
         "options": [
-          { "id": "opt-a", "text": "Que discursos estatais de 'ordem' e 'higiene pública' foram historicamente usados para justificar confinamento compulsório e violência contra camponeses e retirantes." },
-          { "id": "opt-b", "text": "Que relatórios policiais e jornais da época devem ser aceitos sem leitura crítica." },
-          { "id": "opt-c", "text": "Que a pobreza rural no semiárido decorre apenas da falta de chuvas sem relação com políticas públicas." },
-          { "id": "opt-d", "text": "Que a memória de populações pobres não deve ser preservada em museus públicos." }
+          {
+            "id": "opt-a",
+            "text": "Que discursos estatais de 'ordem' e 'higiene pública' foram historicamente usados para justificar confinamento compulsório e violência contra camponeses e retirantes."
+          },
+          {
+            "id": "opt-b",
+            "text": "Que relatórios policiais e jornais da época devem ser aceitos sem leitura crítica."
+          },
+          {
+            "id": "opt-c",
+            "text": "Que a pobreza rural no semiárido decorre apenas da falta de chuvas sem relação com políticas públicas."
+          },
+          {
+            "id": "opt-d",
+            "text": "Que a memória de populações pobres não deve ser preservada em museus públicos."
+          }
         ],
         "correctOptionId": "opt-a"
       },

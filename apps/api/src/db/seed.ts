@@ -14,9 +14,30 @@ export const DEMO_USER_ID = 'user-demo-estudante';
 export const DEMO_USERNAME = 'estudante_ceara';
 export const DEMO_PASSWORD = 'ceara2026';
 
+const LEGACY_LOCAL_SALT = 'ape-acu-local-salt-v1';
+
 export function hashPassword(password: string): string {
-  const salt = 'ape-acu-local-salt-v1';
-  return crypto.scryptSync(password, salt, 32).toString('hex');
+  const saltHex = crypto.randomBytes(16).toString('hex');
+  const hashHex = crypto.scryptSync(password, saltHex, 32).toString('hex');
+  return `scrypt$${saltHex}$${hashHex}`;
+}
+
+export function verifyPassword(password: string, storedHash: string): boolean {
+  if (storedHash.startsWith('scrypt$')) {
+    const parts = storedHash.split('$');
+    if (parts.length !== 3) return false;
+    const [, saltHex, expectedHex] = parts;
+    if (!saltHex || !expectedHex) return false;
+    const derived = crypto.scryptSync(password, saltHex, 32);
+    const expected = Buffer.from(expectedHex, 'hex');
+    if (derived.length !== expected.length) return false;
+    return crypto.timingSafeEqual(derived, expected);
+  }
+  // Legacy fallback for pre-migration local seed hashes
+  const legacyDerived = crypto.scryptSync(password, LEGACY_LOCAL_SALT, 32);
+  const expectedLegacy = Buffer.from(storedHash, 'hex');
+  if (legacyDerived.length !== expectedLegacy.length) return false;
+  return crypto.timingSafeEqual(legacyDerived, expectedLegacy);
 }
 
 export function ensureUserInitialState(

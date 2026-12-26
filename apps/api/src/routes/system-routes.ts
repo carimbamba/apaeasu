@@ -1,4 +1,5 @@
 import type { SyncBatchRequest, TelemetryBatchRequest } from '@ape-acu/shared';
+import { getStorageBackendInfo } from '../db/client.ts';
 import { authenticateBearer, requireBearer } from '../services/auth-service.ts';
 import {
   getPublicConfig,
@@ -15,9 +16,11 @@ export function handleSystemRoutes(ctx: RouteContext): boolean {
   // 1. GET /api/v1/health
   if (method === 'GET' && path === '/api/v1/health') {
     const row = db.prepare(`SELECT COUNT(*) AS cnt FROM curriculum_courses`).get() as { cnt: number };
+    const storageInfo = getStorageBackendInfo();
     sendJson(res, 200, {
       ok: true,
-      db: 'sqlite',
+      db: storageInfo.db,
+      storageReadyFor: storageInfo.storageReadyFor,
       version: '1.0.0',
       courseCount: row.cnt,
     });

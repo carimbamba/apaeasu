@@ -42,17 +42,24 @@ export function resolveSessionHeartsConfig(params: {
 }): { heartsType: HeartsType; heartsLeft: number; maxHearts: number } {
   const maxHearts = params.maxHearts ?? 5;
 
+  if (
+    params.sessionType === 'MISTAKES_REVIEW' ||
+    params.sessionType === 'UNIT_REVIEW' ||
+    params.sessionType === 'UNIT_REWIND' ||
+    params.sessionType === 'EARNBACK'
+  ) {
+    return { heartsType: 'unlimitedHearts', heartsLeft: maxHearts, maxHearts };
+  }
+
   if (params.sessionType === 'UNIT_TEST') {
     return { heartsType: 'sessionHearts', heartsLeft: 5, maxHearts: 5 };
   }
 
-  if (params.sessionType === 'PLACEMENT' || params.sessionType === 'UNIT_REVIEW') {
+  if (params.sessionType === 'PLACEMENT') {
     if (params.isBeginner && !params.isFinalLevel) {
       return { heartsType: 'sessionHearts', heartsLeft: 4, maxHearts: 4 };
     }
-    if (params.sessionType === 'PLACEMENT') {
-      return { heartsType: 'sessionHearts', heartsLeft: 3, maxHearts: 3 };
-    }
+    return { heartsType: 'sessionHearts', heartsLeft: 3, maxHearts: 3 };
   }
 
   if ((params.hasPlus && !params.unlimitedHeartsShieldOff) || params.schoolsMode) {

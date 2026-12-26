@@ -8,13 +8,17 @@ import {
   computeMistakeExpiresAt,
   getBaseXpForSession,
   getLocalDateKey,
+  gradeChallenge,
   hasPlusEntitlement,
   resolveSessionHeartsConfig,
+  type ChallengeAttemptResult,
   type ChallengeDefinition,
+  type ChallengeSubmission,
   type CompleteSessionRequest,
   type CompleteSessionResponse,
   type CreateSessionRequest,
   type CreateSessionResponse,
+  type GradingResult,
   type NodeState,
   type NodeType,
   type SessionType,
@@ -40,6 +44,58 @@ import {
   mapUserRow,
   syncUserHeartsAndSubscription,
 } from './user-mapper.ts';
+
+function stripAnswerKeyForClient(challenge: ChallengeDefinition): ChallengeDefinition {
+  const cloned = structuredClone(challenge) as unknown as Record<string, unknown>;
+  const payload = cloned.payload as Record<string, unknown> | undefined;
+  if (payload) {
+    delete payload.correctOptionId;
+    delete payload.expectedOrderIds;
+    delete payload.correctSegmentId;
+    delete payload.correctRefutationId;
+    delete payload.modelAnswer;
+    if (Array.isArray(payload.gaps)) {
+      payload.gaps = payload.gaps.map((g: Record<string, unknown>) => {
+        const copy = { ...g };
+        delete copy.acceptedAnswers;
+        return copy;
+      });
+    }
+    if (Array.isArray(payload.statements)) {
+      payload.statements = payload.statements.map((st: Record<string, unknown>) => {
+        const copy = { ...st };
+        delete copy.perspectiveId;
+        return copy;
+      });
+    }
+  }
+  return cloned as unknown as ChallengeDefinition;
+}
+
+export function gradeSessionItem(
+  db: DatabaseSync,
+  userId: string,
+  sessionId: string,
+  challengeId: string,
+  submission: ChallengeSubmission,
+): GradingResult {
+  const sessRow = db
+    .prepare(`SELECT user_id, challenges_snapshot_json FROM lesson_sessions WHERE id = ?`)
+    .get(sessionId) as { user_id: string; challenges_snapshot_json: string } | undefined;
+
+  if (!sessRow) {
+    throw new HttpError(404, 'SESSION_NOT_FOUND', 'Sessão não encontrada.');
+  }
+  if (sessRow.user_id !== userId) {
+    throw new HttpError(403, 'FORBIDDEN', 'Sessão pertence a outro usuário.');
+  }
+  const snapshot = JSON.parse(sessRow.challenges_snapshot_json) as ChallengeDefinition[];
+  const challenge = snapshot.find((c) => c.id === challengeId);
+  if (!challenge) {
+    throw new HttpError(404, 'CHALLENGE_NOT_FOUND', 'Exercício não pertence a esta sessão.');
+  }
+  return gradeChallenge(challenge, submission);
+}
 
 function isGlossaryRepeatToday(
   db: DatabaseSync,
@@ -248,6 +304,8 @@ export function createSession(
     nowIso,
   );
 
+  const clientChallenges = req.blindMode ? challenges.map(stripAnswerKeyForClient) : challenges;
+
   return {
     session: {
       id: sessionId,
@@ -257,7 +315,7 @@ export function createSession(
       heartsType: heartsCfg.heartsType,
       heartsLeft: heartsCfg.heartsLeft,
       xpPromised,
-      challenges,
+      challenges: clientChallenges,
     },
   };
 }
@@ -331,6 +389,32 @@ export function completeSession(
 
   const finalStatus = failed ? 'failed' : req.endedEarly ? 'aborted' : 'completed';
 
+  // Authoritative server-side re-grading: when submission payload is provided,
+  // recompute correctness/score from the stored server snapshot so clients cannot forge results.
+  const challengeById = new Map(snapshot.map((c) => [c.id, c]));
+  let serverGradedCount = 0;
+  const authoritativeResults: ChallengeAttemptResult[] = req.results.map((res) => {
+    const serverChallenge = challengeById.get(res.challengeId);
+    if (serverChallenge && res.submission) {
+      const graded = gradeChallenge(serverChallenge, res.submission);
+      serverGradedCount += 1;
+      return {
+        ...res,
+        challengeType: serverChallenge.challengeType,
+        correct: graded.correct,
+        score: graded.score,
+      };
+    }
+    return res;
+  });
+
+  const verificationMode: CompleteSessionResponse['verificationMode'] =
+    authoritativeResults.length > 0 && serverGradedCount === authoritativeResults.length
+      ? 'server_graded'
+      : serverGradedCount > 0
+        ? 'mixed'
+        : 'offline_unverified';
+
   db.prepare(
     `UPDATE lesson_sessions
      SET status = ?, xp_gain = ?, max_in_lesson_streak = ?, results_json = ?, completed_at = ?
@@ -339,7 +423,7 @@ export function completeSession(
     finalStatus,
     xpCalc.totalXp,
     req.maxInLessonStreak,
-    JSON.stringify(req.results),
+    JSON.stringify(authoritativeResults),
     nowIso,
     sessionId,
   );
@@ -353,7 +437,7 @@ export function completeSession(
   let historiographyCompared = 0;
   let perfectExercises = 0;
 
-  for (const res of req.results) {
+  for (const res of authoritativeResults) {
     const cNodeId = challengeNodeLookup.get(res.challengeId) ?? sessRow.node_id;
     if (res.correct) {
       perfectExercises += 1;
@@ -413,8 +497,8 @@ export function completeSession(
   let rewardsSmt = 0;
 
   if (finalStatus === 'completed') {
-    const totalCount = Math.max(1, req.results.length);
-    const correctCount = req.results.filter((r) => r.correct).length;
+    const totalCount = Math.max(1, authoritativeResults.length);
+    const correctCount = authoritativeResults.filter((r) => r.correct).length;
     const accuracy = correctCount / totalCount;
 
     const pathAdvance = advancePathOnSessionComplete(
@@ -479,7 +563,7 @@ export function completeSession(
     ).cnt;
 
     const refreshedUser = getUserRowOrThrow(db, userId);
-    const isPerfectSession = req.results.length > 0 && req.results.every((r) => r.correct);
+    const isPerfectSession = authoritativeResults.length > 0 && authoritativeResults.every((r) => r.correct);
 
     const achRes = updateAchievementsMetrics(
       db,
@@ -521,6 +605,7 @@ export function completeSession(
       questUpdates: [...questRes.quests.daily, questRes.quests.monthly, questRes.quests.friendsWeekly],
       unlockedAchievements: achRes.unlockedAchievements,
       rewardsSmt,
+      verificationMode,
     };
   }
 
@@ -544,6 +629,7 @@ export function completeSession(
     questUpdates: [...questsNow.daily, questsNow.monthly, questsNow.friendsWeekly],
     unlockedAchievements: [],
     rewardsSmt: 0,
+    verificationMode,
   };
 }
 

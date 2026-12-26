@@ -31,6 +31,11 @@ export interface ThemePalette {
   info: string;
   infoSoft: string;
   infoContrast: string;
+  researchBg: string;
+  researchSurface: string;
+  researchAccent: string;
+  researchAccentSoft: string;
+  researchBorder: string;
   tabBarBg: string;
   shadow: string;
 }
@@ -68,6 +73,11 @@ export const LIGHT_PALETTE: ThemePalette = {
   info: '#1C5D99',
   infoSoft: '#E3EFFA',
   infoContrast: '#FFFFFF',
+  researchBg: '#EEF3F7',
+  researchSurface: '#F8FBFD',
+  researchAccent: '#134B6B',
+  researchAccentSoft: '#D9E8F2',
+  researchBorder: '#B9CFDE',
   tabBarBg: '#FFFFFF',
   shadow: 'rgba(27, 35, 30, 0.08)',
 };
@@ -105,6 +115,11 @@ export const DARK_PALETTE: ThemePalette = {
   info: '#5CA4EA',
   infoSoft: '#162C42',
   infoContrast: '#081C2E',
+  researchBg: '#0D1821',
+  researchSurface: '#132431',
+  researchAccent: '#63B3ED',
+  researchAccentSoft: '#1A3447',
+  researchBorder: '#284B63',
   tabBarBg: '#151F1B',
   shadow: 'rgba(0, 0, 0, 0.35)',
 };

@@ -8,11 +8,13 @@ import {
   hasPlusEntitlement,
   isStreakRepairEligible,
   resolveHeartsGroupType,
+  type AgeGroup,
   type EligibilityStatus,
   type EntitlementState,
   type ExperimentRecord,
   type HeartsState,
   type InventoryItem,
+  type JandaiaVoiceMode,
   type StageId,
   type StreakData,
   type SubscriptionTier,
@@ -51,6 +53,8 @@ export interface UserRow {
   subscription_expires_at: string | null;
   schools_mode: number;
   age_restricted: number;
+  age_group?: AgeGroup;
+  jandaia_voice_mode?: JandaiaVoiceMode;
   ads_personalized_opt_out: number;
   timezone_offset: string;
   session_count: number;
@@ -87,6 +91,8 @@ export function mapUserRow(row: UserRow): UserProfile {
     subscriptionExpiresAt: row.subscription_expires_at,
     schoolsMode: row.schools_mode === 1,
     ageRestricted: row.age_restricted === 1,
+    ageGroup: row.age_group ?? 'adult_18_plus',
+    jandaiaVoiceMode: row.jandaia_voice_mode ?? 'escolar',
     adsPersonalizedOptOut: row.ads_personalized_opt_out === 1,
     timezoneOffset: row.timezone_offset,
     sessionCount: row.session_count,
@@ -143,6 +149,14 @@ export function syncUserHeartsAndSubscription(
       userId,
     );
     row = getUserRowOrThrow(db, userId);
+  }
+
+  // Derive schools_mode from verified school_memberships table if present
+  const membership = db
+    .prepare(`SELECT 1 AS ok FROM school_memberships WHERE user_id = ? AND verified = 1 LIMIT 1`)
+    .get(userId) as { ok: number } | undefined;
+  if (membership) {
+    row = { ...row, schools_mode: 1 };
   }
 
   return row;

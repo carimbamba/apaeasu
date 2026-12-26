@@ -1,0 +1,1997 @@
+{
+  "version": "1.0.0",
+  "locale": "pt-BR",
+  "editorialDisclaimer": "Todos os excertos documentais deste pacote piloto são sínteses editoriais para fins didáticos (marcados com abstractOnly: true), baseados nas fontes catalogadas no curso piloto de História do Ceará (PS-01 a PS-09 / CL-001 a CL-030), sem transcrições literais inventadas.",
+  "foundationModules": [
+    {
+      "id": "mod-bloch-oficio",
+      "order": 1,
+      "title": "Fazer Perguntas ao Passado",
+      "universityChair": "Introdução aos Estudos Históricos",
+      "theorists": [
+        "Marc Bloch (Apologia da História ou O Ofício de Historiador)"
+      ],
+      "keyConcepts": [
+        "Os homens no tempo",
+        "Testemunho voluntário vs. involuntário",
+        "Crítica do testemunho",
+        "Combate ao anacronismo e ao ídolo das origens"
+      ],
+      "summary": "Segundo Marc Bloch, o passado não entrega respostas prontas: é a pergunta do historiador que transforma um vestígio em fonte. Além disso, testemunhos involuntários (o que escapa sem intenção) costumam revelar tanto quanto ou mais do que discursos escritos para convencer a posteridade.",
+      "miniCase": {
+        "prompt": "Você abre um relatório administrativo colonial do Ceará sobre 'índios pacificados' em aldeamento.",
+        "documentTitle": "Síntese editorial de expediente administrativo colonial (século XVIII)",
+        "excerpt": "O documento lista ferramentas distribuídas, menciona fugas recorrentes de famílias para a serra e encerra declarando que a região está 'totalmente tranquila e obediente'.",
+        "abstractOnly": true,
+        "question": "Pelo método crítico de Marc Bloch, qual leitura transforma esse registro em evidência histórica?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Aceitar a conclusão final como prova definitiva de que não houve resistência indígena."
+          },
+          {
+            "id": "b",
+            "text": "Confrontar o discurso oficial ('tranquila') com o testemunho involuntário das fugas recorrentes registradas no mesmo papel."
+          },
+          {
+            "id": "c",
+            "text": "Descartar o documento inteiro por ser parcial e escrito por uma autoridade colonial."
+          }
+        ],
+        "correctOptionId": "b",
+        "feedbackByVoice": {
+          "escolar": "Ótimo olhar! Mesmo quando um texto oficial tenta parecer calmo, os detalhes sobre fugas deixam escapar pistas reais de resistência. É isso que Bloch chama de ler além da intenção do autor.",
+          "vestibular": "Na UECE e no ENEM, documentos oficiais não são descartados nem lidos como verdade literal: cruza-se a intenção declarada com os indícios internos que revelam conflito social.",
+          "historiador": "Aplicação rigorosa da crítica blochiana: o testemunho voluntário do administrador é tensionado pelo indício involuntário das fugas, permitindo reconstruir agência indígena dentro de um arquivo estatal."
+        }
+      }
+    },
+    {
+      "id": "mod-legoff-monumento",
+      "order": 2,
+      "title": "Documento, Monumento e Tempo Histórico",
+      "universityChair": "Teoria da História",
+      "theorists": [
+        "Jacques Le Goff (História e Memória)",
+        "Reinhart Koselleck (Futuro Passado)",
+        "Carlo Ginzburg (Mitos, Emblemas, Sinais)"
+      ],
+      "keyConcepts": [
+        "Documento/Monumento",
+        "Relações de poder e memória",
+        "Espaço de experiência e horizonte de expectativa",
+        "Paradigma indiciário"
+      ],
+      "summary": "Jacques Le Goff mostra que todo documento é também um monumento: uma escolha de memória fabricada por grupos de poder para durar no tempo. Koselleck nos ajuda a perceber como cada época imagina o próprio futuro, e Ginzburg ensina a rastrear sinais mínimos e marginais.",
+      "miniCase": {
+        "prompt": "Em 25 de março de 1884, uma ata solene da província proclama o fim da escravidão legal no Ceará e celebra a data em monumento público.",
+        "documentTitle": "Síntese editorial da ata solene de 25/03/1884 (PS-06 / SRC-11)",
+        "excerpt": "A ata destaca nomes de autoridades e clubes abolicionistas urbanos em cerimônia oficial, enquanto a imprensa registra pressões de jangadeiros e conflitos de rua anteriores ao decreto.",
+        "abstractOnly": true,
+        "question": "Qual interpretação aplica corretamente a noção de documento/monumento de Le Goff?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Analisar a ata como uma construção de memória que privilegia certas lideranças e pode silenciar outros sujeitos históricos."
+          },
+          {
+            "id": "b",
+            "text": "Considerar a ata apenas um depósito neutro de datas, sem relação com disputas políticas de memória."
+          },
+          {
+            "id": "c",
+            "text": "Substituir a ata por opiniões pessoais atuais sem analisar seu contexto de produção."
+          }
+        ],
+        "correctOptionId": "a",
+        "feedbackByVoice": {
+          "escolar": "Isso mesmo! Uma ata ou estátua conta a história do jeito que quem a mandou fazer queria ser lembrado. Perguntar 'quem ficou de fora?' revela o lado monumento do documento.",
+          "vestibular": "Questões de memória e patrimônio exigem distinguir fato histórico de celebração oficial. Reconhecer escolhas de protagonismo evita respostas simplificadoras.",
+          "historiador": "Ao desnaturalizar a ata como monumento (Le Goff), mapeamos regimes de historicidade e seletividades de memória, restituindo o campo de tensões entre elites letradas e sujeitos populares."
+        }
+      }
+    },
+    {
+      "id": "mod-historiografia-br-ce",
+      "order": 3,
+      "title": "A História da Própria História",
+      "universityChair": "Historiografia Brasileira e Cearense",
+      "theorists": [
+        "Capistrano de Abreu",
+        "Caio Prado Jr.",
+        "Emília Viotti da Costa",
+        "Historiografia cearense contemporânea"
+      ],
+      "keyConcepts": [
+        "Historiografia como debate vivo",
+        "Revisão de mitos fundadores",
+        "Protagonismo popular e etnogênese",
+        "História das secas além do determinismo"
+      ],
+      "summary": "A História não é um livro fechado: cada geração relê os arquivos com novas perguntas. No Ceará, a historiografia contemporânea questionou teses antigas como o 'desaparecimento indígena' de 1863, a visão unívoca de 'Terra da Luz' e o determinismo climático sobre as secas.",
+      "miniCase": {
+        "prompt": "Um relatório provincial de 1863 declara não haver mais aldeias indígenas no Ceará; porém, comunidades hoje reivindicam identidade e memória territorial com respaldo documental.",
+        "documentTitle": "Síntese editorial do Relatório Provincial de 1863 (PS-02 / SRC-04)",
+        "excerpt": "O texto administrativo associa população rural indígena à 'mistura' e encerra a categoria aldeada em balanço oficial de terras.",
+        "abstractOnly": true,
+        "question": "Por que comparar a interpretação oficial de 1863 com a historiografia contemporânea sobre etnogênese é essencial?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Porque a primeira fonte publicada na história é sempre a mais verdadeira."
+          },
+          {
+            "id": "b",
+            "text": "Porque categorias administrativas de época refletem interesses fundiários e políticos, não a extinção biológica ou cultural de um povo."
+          },
+          {
+            "id": "c",
+            "text": "Porque a historiografia atual apaga todos os documentos produzidos no século XIX."
+          }
+        ],
+        "correctOptionId": "b",
+        "feedbackByVoice": {
+          "escolar": "Acertou! Dizer no papel que 'não existem mais povos indígenas' ajudava o governo a tomar terras. Hoje os historiadores revisam esse texto para mostrar que os povos seguiram resistindo.",
+          "vestibular": "O conceito de etnogênese desmonta o mito do apagamento. Em provas regionais e nacionais, diferencie categoria burocrática estatal de existência sociocultural real.",
+          "historiador": "A historicização das categorias de classificação (João Pacheco de Oliveira e historiografia cearense recente) evidencia como a estatística imperial operou como dispositivo de desterritorialização."
+        }
+      }
+    },
+    {
+      "id": "mod-metodologia-suportes",
+      "order": 4,
+      "title": "Protocolos por Suporte Documental",
+      "universityChair": "Metodologia da Pesquisa Histórica",
+      "theorists": [
+        "Arlette Farge (O Sabor do Arquivo)",
+        "Protocolos de crítica externa e interna"
+      ],
+      "keyConcepts": [
+        "Crítica externa (procedência)",
+        "Crítica interna (coerência e intenção)",
+        "Especificidade do suporte",
+        "Ética e rigor de citação"
+      ],
+      "summary": "Arlette Farge lembra que o arquivo não é uma vitrine ordenada, mas um espaço de vozes fragmentadas, disputas e silêncios. Cada suporte — jornal, carta, ofício, vestígio arqueológico, imagem ou história oral — exige perguntas específicas antes de virar argumento.",
+      "miniCase": {
+        "prompt": "Você recebe uma fotografia de retirantes da seca de 1915 sem legenda original, acompanhada de um ofício da Inspetoria de Secas.",
+        "documentTitle": "Comparação metodológica de suportes documentais",
+        "excerpt": "A fotografia enquadra filas organizadas em campo de socorro, enquanto o ofício afirma 'assistência regular', sem informar taxas de mortalidade.",
+        "abstractOnly": true,
+        "question": "Qual é o primeiro passo metodológico correto ao trabalhar com esses dois suportes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Aplicar crítica externa e interna específicas a cada suporte (quem encomendou a foto, onde foi publicada, qual órgão emitiu o ofício e o que ambos omitem)."
+          },
+          {
+            "id": "b",
+            "text": "Usar a fotografia apenas como enfeite decorativo sem perguntar quem tirou a imagem."
+          },
+          {
+            "id": "c",
+            "text": "Atribuir à fotografia de 1915 uma legenda inventada para emocionar o leitor."
+          }
+        ],
+        "correctOptionId": "a",
+        "feedbackByVoice": {
+          "escolar": "Muito bem! Antes de usar uma foto ou documento, o historiador pergunta: quem fez, quando, para quem e o que ficou fora do quadro.",
+          "vestibular": "Na ONHB e no ENEM, imagens nunca são 'neutras': identifique autoria, enquadramento, finalidade e dialogue com textos contemporâneos.",
+          "historiador": "O rigor metodológico exige respeitar a materialidade de cada suporte (Farge), evitando usos meramente ilustrativos e declarando explicitamente lacunas de proveniência."
+        }
+      }
+    }
+  ],
+  "supportProtocols": [
+    {
+      "id": "jornal",
+      "label": "Jornais / Periódicos",
+      "externalCritique": [
+        "Identificar título, data exata, cidade e tipografia.",
+        "Mapear a linha editorial, financiadores e público leitor presumido."
+      ],
+      "internalCritique": [
+        "Separar notícia, editorial, anúncio pago, carta de leitor e sátira.",
+        "Observar adjetivos, omissões e o vocabulário político da época."
+      ],
+      "typicalSilences": "Vozes de pessoas analfabetas, trabalhadores marginalizados e dissidências submetidas à censura.",
+      "commonMistake": "Tratar manchete ou artigo opinativo como retrato neutro do ocorrido."
+    },
+    {
+      "id": "correspondencia",
+      "label": "Correspondências",
+      "externalCritique": [
+        "Confirmar remetente, destinatário, local, data e caráter (privado ou reservado).",
+        "Verificar se trata de minuta, cópia oficial ou carta efetivamente enviada."
+      ],
+      "internalCritique": [
+        "Analisar a hierarquia entre quem escreve e quem recebe.",
+        "Perceber eufemismos, promessas, pedidos indiretos e silêncios estratégicos."
+      ],
+      "typicalSilences": "Acordos verbais e contextos compartilhados que não precisavam ser escritos na carta.",
+      "commonMistake": "Ler carta política ou administrativa como confissão totalmente espontânea."
+    },
+    {
+      "id": "documento_oficial",
+      "label": "Documentos Oficiais (atas, ofícios, inquéritos)",
+      "externalCritique": [
+        "Identificar órgão emissor, cargo do signatário, fundo arquivístico e numeração.",
+        "Contextualizar a conjuntura legal ou de crise que gerou o registro."
+      ],
+      "internalCritique": [
+        "Avaliar qual versão o Estado ou instituição precisava legitimar.",
+        "Cruzar o texto normativo com indícios involuntários de descumprimento ou conflito."
+      ],
+      "typicalSilences": "Práticas cotidianas informais, nomes subalternos e motivações fora do enquadramento policial/estatal.",
+      "commonMistake": "Confundir o que uma lei decreta com aquilo que de fato aconteceu na sociedade."
+    },
+    {
+      "id": "arqueologia",
+      "label": "Registros Arqueológicos / Cultura Material",
+      "externalCritique": [
+        "Identificar sítio, camada estratigráfica, método de datação e instituição depositária.",
+        "Distinguir contexto primário de coleta e eventual intervenção/tombamento posterior."
+      ],
+      "internalCritique": [
+        "Investigar técnica de produção, matéria-prima, circulação e marcas de uso.",
+        "Contextualizar o objeto em uma rede regional de trocas e rituais."
+      ],
+      "typicalSilences": "Materiais orgânicos perecíveis e significados simbólicos sem paralelo escrito direto.",
+      "commonMistake": "Projetar fronteiras estaduais ou rótulos modernos sobre sociedades pré-coloniais."
+    },
+    {
+      "id": "iconografia",
+      "label": "Iconografia / Cartografia / Fotografia",
+      "externalCritique": [
+        "Levantar autor/fotógrafo, encomenda, técnica, data e legendas de origem.",
+        "Conferir se a imagem foi recortada, colorizada ou reproduzida em outro suporte."
+      ],
+      "internalCritique": [
+        "Examinar o que ocupa o centro vs. as margens e quem controla o enquadramento.",
+        "Comparar a estética escolhida com discursos escritos do mesmo período."
+      ],
+      "typicalSilences": "Tudo que ficou fora da moldura, sujeitos encenados ou retirados da cena.",
+      "commonMistake": "Usar foto ou mapa antigo como janela transparente sem mediação técnica e política."
+    },
+    {
+      "id": "historia_oral",
+      "label": "Fontes Orais / Memória",
+      "externalCritique": [
+        "Registrar quem narra, trajetória de vida, data, local e contexto da entrevista.",
+        "Clarificar a relação entre entrevistador e entrevistado."
+      ],
+      "internalCritique": [
+        "Analisar como o presente reinterpreta o passado (êxitos, traumas, marcos míticos).",
+        "Cruzar lembranças com registros escritos, materiais e outros depoimentos."
+      ],
+      "typicalSilences": "Esquecimentos seletivos, dores não verbalizadas e conflitos comunitários sensíveis.",
+      "commonMistake": "Exigir exatidão literal de calendário em vez de compreender a lógica da memória."
+    }
+  ],
+  "areas": [
+    {
+      "id": "social_popular",
+      "title": "História Social & Movimentos Populares",
+      "shortTitle": "Social & Popular",
+      "description": "Investiga protagonismo de trabalhadores, jangadeiros, camponeses, irmandades e comunidades em conflito ou solidariedade.",
+      "cearaExamples": [
+        "Greve e recusa dos jangadeiros no porto de Fortaleza (1881)",
+        "Sedição de Juazeiro (1914) e religiosidade popular",
+        "Comunidade do Caldeirão de Santa Cruz do Deserto (1926–1937)"
+      ],
+      "methodReferences": [
+        "Marc Bloch",
+        "E. P. Thompson",
+        "Arlette Farge"
+      ],
+      "primarySupports": [
+        "jornal",
+        "documento_oficial",
+        "historia_oral"
+      ]
+    },
+    {
+      "id": "politica_estado",
+      "title": "História Política, Estado & Instituições",
+      "shortTitle": "Política & Estado",
+      "description": "Examina câmaras, projetos constitucionais, pactos de elites, repressão estatal e disputas pela legitimidade.",
+      "cearaExamples": [
+        "Confederação do Equador no Ceará (1824–1825)",
+        "Pacto dos Coronéis (1911) e política oligárquica"
+      ],
+      "methodReferences": [
+        "Jacques Le Goff",
+        "Reinhart Koselleck",
+        "José Murilo de Carvalho"
+      ],
+      "primarySupports": [
+        "documento_oficial",
+        "correspondencia"
+      ]
+    },
+    {
+      "id": "cultural_imprensa",
+      "title": "História Cultural, Imprensa & Memória",
+      "shortTitle": "Cultural & Memória",
+      "description": "Estuda como jornais, símbolos cívicos, monumentos e literaturas disputam o sentido do passado.",
+      "cearaExamples": [
+        "Construção e revisão crítica do título 'Terra da Luz'",
+        "Imprensa abolicionista cearense (O Libertador)"
+      ],
+      "methodReferences": [
+        "Jacques Le Goff",
+        "Roger Chartier",
+        "Carlo Ginzburg"
+      ],
+      "primarySupports": [
+        "jornal",
+        "iconografia"
+      ]
+    },
+    {
+      "id": "indigena_afro",
+      "title": "História Indígena, Afro-brasileira & Etnogênese",
+      "shortTitle": "Indígena & Afro",
+      "description": "Analisa territorialidades originárias, resistência à escravidão, apagamentos oficiais e retomadas contemporâneas.",
+      "cearaExamples": [
+        "Guerra dos Bárbaros e resistência Cariri/Tapuia",
+        "Relatório Provincial de 1863 e processos de etnogênese"
+      ],
+      "methodReferences": [
+        "João Pacheco de Oliveira",
+        "Beatriz Nascimento",
+        "Sidney Chalhoub"
+      ],
+      "primarySupports": [
+        "documento_oficial",
+        "correspondencia",
+        "historia_oral"
+      ]
+    },
+    {
+      "id": "economica_sertao",
+      "title": "História Econômica, Sertão & Meio Ambiente",
+      "shortTitle": "Sertão & Economia",
+      "description": "Cruza clima, economia pastoril/algodoeira, infraestruturas de seca e gestão biopolítica da pobreza.",
+      "cearaExamples": [
+        "Grande Seca de 1877–1879 e obra de Rodolfo Teófilo",
+        "Campos de concentração das secas (1915 e 1932)"
+      ],
+      "methodReferences": [
+        "Caio Prado Jr.",
+        "Celso Furtado",
+        "Durval Muniz de Albuquerque Jr."
+      ],
+      "primarySupports": [
+        "jornal",
+        "documento_oficial",
+        "iconografia"
+      ]
+    },
+    {
+      "id": "arqueologia_patrimonio",
+      "title": "Arqueologia, Cultura Material & Patrimônio",
+      "shortTitle": "Arqueologia & Patrimônio",
+      "description": "Conecta vestígios materiais, paisagens, políticas de tombamento e divulgação científica no território cearense.",
+      "cearaExamples": [
+        "Expedição de Matias Beck e fortificações coloniais",
+        "Geopark Araripe e preservação de patrimônio no Cariri"
+      ],
+      "methodReferences": [
+        "Pedro Paulo Funari",
+        "Jacques Le Goff",
+        "Marc Bloch"
+      ],
+      "primarySupports": [
+        "arqueologia",
+        "iconografia",
+        "documento_oficial"
+      ]
+    }
+  ],
+  "dossiers": [
+    {
+      "id": "dos-social-jangadeiros",
+      "areaId": "social_popular",
+      "title": "Jangadeiros e o Bloqueio do Porto (1881)",
+      "subtitle": "Quem realmente fechou o tráfico interprovincial de escravizados no Ceará?",
+      "periodBr": "1880 – 1884",
+      "onhbRelevance": "Alta aderência ao perfil ONHB: confronto entre ata oficial de elite e ação coletiva popular.",
+      "isFreePilot": true,
+      "recommendedFoundationIds": [
+        "mod-bloch-oficio",
+        "mod-metodologia-suportes"
+      ],
+      "linkedClaimIds": [
+        "CL-016",
+        "CL-017",
+        "CL-018"
+      ],
+      "linkedBnccCodes": [
+        "EF08HI19",
+        "EM13CHS101",
+        "EM13CHS102"
+      ],
+      "historiographicalDebate": "Durante décadas, manuais celebraram sobretudo sociedades letradas e atos governamentais pela abolição de 1884. Pesquisas sociais destacam a greve decisiva dos jangadeiros no porto de Fortaleza (1881) como ação direta que inviabilizou o embarque de cativos.",
+      "researchQuestion": "Como o cruzamento entre atas da Sociedade Cearense Libertadora e notícias sobre os jangadeiros redefine os protagonistas do abolicionismo no Ceará?",
+      "documents": [
+        {
+          "id": "doc-jang-1",
+          "role": "principal",
+          "title": "Síntese editorial: Estatuto e Ata da 'Sala de Aço' (1881)",
+          "sourceRefId": "PS-05",
+          "author": "Sociedade Cearense Libertadora",
+          "dateBr": "30/01/1881",
+          "archive": "Base documental piloto Ape-Açu (SRC-10)",
+          "supportType": "documento_oficial",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese didática fiel ao conteúdo catalogado em PS-05 (não constitui transcrição literal integral).",
+          "highlightSegments": [
+            {
+              "id": "j1-s1",
+              "text": "A Sociedade Cearense Libertadora reunia profissionais urbanos, intelectuais e comerciantes em torno de campanha abolicionista organizada.",
+              "isRelevantEvidence": true,
+              "note": "Identifica a composição social letrada do grupo emissor."
+            },
+            {
+              "id": "j1-s2",
+              "text": "O documento registra estratégias jurídicas, subscrições financeiras e propaganda pública pela libertação provincial.",
+              "isRelevantEvidence": true,
+              "note": "Mostra os mecanismos institucionais e simbólicos da campanha."
+            },
+            {
+              "id": "j1-s3",
+              "text": "As atas priorizam nomes da diretoria e momentos solenes de sessão em salão urbano.",
+              "isRelevantEvidence": false,
+              "note": "Detalhe de enquadramento formal que ajuda a perceber o recorte, mas menos central que os agentes do bloqueio."
+            },
+            {
+              "id": "j1-s4",
+              "text": "A narrativa da ata silencia o trabalho cotidiano de jangadeiros e cativos que enfrentavam repressão física no litoral.",
+              "isRelevantEvidence": true,
+              "note": "Evidência crucial de silêncio documental (Le Goff)."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Sala de Aço",
+              "meaning": "Reunião emblemática da Sociedade Cearense Libertadora associada ao endurecimento da campanha abolicionista."
+            },
+            {
+              "term": "Tráfico interprovincial",
+              "meaning": "Comércio de pessoas escravizadas entre províncias do Império, especialmente do Norte/Nordeste para o Sudeste cafeeiro após 1850."
+            }
+          ]
+        },
+        {
+          "id": "doc-jang-2",
+          "role": "confronto",
+          "title": "Síntese editorial: Cobertura sobre o fechamento do porto e 25/03/1884",
+          "sourceRefId": "PS-06",
+          "author": "Jornal O Libertador / registros de época",
+          "dateBr": "1881 – 25/03/1884",
+          "archive": "Base documental piloto Ape-Açu (SRC-11 / SRC-14)",
+          "supportType": "jornal",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese didática baseada em PS-06 e CL-017/CL-018.",
+          "highlightSegments": [
+            {
+              "id": "j2-s1",
+              "text": "Em 1881, jangadeiros liderados por Francisco José do Nascimento (Dragão do Mar) recusaram-se a transportar escravizados até os navios no porto de Fortaleza.",
+              "isRelevantEvidence": true,
+              "note": "Evidência direta de ação coletiva dos trabalhadores do mar."
+            },
+            {
+              "id": "j2-s2",
+              "text": "O bloqueio marítimo encareceu e paralisou o embarque interprovincial, ampliando a repercussão nacional da causa.",
+              "isRelevantEvidence": true,
+              "note": "Demonstra impacto econômico e político concreto da greve."
+            },
+            {
+              "id": "j2-s3",
+              "text": "A cobertura de O Libertador também servia como peça de mobilização cívica e propaganda política.",
+              "isRelevantEvidence": true,
+              "note": "Exige crítica interna: o jornal militante não é observador neutro."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Jangadeiros",
+              "meaning": "Trabalhadores livres e forros responsáveis pela travessia entre a praia e os navios fundeados em Fortaleza."
+            },
+            {
+              "term": "O Libertador",
+              "meaning": "Jornal vinculado à campanha abolicionista cearense, usado como instrumento de pressão e propaganda."
+            }
+          ]
+        }
+      ],
+      "step1ExternalCritique": {
+        "question": "Qual observação de crítica externa melhor descreve o par de documentos analisados?",
+        "options": [
+          {
+            "id": "a",
+            "text": "São fontes neutras produzidas apenas para registrar estatísticas imparciais do comércio."
+          },
+          {
+            "id": "b",
+            "text": "Ambos são registros militantes ligados ao movimento abolicionista urbano, o que exige atenção a quais sujeitos cada texto escolhe exaltar."
+          },
+          {
+            "id": "c",
+            "text": "Foram escritos no século XXI como revisão acadêmica sobre a escravidão."
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Tanto a ata quanto O Libertador participam ativamente da disputa política de 1881–1884; por isso precisam ser lidos com foco em autoria, público e seletividade."
+      },
+      "step3Comparison": {
+        "question": "O que o confronto entre a ata institucional e o registro do bloqueio do porto revela?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que a abolição cearense ocorreu exclusivamente por decreto do presidente da província, sem mobilização social."
+          },
+          {
+            "id": "b",
+            "text": "Que o processo articulou pressão institucional urbana e ação direta popular no porto, desfazendo narrativas de protagonismo único."
+          },
+          {
+            "id": "c",
+            "text": "Que os jangadeiros eram proprietários de navios negreiros favoráveis ao tráfico."
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "A análise comparada evidencia complementaridade e tensão entre a elite abolicionista letrada e a ação coletiva dos jangadeiros."
+      },
+      "rubric": [
+        {
+          "id": "contexto",
+          "label": "Contexto histórico",
+          "description": "Situar o Ceará no tráfico interprovincial entre 1880 e 1884.",
+          "maxPoints": 9,
+          "keywords": [
+            "1881",
+            "1884",
+            "fortaleza",
+            "trafico",
+            "interprovincial",
+            "escrav",
+            "porto"
+          ]
+        },
+        {
+          "id": "evidencia",
+          "label": "Uso de evidência documental",
+          "description": "Citar concretamente a ata/Sociedade Libertadora e o bloqueio dos jangadeiros/O Libertador.",
+          "maxPoints": 9,
+          "keywords": [
+            "jangadeiro",
+            "dragao",
+            "libertador",
+            "ata",
+            "libertadora",
+            "greve",
+            "bloqueio"
+          ]
+        },
+        {
+          "id": "critica_intencionalidade",
+          "label": "Crítica da intencionalidade",
+          "description": "Reconhecer que as fontes têm interesses políticos, autoria situada ou silêncios.",
+          "maxPoints": 9,
+          "keywords": [
+            "intencao",
+            "propaganda",
+            "silencio",
+            "memoria",
+            "monumento",
+            "militante",
+            "seletiv",
+            "elite"
+          ]
+        },
+        {
+          "id": "anti_anacronismo",
+          "label": "Precisão temporal / anti-anacronismo",
+          "description": "Evitar generalizações simplistas e reconhecer múltiplos sujeitos no tempo.",
+          "maxPoints": 8,
+          "keywords": [
+            "protagonis",
+            "popular",
+            "multipl",
+            "disputa",
+            "processo",
+            "sujeito",
+            "confronto"
+          ]
+        }
+      ],
+      "socraticHints": {
+        "escolar": "Se você fosse contar essa história para um colega, qual personagem aparece em destaque na ata e qual só ganha força quando olhamos para o porto?",
+        "vestibular": "Como evitar tanto o mito do 'herói isolado' quanto a ideia de que apenas o decreto provincial explica o 25 de março de 1884?",
+        "historiador": "Em que medida o silêncio da ata sobre o litoral funciona como monumento (Le Goff) e como a ação dos jangadeiros reconfigura a agência social nos registros de imprensa?"
+      },
+      "minOpinionLength": 60,
+      "modelSynthesis": "O fim legal da escravidão no Ceará em 25/03/1884 resultou da convergência tensa entre campanhas institucionais/propagandísticas (Sociedade Cearense Libertadora, jornal O Libertador) e a ação direta popular no porto de Fortaleza, sobretudo a recusa dos jangadeiros em 1881. Tratar qualquer uma das fontes como neutra oculta disputas de memória sobre quem protagonizou o processo."
+    },
+    {
+      "id": "dos-politica-equador",
+      "areaId": "politica_estado",
+      "title": "A Ata de 1824 e a Confederação do Equador",
+      "subtitle": "Legalidade, republicanismo e repressão imperial no Ceará",
+      "periodBr": "1824 – 1825",
+      "onhbRelevance": "Treina análise de atas oficiais de crise constitucional e projetos políticos alternativos ao Império.",
+      "isFreePilot": true,
+      "recommendedFoundationIds": [
+        "mod-legoff-monumento",
+        "mod-metodologia-suportes"
+      ],
+      "linkedClaimIds": [
+        "CL-011",
+        "CL-012",
+        "CL-013"
+      ],
+      "linkedBnccCodes": [
+        "EF08HI15",
+        "EM13CHS204",
+        "EM13CHS603"
+      ],
+      "historiographicalDebate": "Durante muito tempo, a Confederação do Equador foi descrita ora como mera 'revolta separatista', ora como antecipação linear da República. A historiografia política atual enfatiza a disputa concreta por autonomia provincial frente à Constituição outorgada de 1824.",
+      "researchQuestion": "Que linguagem política a Ata do Grande Conselho de Fortaleza (1824) mobiliza para legitimar a ruptura com o Rio de Janeiro?",
+      "documents": [
+        {
+          "id": "doc-eq-1",
+          "role": "principal",
+          "title": "Síntese editorial: Ata do Grande Conselho Provincial de Fortaleza",
+          "sourceRefId": "PS-03",
+          "author": "Lideranças provinciais do Ceará",
+          "dateBr": "26/08/1824 – 27/08/1824",
+          "archive": "Base documental piloto Ape-Açu (SRC-07)",
+          "supportType": "documento_oficial",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese editorial fiel a PS-03 (não constitui transcrição literal).",
+          "highlightSegments": [
+            {
+              "id": "e1-s1",
+              "text": "O Grande Conselho em Fortaleza declara adesão à Confederação do Equador após o fechamento da Constituinte e a imposição da Carta de 1824.",
+              "isRelevantEvidence": true,
+              "note": "Conecta o ato provincial à crise constitucional do Primeiro Reinado."
+            },
+            {
+              "id": "e1-s2",
+              "text": "A ata busca construir aparência de deliberação colegiada e legitimidade jurídica diante das câmaras do interior.",
+              "isRelevantEvidence": true,
+              "note": "Mostra preocupação retórica com legalidade política."
+            },
+            {
+              "id": "e1-s3",
+              "text": "O documento registra nomes de representantes letrados e autoridades locais, mas não ouve a maior parte da população trabalhadora.",
+              "isRelevantEvidence": true,
+              "note": "Evidência de restrição censitária e social da representação."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Carta outorgada",
+              "meaning": "Constituição imposta pelo imperador Dom Pedro I em 1824 após dissolver a Assembleia Constituinte."
+            },
+            {
+              "term": "Federalismo",
+              "meaning": "Proposta de maior autonomia política e fiscal das províncias em relação ao governo central."
+            }
+          ]
+        },
+        {
+          "id": "doc-eq-2",
+          "role": "confronto",
+          "title": "Síntese editorial: Repressão imperial e memória das lideranças (1825)",
+          "sourceRefId": "PS-03",
+          "author": "Registros da Comissão Militar / memória histórica",
+          "dateBr": "1824 – 1825",
+          "archive": "Base documental piloto Ape-Açu (SRC-07 / SRC-23)",
+          "supportType": "correspondencia",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese didática baseada em CL-012 e CL-013.",
+          "highlightSegments": [
+            {
+              "id": "e2-s1",
+              "text": "Após a derrota militar, a Coroa classificou o movimento como crime de lesa-majestade para justificar prisões e execuções exemplares.",
+              "isRelevantEvidence": true,
+              "note": "Linguagem criminalizadora típica do Estado repressor."
+            },
+            {
+              "id": "e2-s2",
+              "text": "A atuação de personagens do Cariri e de lideranças como Bárbara de Alencar e Tristão Gonçalves reforça a dimensão regional articulada.",
+              "isRelevantEvidence": true,
+              "note": "Amplia o olhar para além da capital provincial."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Comissão Militar",
+              "meaning": "Tribunal excepcional criado pelo Império para julgar rapidamente rebeldes da Confederação."
+            },
+            {
+              "term": "Lesa-majestade",
+              "meaning": "Acusação jurídica grave de traição contra a autoridade do monarca."
+            }
+          ]
+        }
+      ],
+      "step1ExternalCritique": {
+        "question": "Por que uma ata do Grande Conselho (1824) e os registros de repressão (1825) empregam palavras opostas para nomear o mesmo evento?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Porque cada documento disputa legitimidade política: os confederados invocam representação constitucional; o Império criminaliza o ato como traição."
+          },
+          {
+            "id": "b",
+            "text": "Porque tratam de séculos completamente diferentes."
+          },
+          {
+            "id": "c",
+            "text": "Porque houve erro simples de tradução entre idiomas."
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Vocabulários políticos em crise nunca são neutros: definem quem tem direito de governar e quem será punido."
+      },
+      "step3Comparison": {
+        "question": "Qual leitura evita o anacronismo ao comparar as duas fontes de 1824–1825?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Entender a Confederação no horizonte de expectativas de 1824 (autonomia provincial e reação ao centralismo imperial), não como cópia do sistema político atual."
+          },
+          {
+            "id": "b",
+            "text": "Supor que os confederados já adotavam a Constituição de 1988."
+          },
+          {
+            "id": "c",
+            "text": "Reduzir todo o movimento a uma disputa pessoal sem projeto político."
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Como ensina Koselleck, é necessário reconstruir o horizonte de expectativas possível em 1824 sem projetar categorias contemporâneas."
+      },
+      "rubric": [
+        {
+          "id": "contexto",
+          "label": "Contexto histórico",
+          "description": "Relacionar o ato cearense ao Primeiro Reinado e à Constituição de 1824.",
+          "maxPoints": 9,
+          "keywords": [
+            "1824",
+            "1825",
+            "imperio",
+            "constituicao",
+            "equador",
+            "autonomia",
+            "provincia"
+          ]
+        },
+        {
+          "id": "evidencia",
+          "label": "Uso de evidência documental",
+          "description": "Articular a Ata do Grande Conselho com os registros da repressão militar.",
+          "maxPoints": 9,
+          "keywords": [
+            "ata",
+            "conselho",
+            "fortaleza",
+            "comissao",
+            "repressao",
+            "lesa-majestade",
+            "barbara",
+            "tristao"
+          ]
+        },
+        {
+          "id": "critica_intencionalidade",
+          "label": "Crítica da intencionalidade",
+          "description": "Perceber a disputa retórica por legitimidade ou criminalização.",
+          "maxPoints": 9,
+          "keywords": [
+            "legitimidade",
+            "retorica",
+            "criminaliz",
+            "poder",
+            "disputa",
+            "representa"
+          ]
+        },
+        {
+          "id": "anti_anacronismo",
+          "label": "Precisão temporal / anti-anacronismo",
+          "description": "Respeitar o vocabulário e as possibilidades políticas de 1824.",
+          "maxPoints": 8,
+          "keywords": [
+            "federalis",
+            "centralis",
+            "horizonte",
+            "epoca",
+            "contexto",
+            "anacronis"
+          ]
+        }
+      ],
+      "socraticHints": {
+        "escolar": "Por que os participantes do Conselho quiseram escrever uma ata parecida com uma lei, e por que o governo imperial escolheu chamar aquilo de crime grave?",
+        "vestibular": "Conecte a dissolução da Constituinte de 1823 à reação federalista do Ceará sem reduzir o movimento a separatismo sem projeto.",
+        "historiador": "Que espaço de experiência e que horizonte de expectativa (Koselleck) estruturam a linguagem jurídica disputada entre o Grande Conselho e a Comissão Militar?"
+      },
+      "minOpinionLength": 60,
+      "modelSynthesis": "A Confederação do Equador no Ceará (1824–1825) expressa uma disputa por autonomia provincial e legitimidade constitucional após a imposição da Carta de 1824. A ata busca fundar autoridade colegiada, enquanto o Estado imperial recorre ao léxico de lesa-majestade e tribunais militares para reprimir a dissidência."
+    },
+    {
+      "id": "dos-cultural-terra-da-luz",
+      "areaId": "cultural_imprensa",
+      "title": "A Invenção e a Crítica da 'Terra da Luz'",
+      "subtitle": "Como a imprensa e a memória pública moldaram a imagem abolicionista cearense",
+      "periodBr": "1884 – Século XX",
+      "onhbRelevance": "Exercita diretamente Le Goff (documento/monumento) e leitura crítica de imprensa e propaganda.",
+      "isFreePilot": true,
+      "recommendedFoundationIds": [
+        "mod-legoff-monumento",
+        "mod-historiografia-br-ce"
+      ],
+      "linkedClaimIds": [
+        "CL-019",
+        "CL-020"
+      ],
+      "linkedBnccCodes": [
+        "EF08HI20",
+        "EM13CHS102",
+        "EM13CHS601"
+      ],
+      "historiographicalDebate": "O epíteto 'Terra da Luz' consagrou o Ceará como pioneiro abolicionista, mas a historiografia crítica mostra que o título também ocultou desigualdades pós-abolição, exploração de trabalho livre e estruturas de racismo persistentes.",
+      "researchQuestion": "De que modo o slogan 'Terra da Luz' atua ao mesmo tempo como celebração histórica e como dispositivo de esquecimento social?",
+      "documents": [
+        {
+          "id": "doc-tl-1",
+          "role": "principal",
+          "title": "Síntese editorial: Discurso celebratório de março de 1884",
+          "sourceRefId": "PS-06",
+          "author": "Imprensa e discursos cívicos abolicionistas",
+          "dateBr": "25/03/1884 – 05/1884",
+          "archive": "Base documental piloto Ape-Açu (SRC-11 / SRC-12)",
+          "supportType": "jornal",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese didática baseada em PS-06 e CL-019.",
+          "highlightSegments": [
+            {
+              "id": "t1-s1",
+              "text": "Após o ato de 25/03/1884, jornais e oradores projetaram o Ceará como símbolo luminoso de civilização e pioneirismo perante o Império.",
+              "isRelevantEvidence": true,
+              "note": "Origem retórica e celebratória da imagem de pioneirismo."
+            },
+            {
+              "id": "t1-s2",
+              "text": "A metáfora da 'luz' contrastava a província com o atraso atribuído a outras regiões escravocratas.",
+              "isRelevantEvidence": true,
+              "note": "Uso identitário e comparativo do epíteto."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Epíteto",
+              "meaning": "Expressão ou apelido simbólico usado para caracterizar um lugar, pessoa ou época."
+            }
+          ]
+        },
+        {
+          "id": "doc-tl-2",
+          "role": "confronto",
+          "title": "Síntese editorial: Balanço historiográfico do pós-abolição no Ceará",
+          "sourceRefId": "PS-06",
+          "author": "Historiografia crítica (síntese didática)",
+          "dateBr": "1884 – início do séc. XX",
+          "archive": "Base documental piloto Ape-Açu (SRC-13 / SRC-14)",
+          "supportType": "iconografia",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese editorial sobre o debate CL-019/CL-020.",
+          "highlightSegments": [
+            {
+              "id": "t2-s1",
+              "text": "Pesquisadores ressaltam que a menor proporção relativa de população escravizada no Ceará em 1884 também decorreu de secas e vendas ao Sudeste antes da abolição.",
+              "isRelevantEvidence": true,
+              "note": "Fator estrutural que matiza explicações apenas idealistas."
+            },
+            {
+              "id": "t2-s2",
+              "text": "A libertação jurídica não foi acompanhada de políticas de terra, educação ou inclusão plena para libertos e afrodescendentes.",
+              "isRelevantEvidence": true,
+              "note": "Aponta continuidades sociais após 1884."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Pós-abolição",
+              "meaning": "Período histórico focado nas condições reais de cidadania, trabalho e discriminação vividas após o fim legal da escravidão."
+            }
+          ]
+        }
+      ],
+      "step1ExternalCritique": {
+        "question": "Qual afirmação diferencia corretamente memória celebratória e análise histórica sobre a 'Terra da Luz'?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A memória celebratória constrói orgulho cívico imediato em 1884; a análise histórica investiga também os fatores econômicos, os silêncios e o pós-abolição."
+          },
+          {
+            "id": "b",
+            "text": "Não há diferença alguma entre slogan de imprensa e pesquisa historiográfica."
+          },
+          {
+            "id": "c",
+            "text": "A crítica historiográfica nega que tenha ocorrido abolição no Ceará em 1884."
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Reconhecer a força simbólica de 1884 não impede investigar suas limitações estruturais e seus usos políticos."
+      },
+      "step3Comparison": {
+        "question": "Por que o segundo registro ajuda a evitar o mito de uma 'harmonia racial imediata' no Ceará?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Porque lembra que o Ceará já havia exportado muitos cativos no tráfico interprovincial e não garantiu inclusão social plena após 1884."
+          },
+          {
+            "id": "b",
+            "text": "Porque afirma que a escravidão nunca existiu na capitania do Ceará."
+          },
+          {
+            "id": "c",
+            "text": "Porque substitui a história do Ceará pela de outros continentes."
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Combinar economia das secas, tráfico interprovincial e desigualdades pós-abolição produz uma compreensão muito mais honesta do período."
+      },
+      "rubric": [
+        {
+          "id": "contexto",
+          "label": "Contexto histórico",
+          "description": "Situar o pós-1884 e a queda prévia da população escravizada via tráfico.",
+          "maxPoints": 9,
+          "keywords": [
+            "1884",
+            "seca",
+            "trafico",
+            "sudeste",
+            "pos-abolicao",
+            "escrav"
+          ]
+        },
+        {
+          "id": "evidencia",
+          "label": "Uso de evidência documental",
+          "description": "Citar a imprensa/discursos de 1884 em contraste com o balanço estrutural.",
+          "maxPoints": 9,
+          "keywords": [
+            "imprensa",
+            "terra da luz",
+            "discurso",
+            "libertador",
+            "simbolo",
+            "estatistica"
+          ]
+        },
+        {
+          "id": "critica_intencionalidade",
+          "label": "Crítica da intencionalidade",
+          "description": "Tratar 'Terra da Luz' como monumento/construção de memória.",
+          "maxPoints": 9,
+          "keywords": [
+            "monumento",
+            "memoria",
+            "propaganda",
+            "mito",
+            "silencio",
+            "discurso"
+          ]
+        },
+        {
+          "id": "anti_anacronismo",
+          "label": "Precisão temporal / anti-anacronismo",
+          "description": "Equilibrar o reconhecimento do marco de 1884 com suas contradições.",
+          "maxPoints": 8,
+          "keywords": [
+            "contradic",
+            "desigualdade",
+            "inclusao",
+            "racismo",
+            "pioneir",
+            "critica"
+          ]
+        }
+      ],
+      "socraticHints": {
+        "escolar": "O que uma frase bonita como 'Terra da Luz' ilumina — e o que ela deixa na sombra quando pensamos na vida real dos libertos?",
+        "vestibular": "Articule o papel simbólico da Data Magna (25/03/1884) com a tese historiográfica sobre o esvaziamento prévio pelo tráfico interprovincial.",
+        "historiador": "Como o epíteto opera como monumento (Le Goff) e que tipo de esquecimento social é produzido pela narrativa linear do pioneirismo?"
+      },
+      "minOpinionLength": 60,
+      "modelSynthesis": "'Terra da Luz' consolida uma memória cívica de destaque construída na imprensa de 1884. A crítica historiográfica não apaga o marco abolicionista nem a resistência negra e jangadeira, mas demonstra que o título também silenciou as vendas de cativos durante as secas e as exclusões do pós-abolição."
+    },
+    {
+      "id": "dos-indigena-etnogenese",
+      "areaId": "indigena_afro",
+      "title": "O Relatório de 1863 e a Etnogênese Indígena",
+      "subtitle": "Quando um papel oficial tenta decretar o fim de um povo",
+      "periodBr": "1863 – Contemporaneidade",
+      "onhbRelevance": "Tema recorrente em exames nacionais e olimpíadas: silenciamento burocrático vs. memória e direitos territoriais.",
+      "isFreePilot": true,
+      "recommendedFoundationIds": [
+        "mod-bloch-oficio",
+        "mod-historiografia-br-ce"
+      ],
+      "linkedClaimIds": [
+        "CL-001",
+        "CL-004",
+        "CL-009",
+        "CL-010"
+      ],
+      "linkedBnccCodes": [
+        "EF07HI10",
+        "EF09HI26",
+        "EM13CHS102",
+        "EM13CHS502"
+      ],
+      "historiographicalDebate": "O Relatório Provincial de 1863 é frequentemente citado como marco do discurso oficial de 'extinção' indígena no Ceará. A antropologia histórica e a historiografia contemporânea desmontam essa tese por meio do conceito de etnogênese.",
+      "researchQuestion": "Por que um relatório estatal de 1863 declarou a ausência de aldeias indígenas e como fontes de memória oral contestam essa versão?",
+      "documents": [
+        {
+          "id": "doc-ind-1",
+          "role": "principal",
+          "title": "Síntese editorial: Relatório Provincial do Ceará (1863)",
+          "sourceRefId": "PS-02",
+          "author": "Presidência da Província do Ceará",
+          "dateBr": "1863",
+          "archive": "Base documental piloto Ape-Açu (SRC-04)",
+          "supportType": "documento_oficial",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese editorial fiel a PS-02 (não constitui transcrição literal).",
+          "highlightSegments": [
+            {
+              "id": "i1-s1",
+              "text": "Após a Lei de Terras de 1850, o governo provincial registrou que não restariam aldeamentos indígenas distintos na província.",
+              "isRelevantEvidence": true,
+              "note": "Vincula o discurso oficial diretamente ao contexto fundiário pós-1850."
+            },
+            {
+              "id": "i1-s2",
+              "text": "A classificação estatal diluiu identidades originárias na categoria genérica de trabalhadores misturados ou 'pardos'.",
+              "isRelevantEvidence": true,
+              "note": "Mecanismo burocrático de apagamento identitário."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Lei de Terras (1850)",
+              "meaning": "Legislação imperial que vinculou o acesso à terra à compra, pressionando territórios tradicionalmente ocupados."
+            },
+            {
+              "term": "Etnogênese",
+              "meaning": "Processo histórico de reafirmação, reconstrução e reconhecimento coletivo de identidades indígenas e quilombolas."
+            }
+          ]
+        },
+        {
+          "id": "doc-ind-2",
+          "role": "confronto",
+          "title": "Síntese editorial: Memória oral e mobilização indígena no Ceará",
+          "sourceRefId": "PS-02",
+          "author": "Tradição oral comunitária / estudos contemporâneos",
+          "dateBr": "Século XX – XXI",
+          "archive": "Base documental piloto Ape-Açu (SRC-05)",
+          "supportType": "historia_oral",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese didática baseada em CL-009 e CL-010.",
+          "highlightSegments": [
+            {
+              "id": "i2-s1",
+              "text": "Povos indígenas no Ceará mantiveram vínculos familiares, práticas rituais e referências territoriais transmitidos entre gerações.",
+              "isRelevantEvidence": true,
+              "note": "Mostra continuidade cultural invisível à estatística de 1863."
+            },
+            {
+              "id": "i2-s2",
+              "text": "A partir do final do século XX, o reconhecimento público dessas identidades desafiou diretamente a narrativa oficial oitocentista.",
+              "isRelevantEvidence": true,
+              "note": "Evidência concreta de etnogênese e disputa jurídica."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Aldeamento",
+              "meaning": "Espaço colonial/imperial de concentração indígena criado sob tutela administrativa e religiosa."
+            }
+          ]
+        }
+      ],
+      "step1ExternalCritique": {
+        "question": "Qual interesse contextual torna o Relatório de 1863 suspeito se lido literalmente?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O interesse estatal e fundiário em incorporar antigas terras de aldeamento após a Lei de Terras de 1850."
+          },
+          {
+            "id": "b",
+            "text": "A intenção de criar imediatamente um sistema de reservas indígenas federais em 1863."
+          },
+          {
+            "id": "c",
+            "text": "O fato de ter sido escrito em uma feira popular."
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Declarar inexistência jurídica de aldeamentos abria caminho para a apropriação privada e estatal de terras coletivas."
+      },
+      "step3Comparison": {
+        "question": "Como a história oral complementa e tensiona o documento oficial de 1863?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mostra que o desaparecimento decretado no papel administrativo não correspondeu ao fim das memórias, redes familiares e identidades indígenas."
+          },
+          {
+            "id": "b",
+            "text": "Confirma que todos os povos originários emigraram no século XIX."
+          },
+          {
+            "id": "c",
+            "text": "Impede qualquer estudo histórico sobre o período imperial."
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "O confronto evidencia o limite da fonte estatal e o valor metodológico da memória oral articulada a arquivos."
+      },
+      "rubric": [
+        {
+          "id": "contexto",
+          "label": "Contexto histórico",
+          "description": "Situar o relatório de 1863 no pós-Lei de Terras de 1850.",
+          "maxPoints": 9,
+          "keywords": [
+            "1863",
+            "1850",
+            "lei de terras",
+            "aldeamento",
+            "imperio",
+            "terra"
+          ]
+        },
+        {
+          "id": "evidencia",
+          "label": "Uso de evidência documental",
+          "description": "Contrastar o Relatório de 1863 com memória oral/identidade indígena.",
+          "maxPoints": 9,
+          "keywords": [
+            "relatorio",
+            "oral",
+            "memoria",
+            "pardo",
+            "etnogenese",
+            "gerac"
+          ]
+        },
+        {
+          "id": "critica_intencionalidade",
+          "label": "Crítica da intencionalidade",
+          "description": "Identificar o apagamento burocrático como estratégia de poder.",
+          "maxPoints": 9,
+          "keywords": [
+            "apagamento",
+            "burocrat",
+            "interesse",
+            "fundiar",
+            "silenci",
+            "poder"
+          ]
+        },
+        {
+          "id": "anti_anacronismo",
+          "label": "Precisão temporal / anti-anacronismo",
+          "description": "Evitar confundir classificação de época com realidade biológica/cultural.",
+          "maxPoints": 8,
+          "keywords": [
+            "resistencia",
+            "continuidade",
+            "identidade",
+            "categoria",
+            "reconhec"
+          ]
+        }
+      ],
+      "socraticHints": {
+        "escolar": "Quando alguém ganha vantagens em dizer que um grupo 'sumiu', o que precisamos investigar antes de acreditar nessa folha de papel?",
+        "vestibular": "Relacione diretamente a Lei de Terras (1850), o Relatório de 1863 e o conceito contemporâneo de etnogênese.",
+        "historiador": "Como o cruzamento entre arquivo oficial imperial e história oral comunitária desafia o paradigma da 'extinção' e evidencia a historicidade das categorias censitárias?"
+      },
+      "minOpinionLength": 60,
+      "modelSynthesis": "O Relatório Provincial de 1863 deve ser lido à luz da Lei de Terras de 1850: ao diluir identidades originárias em categorias genéricas, o Estado justificou a desarticulação de aldeamentos. Fontes de memória oral e estudos de etnogênese comprovam a persistência histórica dos povos indígenas no Ceará."
+    },
+    {
+      "id": "dos-economica-secas-1915",
+      "areaId": "economica_sertao",
+      "title": "Seca, Imprensa e Campos de Concentração (1915/1932)",
+      "subtitle": "Clima ou política pública? Lendo relatórios de socorro e jornais",
+      "periodBr": "1877 – 1932",
+      "onhbRelevance": "Desenvolve análise de biopolítica, imprensa regional e crítica ao determinismo climático.",
+      "isFreePilot": true,
+      "recommendedFoundationIds": [
+        "mod-bloch-oficio",
+        "mod-metodologia-suportes"
+      ],
+      "linkedClaimIds": [
+        "CL-014",
+        "CL-015",
+        "CL-023",
+        "CL-024"
+      ],
+      "linkedBnccCodes": [
+        "EF09HI14",
+        "EM13CHS201",
+        "EM13CHS301",
+        "EM13CHS502"
+      ],
+      "historiographicalDebate": "A historiografia das secas rompeu com o determinismo naturalista: além do fenômeno climático, a mortalidade e os campos de concentração de 1915 e 1932 refletem escolhas políticas de contenção migratória e concentração fundiária.",
+      "researchQuestion": "Como o contraste entre relatos oficiais da Interventoria e denúncias de imprensa expõe a função política dos campos de concentração de 1932?",
+      "documents": [
+        {
+          "id": "doc-sec-1",
+          "role": "principal",
+          "title": "Síntese editorial: Relatório da Interventoria sobre socorro (1932)",
+          "sourceRefId": "PS-08",
+          "author": "Interventoria Federal no Ceará",
+          "dateBr": "16/03/1932 – 30/06/1932",
+          "archive": "Base documental piloto Ape-Açu (SRC-18)",
+          "supportType": "documento_oficial",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese editorial fiel a PS-08 (não constitui transcrição literal).",
+          "highlightSegments": [
+            {
+              "id": "s1-s1",
+              "text": "O relatório descreve os campos de concentração como núcleos organizados de amparo, distribuição de rações e controle sanitário.",
+              "isRelevantEvidence": true,
+              "note": "Eufemismo assistencialista usado pelo poder público."
+            },
+            {
+              "id": "s1-s2",
+              "text": "Justifica-se a contenção dos retirantes fora de Fortaleza em nome da ordem urbana e da higiene pública.",
+              "isRelevantEvidence": true,
+              "note": "Evidência explícita de controle e segregação espacial."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Campos de concentração (1915/1932)",
+              "meaning": "Áreas cercadas e vigiadas no Ceará criadas para impedir a entrada de retirantes da seca em Fortaleza."
+            },
+            {
+              "term": "Interventoria",
+              "meaning": "Governo estadual nomeado pelo regime de Getúlio Vargas após a Revolução de 1930."
+            }
+          ]
+        },
+        {
+          "id": "doc-sec-2",
+          "role": "confronto",
+          "title": "Síntese editorial: Cobertura do jornal O Povo (1932)",
+          "sourceRefId": "PS-08",
+          "author": "Jornal O Povo (Fortaleza)",
+          "dateBr": "1932",
+          "archive": "Base documental piloto Ape-Açu (SRC-17 / SRC-18)",
+          "supportType": "jornal",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese editorial baseada em PS-08 e CL-023/CL-024.",
+          "highlightSegments": [
+            {
+              "id": "s2-s1",
+              "text": "A imprensa registra superlotação, escassez alimentar, surtos epidêmicos e elevado número de mortes entre os internos.",
+              "isRelevantEvidence": true,
+              "note": "Contraponto direto à imagem de 'amparo regular'."
+            },
+            {
+              "id": "s2-s2",
+              "text": "O controle policial nos acessos ferroviários impedia o deslocamento livre de famílias camponesas.",
+              "isRelevantEvidence": true,
+              "note": "Confirma o caráter de cerceamento da liberdade de circulação."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Indústria da seca",
+              "meaning": "Expressão historiográfica/política para o uso seletivo de verbas e obras públicas que reforçam desigualdades regionais."
+            }
+          ]
+        }
+      ],
+      "step1ExternalCritique": {
+        "question": "Qual aspecto precisa ser observado ao ler um relatório oficial de Interventoria sobre campos de retirantes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "O órgão avalia o próprio trabalho e tende a usar linguagem técnica/higienista para atenuar a violência da contenção."
+          },
+          {
+            "id": "b",
+            "text": "O relatório foi redigido anonimamente pelos próprios retirantes."
+          },
+          {
+            "id": "c",
+            "text": "Não existe qualquer relação entre seca e política pública."
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Autoavaliações estatais tendem a eufemizar falhas e enquadrar medidas de força como 'ordem' ou 'higiene'."
+      },
+      "step3Comparison": {
+        "question": "O que o confronto entre o relatório estatal e o jornal O Povo demonstra?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que os campos eram espaços apenas de assistência voluntária sem vigilância."
+          },
+          {
+            "id": "b",
+            "text": "Que os campos combinaram assistência precária com segregação espacial, vigilância policial e grave mortalidade — fruto de escolhas políticas diante da seca."
+          },
+          {
+            "id": "c",
+            "text": "Que não ocorreu seca no Ceará em 1932."
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "O cruzamento evidencia a distância entre o discurso de 'controle sanitário' e a experiência real de confinamento."
+      },
+      "rubric": [
+        {
+          "id": "contexto",
+          "label": "Contexto histórico",
+          "description": "Relacionar as secas de 1915/1932 à migração e às decisões da Era Vargas/Interventoria.",
+          "maxPoints": 9,
+          "keywords": [
+            "1915",
+            "1932",
+            "seca",
+            "interventoria",
+            "fortaleza",
+            "retirante"
+          ]
+        },
+        {
+          "id": "evidencia",
+          "label": "Uso de evidência documental",
+          "description": "Confrontar o relatório oficial com as notícias do jornal O Povo.",
+          "maxPoints": 9,
+          "keywords": [
+            "relatorio",
+            "o povo",
+            "jornal",
+            "epidemi",
+            "morte",
+            "superlotacao",
+            "ferrov"
+          ]
+        },
+        {
+          "id": "critica_intencionalidade",
+          "label": "Crítica da intencionalidade",
+          "description": "Identificar o discurso higienista/assistencialista como estratégia de legitimação.",
+          "maxPoints": 9,
+          "keywords": [
+            "higiene",
+            "ordem",
+            "controle",
+            "segregac",
+            "confinamento",
+            "eufemismo"
+          ]
+        },
+        {
+          "id": "anti_anacronismo",
+          "label": "Precisão temporal / anti-anacronismo",
+          "description": "Diferenciar os campos do Ceará de contextos europeus posteriores sem confundir processos.",
+          "maxPoints": 8,
+          "keywords": [
+            "politica",
+            "escolha",
+            "clima",
+            "determinismo",
+            "social",
+            "distin"
+          ]
+        }
+      ],
+      "socraticHints": {
+        "escolar": "A chuva não caiu, mas foi a falta de chuva que mandou cercar os campos e vigiar os trens? Quem tomou essa decisão?",
+        "vestibular": "Desmonte o determinismo climático: como articular ambiente semiárido, migração e segregação urbana em 1915/1932?",
+        "historiador": "Em que sentido o léxico de 'higiene' e 'ordem' no relatório opera como tecnologia de gestão da pobreza, contrastada pelas fissuras registradas na imprensa?"
+      },
+      "minOpinionLength": 60,
+      "modelSynthesis": "Os campos de concentração das secas (1915 e 1932) não foram consequência inevitável do clima, mas políticas de contenção espacial que buscavam isolar retirantes longe de Fortaleza. O confronto entre a retórica de 'amparo e higiene' da Interventoria e os relatos de superlotação e morte no jornal O Povo revela a dimensão repressiva do projeto."
+    },
+    {
+      "id": "dos-arqueologia-cariri",
+      "areaId": "arqueologia_patrimonio",
+      "title": "Geopark Araripe, Vestígios e Patrimônio Vivo",
+      "subtitle": "Lendo paisagem, fósseis e arquitetura como fontes históricas",
+      "periodBr": "Pré-colonial – Contemporaneidade",
+      "onhbRelevance": "Valoriza leitura interdisciplinar entre Arqueologia, História Ambiental e Patrimônio.",
+      "isFreePilot": true,
+      "recommendedFoundationIds": [
+        "mod-legoff-monumento",
+        "mod-metodologia-suportes"
+      ],
+      "linkedClaimIds": [
+        "CL-028",
+        "CL-029",
+        "CL-030"
+      ],
+      "linkedBnccCodes": [
+        "EF06HI02",
+        "EF06HI04",
+        "EM13CHS306",
+        "EM13CHS601"
+      ],
+      "historiographicalDebate": "Durante muito tempo, 'patrimônio' privilegiou apenas casarões de elite e documentos escritos. A perspectiva contemporânea integra cultura material indígena, geopatrimônio (Geopark Araripe) e memória comunitária na divulgação científica.",
+      "researchQuestion": "Por que sítios fósseis, registros rupestres e bens tombados exigem protocolos diferentes dos textos escritos para não serem reduzidos a curiosidades?",
+      "documents": [
+        {
+          "id": "doc-arq-1",
+          "role": "principal",
+          "title": "Síntese editorial: Inventário de patrimônio e Geopark Araripe",
+          "sourceRefId": "PS-01",
+          "author": "Dossiê didático sobre patrimônio no Cariri",
+          "dateBr": "2006 – Atual",
+          "archive": "Base documental piloto Ape-Açu (SRC-21)",
+          "supportType": "arqueologia",
+          "abstractOnly": true,
+          "singleSource": true,
+          "editorialNote": "Síntese editorial (singleSource: true / abstractOnly: true) vinculada a CL-028/CL-029.",
+          "highlightSegments": [
+            {
+              "id": "a1-s1",
+              "text": "O Geopark Araripe articula conservação paleontológica, sítios arqueológicos e educação territorial com comunidades locais.",
+              "isRelevantEvidence": true,
+              "note": "Amplia patrimônio para além da arquitetura monumental."
+            },
+            {
+              "id": "a1-s2",
+              "text": "O combate ao tráfico ilegal de fósseis envolve soberania científica, preservação de contexto e memória regional.",
+              "isRelevantEvidence": true,
+              "note": "Mostra por que o contexto de achado é essencial à interpretação."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Geopatrimônio",
+              "meaning": "Conjunto de sítios geológicos e paleontológicos com relevância científica, educativa e cultural."
+            },
+            {
+              "term": "Divulgação científica",
+              "meaning": "Tradução rigorosa e acessível do conhecimento acadêmico para escolas e comunidade."
+            }
+          ]
+        },
+        {
+          "id": "doc-arq-2",
+          "role": "confronto",
+          "title": "Síntese editorial: Fortificações coloniais e seleção patrimonial",
+          "sourceRefId": "PS-01",
+          "author": "Expedição de Matias Beck / debates de preservação",
+          "dateBr": "1649 – Século XX",
+          "archive": "Base documental piloto Ape-Açu (SRC-02 / SRC-21)",
+          "supportType": "documento_oficial",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese editorial ligando memória colonial (PS-01) às escolhas contemporâneas de tombamento.",
+          "highlightSegments": [
+            {
+              "id": "a2-s1",
+              "text": "Marcos militares coloniais costumam receber visibilidade prioritária em placas e livros em comparação a vestígios indígenas e comunitários.",
+              "isRelevantEvidence": true,
+              "note": "Demonstra hierarquia histórica na escolha do que é preservado."
+            },
+            {
+              "id": "a2-s2",
+              "text": "Políticas atuais de patrimônio buscam incluir saberes tradicionais, paisagens e acervos populares.",
+              "isRelevantEvidence": true,
+              "note": "Sinaliza mudança de critério historiográfico e institucional."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Tombamento",
+              "meaning": "Instrumento legal de proteção de bens considerados relevantes para a memória coletiva."
+            }
+          ]
+        }
+      ],
+      "step1ExternalCritique": {
+        "question": "Por que um fóssil ou objeto arqueológico retirado sem registro de local perde parte decisiva de seu valor histórico/científico?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Porque sem o contexto de origem (camada, território, associação com outros vestígios), não é possível reconstruir adequadamente sua cronologia e relações."
+          },
+          {
+            "id": "b",
+            "text": "Porque objetos sem papel escrito não têm valor nenhum."
+          },
+          {
+            "id": "c",
+            "text": "Porque fósseis só podem ser estudados fora do Brasil."
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Na arqueologia e na paleontologia, o contexto estratigráfico e territorial é metade da fonte."
+      },
+      "step3Comparison": {
+        "question": "O que a comparação entre fortificações coloniais e o Geopark Araripe revela sobre patrimônio?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Que a escolha do que preservar muda no tempo: amplia-se de monumentos de elite/guerra para territórios, ciência e memórias comunitárias."
+          },
+          {
+            "id": "b",
+            "text": "Que o patrimônio deve excluir comunidades locais para proteger a ciência."
+          },
+          {
+            "id": "c",
+            "text": "Que todos os sítios já foram tombados no século XVII."
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Patrimônio é campo vivo de disputa cultural e educativa (Le Goff)."
+      },
+      "rubric": [
+        {
+          "id": "contexto",
+          "label": "Contexto histórico e territorial",
+          "description": "Situar o Cariri/Araripe e a ampliação do conceito de patrimônio.",
+          "maxPoints": 9,
+          "keywords": [
+            "araripe",
+            "cariri",
+            "geopark",
+            "patrimonio",
+            "territorio",
+            "preserv"
+          ]
+        },
+        {
+          "id": "evidencia",
+          "label": "Uso de evidência material/documental",
+          "description": "Citar o papel do contexto estratigráfico/fósseis e a comparação com marcos coloniais.",
+          "maxPoints": 9,
+          "keywords": [
+            "fossil",
+            "arqueolog",
+            "contexto",
+            "forte",
+            "colonial",
+            "tombamento"
+          ]
+        },
+        {
+          "id": "critica_intencionalidade",
+          "label": "Crítica da seleção patrimonial",
+          "description": "Perguntar quem decide o que vira patrimônio e o que fica esquecido.",
+          "maxPoints": 9,
+          "keywords": [
+            "escolha",
+            "memoria",
+            "selecao",
+            "comunidade",
+            "visibilidade",
+            "monumento"
+          ]
+        },
+        {
+          "id": "anti_anacronismo",
+          "label": "Rigor de divulgação científica",
+          "description": "Defender preservação contextualizada sem sensacionalismo ou anacronismo.",
+          "maxPoints": 8,
+          "keywords": [
+            "ciencia",
+            "divulgacao",
+            "educacao",
+            "soberania",
+            "rigor",
+            "indigena"
+          ]
+        }
+      ],
+      "socraticHints": {
+        "escolar": "Por que uma cidade escolhe cuidar mais de um forte de pedra do que de uma pintura antiga na rocha ou da história de um bairro inteiro?",
+        "vestibular": "Diferencie patrimônio material monumental de patrimônio territorial, científico e comunitário no Ceará contemporâneo.",
+        "historiador": "De que maneira a ampliação patrimonial desloca o monopólio da memória escrita e exige novos protocolos de divulgação científica com comunidades locais?"
+      },
+      "minOpinionLength": 60,
+      "modelSynthesis": "Patrimônio histórico não se restringe a textos oficiais nem a monumentos militares coloniais. No Ceará, a experiência do Geopark Araripe demonstra que a preservação de fósseis e vestígios materiais depende do contexto de origem e do diálogo com comunidades, combatendo o tráfico ilegal e democratizando a ciência."
+    },
+    {
+      "id": "dos-onhb-caldeirao-1936",
+      "areaId": "social_popular",
+      "title": "Caldeirão de Santa Cruz do Deserto (1926–1937)",
+      "subtitle": "Laboratório ONHB: inquérito policial vs. história oral comunitária",
+      "periodBr": "1926 – 1937",
+      "onhbRelevance": "Estudo clássico em olimpíadas nacionais: como ler um processo policial hostil sem reproduzir seus preconceitos.",
+      "isFreePilot": false,
+      "recommendedFoundationIds": [
+        "mod-bloch-oficio",
+        "mod-legoff-monumento",
+        "mod-metodologia-suportes"
+      ],
+      "linkedClaimIds": [
+        "CL-025",
+        "CL-026",
+        "CL-027"
+      ],
+      "linkedBnccCodes": [
+        "EF09HI14",
+        "EM13CHS102",
+        "EM13CHS201",
+        "EM13CHS603"
+      ],
+      "historiographicalDebate": "Registros policiais de 1936–1937 classificaram a comunidade do Beato José Lourenço como foco de 'fanatismo' e 'ameaça comunista'. Pesquisas com história oral e acervos regionais destacam organização coletiva, autonomia camponesa e violência estatal.",
+      "researchQuestion": "Como usar um inquérito policial de 1936–1937 contra a sua própria intenção acusatória, cruzando-o com a memória oral do Cariri?",
+      "documents": [
+        {
+          "id": "doc-cald-1",
+          "role": "principal",
+          "title": "Síntese editorial: Inquérito policial sobre o Caldeirão (1936–1937)",
+          "sourceRefId": "PS-09",
+          "author": "Autoridades policiais e estatais (Estado Novo / pré-golpe)",
+          "dateBr": "1936 – 1937",
+          "archive": "Base documental piloto Ape-Açu (SRC-19)",
+          "supportType": "documento_oficial",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese editorial baseada em PS-09.",
+          "highlightSegments": [
+            {
+              "id": "c1-s1",
+              "text": "O inquérito emprega rótulos de 'fanatismo religioso' e suspeita de subversão política para justificar intervenção armada sobre o sítio.",
+              "isRelevantEvidence": true,
+              "note": "Léxico criminalizador típico da conjuntura de 1936–1937."
+            },
+            {
+              "id": "c1-s2",
+              "text": "Mesmo hostil, o relatório admite produção agrícola expressiva, mutirão coletivo e presença de centenas de trabalhadores rurais organizados.",
+              "isRelevantEvidence": true,
+              "note": "Testemunho involuntário (Marc Bloch) de autonomia econômica."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Mutirão",
+              "meaning": "Trabalho coletivo solidário partilhado entre famílias da comunidade sem remuneração salarial individual."
+            }
+          ]
+        },
+        {
+          "id": "doc-cald-2",
+          "role": "confronto",
+          "title": "Síntese editorial: Memória oral sobre José Lourenço e o Caldeirão",
+          "sourceRefId": "PS-09",
+          "author": "Depoimentos comunitários e literatura regional",
+          "dateBr": "Século XX",
+          "archive": "Base documental piloto Ape-Açu (SRC-20)",
+          "supportType": "historia_oral",
+          "abstractOnly": true,
+          "singleSource": false,
+          "editorialNote": "Síntese didática baseada em CL-026 e CL-027.",
+          "highlightSegments": [
+            {
+              "id": "c2-s1",
+              "text": "A memória dos sobreviventes ressalta partilha de alimentos, disciplina de trabalho e proteção mútua durante as secas.",
+              "isRelevantEvidence": true,
+              "note": "Contraponto direto à acusação de desordem."
+            },
+            {
+              "id": "c2-s2",
+              "text": "O ataque aéreo e terrestre de 1937 deixou trauma profundo e dispersão forçada de famílias camponesas.",
+              "isRelevantEvidence": true,
+              "note": "Evidência da violência estatal contra a experiência comunitária."
+            }
+          ],
+          "glossary": [
+            {
+              "term": "Beato José Lourenço",
+              "meaning": "Líder religioso popular cearense ligado à organização comunitária do Caldeirão no Cariri."
+            }
+          ]
+        }
+      ],
+      "step1ExternalCritique": {
+        "question": "Qual conceito de Marc Bloch explica por que o inquérito policial acaba provando o sucesso econômico do Caldeirão?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Testemunho involuntário: ao tentar criminalizar o local, o agente deixa escapar dados concretos sobre produção agrícola e trabalho coletivo."
+          },
+          {
+            "id": "b",
+            "text": "Ídolo das origens: todo problema social nasce apenas de um único dia."
+          },
+          {
+            "id": "c",
+            "text": "Falta absoluta de método crítico."
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Processos policiais frequentemente entregam, sem querer, informações riquíssimas sobre a vida cotidiana que buscavam reprimir."
+      },
+      "step3Comparison": {
+        "question": "O que o diálogo entre inquérito estatal e história oral exige do pesquisador?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Substituir o preconceito do inquérito por contextualização crítica: entender o medo das elites agrárias e do Estado diante da autonomia camponesa."
+          },
+          {
+            "id": "b",
+            "text": "Copiar as palavras 'fanático' e 'subversivo' como fatos científicos."
+          },
+          {
+            "id": "c",
+            "text": "Ignorar que houve violência armada em 1937."
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "A historiografia crítica lê o medo do Estado e a memória dos sobreviventes lado a lado, sem idealização ingênua nem estigma policial."
+      },
+      "rubric": [
+        {
+          "id": "contexto",
+          "label": "Contexto histórico",
+          "description": "Situar o Caldeirão no Cariri dos anos 1926–1937 e na conjuntura pré-Estado Novo.",
+          "maxPoints": 9,
+          "keywords": [
+            "1926",
+            "1936",
+            "1937",
+            "cariri",
+            "vargas",
+            "estado novo",
+            "caldeirao"
+          ]
+        },
+        {
+          "id": "evidencia",
+          "label": "Uso de evidência documental",
+          "description": "Confrontar o inquérito policial com a memória oral sobre trabalho coletivo e ataque.",
+          "maxPoints": 9,
+          "keywords": [
+            "inquerito",
+            "policial",
+            "oral",
+            "mutirao",
+            "jose lourenco",
+            "ataque",
+            "aereo"
+          ]
+        },
+        {
+          "id": "critica_intencionalidade",
+          "label": "Crítica da intencionalidade",
+          "description": "Desmontar rótulos de 'fanatismo'/'subversão' usados pelo poder público.",
+          "maxPoints": 9,
+          "keywords": [
+            "fanatismo",
+            "subvers",
+            "involuntario",
+            "criminaliz",
+            "elite",
+            "medo"
+          ]
+        },
+        {
+          "id": "anti_anacronismo",
+          "label": "Rigor interpretativo",
+          "description": "Evitar tanto o preconceito repressivo quanto uma leitura anacrônica.",
+          "maxPoints": 8,
+          "keywords": [
+            "autonomia",
+            "campones",
+            "religios",
+            "violencia",
+            "memoria",
+            "critica"
+          ]
+        }
+      ],
+      "socraticHints": {
+        "escolar": "Por que um papel escrito pela polícia para fechar um sítio fala que as pessoas lá trabalhavam muito e produziam comida?",
+        "vestibular": "Conecte o medo da autonomia camponesa e o discurso anticomunista de 1936–1937 à destruição do Caldeirão.",
+        "historiador": "Aplique a noção de testemunho involuntário (Bloch) ao inquérito de 1936–1937 e discuta os limites e potências da memória oral na reconstrução do trauma."
+      },
+      "minOpinionLength": 60,
+      "modelSynthesis": "O Caldeirão de Santa Cruz do Deserto (1926–1937) foi destruído por uma intervenção armada justificada em inquéritos que acionavam rótulos de 'fanatismo' e 'subversão'. Lidos a contrapelo (Bloch) e confrontados à história oral, os mesmos documentos revelam uma experiência autônoma de trabalho coletivo temida por elites agrárias e autoridades."
+    }
+  ],
+  "dailyArchiveCards": [
+    {
+      "id": "arch-01",
+      "title": "Diário de Matias Beck no Mucuripe",
+      "dateLabel": "20/03/1649 – 03/04/1649",
+      "sourceRefId": "PS-01",
+      "claimId": "CL-002",
+      "abstractOnly": true,
+      "summary": "A expedição holandesa comandada por Matias Beck registrou a fundação do Forte Schoonenborch às margens do riacho Pajeú — marco estratégico que ajuda a entender a disputa colonial pelo litoral cearense.",
+      "question": "Qual pergunta crítica um historiador faz primeiro ao ler o diário de Matias Beck?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Quais interesses comerciais e militares da WIC moldaram a forma como Beck descreveu o território e os povos indígenas?"
+        },
+        {
+          "id": "b",
+          "text": "Como baixar o aplicativo de mapas usado pela expedição em 1649?"
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Um diário de expedição colonial registra o olhar interessado de uma empresa militar-comercial (WIC), não uma descrição neutra.",
+      "portalDossierId": "dos-arqueologia-cariri"
+    },
+    {
+      "id": "arch-02",
+      "title": "Relatório Provincial de 1863",
+      "dateLabel": "1863",
+      "sourceRefId": "PS-02",
+      "claimId": "CL-009",
+      "abstractOnly": true,
+      "summary": "Após a Lei de Terras de 1850, autoridades provinciais do Ceará passaram a declarar oficialmente a ausência de aldeias indígenas distintas.",
+      "question": "O que o conceito de etnogênese ajuda a perceber diante desse relatório?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que o apagamento em documento oficial não equivaleu ao fim cultural nem histórico dos povos indígenas."
+        },
+        {
+          "id": "b",
+          "text": "Que os registros oficiais de 1863 jamais tinham relação com terras."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Classificações burocráticas de época atendem a interesses políticos e fundiários específicos.",
+      "portalDossierId": "dos-indigena-etnogenese"
+    },
+    {
+      "id": "arch-03",
+      "title": "Ata do Grande Conselho de Fortaleza",
+      "dateLabel": "26/08/1824 – 27/08/1824",
+      "sourceRefId": "PS-03",
+      "claimId": "CL-011",
+      "abstractOnly": true,
+      "summary": "A adesão cearense à Confederação do Equador buscou formalizar legitimidade política diante da Constituição outorgada por Dom Pedro I.",
+      "question": "Por que é anacronismo tratar o movimento de 1824 como cópia exata da República de 1889?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque cada época tem seu próprio horizonte de expectativas e vocabulário constitucional."
+        },
+        {
+          "id": "b",
+          "text": "Porque o Ceará não existia como província em 1824."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Respeitar a historicidade do vocabulário de 1824 evita projetar modelos futuros sobre o passado.",
+      "portalDossierId": "dos-politica-equador"
+    },
+    {
+      "id": "arch-04",
+      "title": "A Grande Seca na pena de Rodolfo Teófilo",
+      "dateLabel": "1877 – 1879",
+      "sourceRefId": "PS-04",
+      "claimId": "CL-014",
+      "abstractOnly": true,
+      "summary": "A obra História da Secca do Ceará oferece relato impactante da crise de 1877–1879, combinando observação médica, social e crítica às autoridades.",
+      "question": "Qual cuidado metodológico se aplica ao usar um livro memorialístico/ensaístico do século XIX?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cruzar o relato do autor com censos, jornais e ofícios, situando sua posição social e visão científica de época."
+        },
+        {
+          "id": "b",
+          "text": "Reproduzir cada frase sem contextualizar quem escreveu e quando."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Mesmo testemunhos valiosos precisam ser lidos em diálogo com outras fontes contemporâneas.",
+      "portalDossierId": "dos-economica-secas-1915"
+    },
+    {
+      "id": "arch-05",
+      "title": "Data Magna e o Porto de Fortaleza",
+      "dateLabel": "25/03/1884",
+      "sourceRefId": "PS-06",
+      "claimId": "CL-018",
+      "abstractOnly": true,
+      "summary": "A abolição legal na província do Ceará em 1884 condensou anos de ação popular (como os jangadeiros em 1881), imprensa abolicionista e pressões econômicas.",
+      "question": "O que significa analisar 25/03/1884 como processo, e não como ato isolado?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reconhecer múltiplos sujeitos sociais e fatores estruturais acumulados antes e depois do decreto."
+        },
+        {
+          "id": "b",
+          "text": "Atribuir tudo a uma única assinatura de gabinete."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Marcos legais sintetizam disputas sociais longas e conflituosas.",
+      "portalDossierId": "dos-social-jangadeiros"
+    },
+    {
+      "id": "arch-06",
+      "title": "Pacto dos Coronéis (Pacto de Harmonia Política)",
+      "dateLabel": "04/10/1911",
+      "sourceRefId": "PS-07",
+      "claimId": "CL-021",
+      "abstractOnly": true,
+      "summary": "O acordo buscava reduzir disputas armadas entre oligarquias locais e fortalecer a hegemonia política estadual sob liderança de Padre Cícero em Juazeiro e chefes sertanejos.",
+      "question": "Por que o nome oficial 'Harmonia Política' merece leitura crítica?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Porque 'harmonia' entre elites regionais não eliminava exclusões eleitorais nem violência no campo."
+        },
+        {
+          "id": "b",
+          "text": "Porque significava igualdade social plena para toda a população."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Documentos de pacto político frequentemente usam linguagem apaziguadora para estabilizar hierarquias.",
+      "portalDossierId": "dos-politica-equador"
+    },
+    {
+      "id": "arch-07",
+      "title": "Campos de Concentração de 1932",
+      "dateLabel": "16/03/1932 – 30/06/1932",
+      "sourceRefId": "PS-08",
+      "claimId": "CL-023",
+      "abstractOnly": true,
+      "summary": "Enquanto ofícios da Interventoria tratavam os campos como 'núcleos de amparo', jornais como O Povo expunham superlotação, epidemias e bloqueio policial.",
+      "question": "O que esse contraste ensina sobre pesquisa histórica?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Que confrontar fontes divergentes revela silêncios e contradições invisíveis em um único papel."
+        },
+        {
+          "id": "b",
+          "text": "Que é melhor ler apenas o texto oficial e ignorar a imprensa."
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": "Confrontar pontos de vista distintos é o núcleo do método crítico.",
+      "portalDossierId": "dos-economica-secas-1915"
+    }
+  ]
+}

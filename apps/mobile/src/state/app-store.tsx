@@ -11,19 +11,27 @@ import {
   type CreateSessionResponse,
   type CompleteSessionRequest,
   type CompleteSessionResponse,
+  type DailyArchiveTodayResponse,
+  type DossierEvaluationResult,
+  type DossierSubmissionRequest,
   type EntitlementState,
   type ExperimentRecord,
   type HeartsState,
   type InventoryItem,
+  type JandaiaVoiceMode,
+  type JumpUnitResponse,
   type LoginAuthRequest,
   type NotificationItem,
   type PatchUserRequest,
   type RegisterAuthRequest,
+  type ResearchDossier,
+  type ResearchOverviewResponse,
   type StageId,
   type StreakData,
   type SubscriptionTier,
   type TrialAuthRequest,
   type UserAchievementState,
+  type UserDataExportResponse,
   type UserProfile,
   type XpSummaryDay,
 } from '@ape-acu/shared';
@@ -81,9 +89,27 @@ interface AppContextValue {
   statusBanner: string | null;
   adCounters: AdCounters;
   activeSessionDraft: ActiveSessionDraft | null;
+  quickRefVisible: boolean;
   palette: ThemePalette;
   clearStatusBanner: () => void;
   setActiveSessionDraft: (draft: ActiveSessionDraft | null) => void;
+  setQuickRefVisible: (visible: boolean) => void;
+  jumpToUnit: (unitIndex: number) => Promise<JumpUnitResponse>;
+  exportUserData: () => Promise<UserDataExportResponse>;
+  deleteAccount: () => Promise<void>;
+  getResearchOverview: () => Promise<ResearchOverviewResponse>;
+  completeResearchFoundation: (
+    moduleId: string,
+    selectedOptionId: string,
+    voiceMode?: JandaiaVoiceMode,
+  ) => Promise<{ moduleId: string; correct: boolean; xpAwarded: number; feedback: string; completed: boolean }>;
+  getResearchDossier: (dossierId: string) => Promise<{ dossier: ResearchDossier; lastEvaluation: DossierEvaluationResult | null }>;
+  submitResearchDossier: (
+    dossierId: string,
+    body: DossierSubmissionRequest,
+  ) => Promise<{ submissionId: string; evaluation: DossierEvaluationResult; xpAwarded: number; smtAwarded: number }>;
+  getDailyArchive: () => Promise<DailyArchiveTodayResponse>;
+  answerDailyArchive: (selectedOptionId: string) => Promise<{ dateKey: string; cardId: string; correct: boolean; xpAwarded: number; explanation: string }>;
   startTrial: (req: TrialAuthRequest) => Promise<void>;
   register: (req: RegisterAuthRequest) => Promise<void>;
   login: (req: LoginAuthRequest) => Promise<void>;
@@ -152,6 +178,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [statusBanner, setStatusBanner] = useState<string | null>(null);
   const [adCounters, setAdCounters] = useState<AdCounters>(DEFAULT_AD_COUNTERS);
   const [activeSessionDraft, setActiveSessionDraft] = useState<ActiveSessionDraft | null>(null);
+  const [quickRefVisible, setQuickRefVisible] = useState(false);
 
   const palette = useMemo(() => getPalette(Boolean(user?.darkMode)), [user?.darkMode]);
 
@@ -679,6 +706,97 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [telemetry, user?.adsPersonalizedOptOut],
   );
 
+  const jumpToUnit = useCallback(
+    async (unitIndex: number): Promise<JumpUnitResponse> => {
+      if (!authToken || !user) throw new Error('Sessão não autenticada.');
+      const res = await apiClient.jumpToUnit(
+        authToken,
+        user.currentCourseId || CEARA_PILOT_COURSE.course.id,
+        unitIndex,
+        simulatedOffline,
+      );
+      await loadAuthenticatedState(authToken, simulatedOffline);
+      return res;
+    },
+    [authToken, loadAuthenticatedState, simulatedOffline, user],
+  );
+
+  const exportUserData = useCallback(async (): Promise<UserDataExportResponse> => {
+    if (!authToken) throw new Error('Sessão não autenticada.');
+    return apiClient.exportUserData(authToken, simulatedOffline);
+  }, [authToken, simulatedOffline]);
+
+  const deleteAccount = useCallback(async (): Promise<void> => {
+    if (!authToken) return;
+    await apiClient.deleteAccount(authToken, simulatedOffline);
+    await storage.removeKV(KV_TOKEN);
+    await storage.removeKV(KV_USER_SNAPSHOT);
+    setAuthToken(null);
+    setUser(null);
+    setCoursePath(null);
+    setActiveSessionDraft(null);
+  }, [authToken, simulatedOffline, storage]);
+
+  const getResearchOverview = useCallback(async () => {
+    if (!authToken) throw new Error('Sessão não autenticada.');
+    return apiClient.getResearchOverview(authToken, simulatedOffline);
+  }, [authToken, simulatedOffline]);
+
+  const completeResearchFoundation = useCallback(
+    async (moduleId: string, selectedOptionId: string, voiceMode?: JandaiaVoiceMode) => {
+      if (!authToken) throw new Error('Sessão não autenticada.');
+      const res = await apiClient.completeResearchFoundation(
+        authToken,
+        moduleId,
+        selectedOptionId,
+        voiceMode ?? user?.jandaiaVoiceMode ?? 'escolar',
+        simulatedOffline,
+      );
+      if (res.xpAwarded > 0) {
+        await loadAuthenticatedState(authToken, simulatedOffline);
+      }
+      return res;
+    },
+    [authToken, loadAuthenticatedState, simulatedOffline, user?.jandaiaVoiceMode],
+  );
+
+  const getResearchDossier = useCallback(
+    async (dossierId: string) => {
+      if (!authToken) throw new Error('Sessão não autenticada.');
+      return apiClient.getResearchDossier(authToken, dossierId, simulatedOffline);
+    },
+    [authToken, simulatedOffline],
+  );
+
+  const submitResearchDossier = useCallback(
+    async (dossierId: string, body: DossierSubmissionRequest) => {
+      if (!authToken) throw new Error('Sessão não autenticada.');
+      const res = await apiClient.submitResearchDossier(authToken, dossierId, body, simulatedOffline);
+      if (res.xpAwarded > 0 || res.smtAwarded > 0) {
+        await loadAuthenticatedState(authToken, simulatedOffline);
+      }
+      return res;
+    },
+    [authToken, loadAuthenticatedState, simulatedOffline],
+  );
+
+  const getDailyArchive = useCallback(async () => {
+    if (!authToken) throw new Error('Sessão não autenticada.');
+    return apiClient.getDailyArchive(authToken, simulatedOffline);
+  }, [authToken, simulatedOffline]);
+
+  const answerDailyArchive = useCallback(
+    async (selectedOptionId: string) => {
+      if (!authToken) throw new Error('Sessão não autenticada.');
+      const res = await apiClient.answerDailyArchive(authToken, selectedOptionId, simulatedOffline);
+      if (res.xpAwarded > 0) {
+        await loadAuthenticatedState(authToken, simulatedOffline);
+      }
+      return res;
+    },
+    [authToken, loadAuthenticatedState, simulatedOffline],
+  );
+
   const value: AppContextValue = {
     initialized,
     loading,
@@ -703,9 +821,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     statusBanner,
     adCounters,
     activeSessionDraft,
+    quickRefVisible,
     palette,
     clearStatusBanner: () => setStatusBanner(null),
     setActiveSessionDraft,
+    setQuickRefVisible,
+    jumpToUnit,
+    exportUserData,
+    deleteAccount,
+    getResearchOverview,
+    completeResearchFoundation,
+    getResearchDossier,
+    submitResearchDossier,
+    getDailyArchive,
+    answerDailyArchive,
     startTrial,
     register,
     login,

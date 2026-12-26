@@ -1,4 +1,5 @@
 import type { StageId } from './curriculum';
+import type { AgeGroup, JandaiaVoiceMode } from './research';
 import type { UserAchievementState } from './social';
 
 export type XpGoal = 10 | 20 | 30 | 50;
@@ -54,6 +55,8 @@ export interface UserProfile {
   subscriptionExpiresAt: string | null;
   schoolsMode: boolean;
   ageRestricted: boolean;
+  ageGroup: AgeGroup;
+  jandaiaVoiceMode: JandaiaVoiceMode;
   adsPersonalizedOptOut: boolean;
   timezoneOffset: string;
   sessionCount: number;

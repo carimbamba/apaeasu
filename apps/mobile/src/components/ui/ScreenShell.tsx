@@ -1,8 +1,10 @@
-import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect } from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import type { PlatformEnvironment } from '@ape-acu/shared';
 import { useAppStore } from '../../state/app-store';
+import { QuickReferenceModal } from '../modals/QuickReferenceModal';
 import { TopStatusBar } from '../TopStatusBar';
 
 interface ScreenShellProps {
@@ -11,6 +13,8 @@ interface ScreenShellProps {
   showBack?: boolean;
   showTopBar?: boolean;
   scrollable?: boolean;
+  environment?: PlatformEnvironment;
+  maxWidth?: number;
   children: React.ReactNode;
 }
 
@@ -20,14 +24,40 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
   showBack = false,
   showTopBar = true,
   scrollable = true,
+  environment = 'content',
+  maxWidth,
   children,
 }) => {
   const router = useRouter();
-  const { palette, simulatedOffline, pendingSyncCount, statusBanner, clearStatusBanner } =
-    useAppStore();
+  const { width } = useWindowDimensions();
+  const {
+    palette,
+    simulatedOffline,
+    pendingSyncCount,
+    statusBanner,
+    clearStatusBanner,
+    quickRefVisible,
+    setQuickRefVisible,
+  } = useAppStore();
+
+  const isResearch = environment === 'research';
+  const bgColor = isResearch ? palette.researchBg : palette.bg;
+  const resolvedMaxWidth = maxWidth ?? (width >= 1024 ? 1040 : 880);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+        ev.preventDefault();
+        setQuickRefVisible(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [setQuickRefVisible]);
 
   const inner = (
-    <View style={styles.contentWrap}>
+    <View style={[styles.contentWrap, { maxWidth: resolvedMaxWidth }]}>
       {simulatedOffline && (
         <View
           style={[
@@ -59,6 +89,75 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
         </View>
       ) : null}
 
+      <View style={styles.envStrip}>
+        <View style={styles.envPills}>
+          <Pressable
+            onPress={() => router.replace('/(tabs)/learn')}
+            accessibilityRole="button"
+            accessibilityLabel="Ir para ambiente Conteúdo"
+            style={[
+              styles.envPill,
+              {
+                backgroundColor: !isResearch ? palette.primary : palette.surface,
+                borderColor: !isResearch ? palette.primaryDark : palette.border,
+              },
+            ]}
+          >
+            <Text
+              style={[
+                styles.envPillText,
+                { color: !isResearch ? palette.primaryContrast : palette.textSecondary },
+              ]}
+            >
+              Superfície: Conteúdo
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => router.replace('/(tabs)/research')}
+            accessibilityRole="button"
+            accessibilityLabel="Ir para ambiente Pesquisa"
+            style={[
+              styles.envPill,
+              {
+                backgroundColor: isResearch ? palette.researchAccent : palette.surface,
+                borderColor: isResearch ? palette.researchAccent : palette.border,
+              },
+            ]}
+          >
+            <Text
+              style={[
+                styles.envPillText,
+                { color: isResearch ? '#FFFFFF' : palette.textSecondary },
+              ]}
+            >
+              Submerso: Pesquisa
+            </Text>
+          </Pressable>
+        </View>
+
+        <Pressable
+          onPress={() => setQuickRefVisible(true)}
+          accessibilityRole="button"
+          accessibilityLabel="Abrir caderno de consulta rápida"
+          style={[
+            styles.quickRefBtn,
+            {
+              backgroundColor: isResearch ? palette.researchSurface : palette.surface,
+              borderColor: isResearch ? palette.researchBorder : palette.borderStrong,
+            },
+          ]}
+        >
+          <Text
+            style={[
+              styles.quickRefText,
+              { color: isResearch ? palette.researchAccent : palette.text },
+            ]}
+          >
+            Consulta Rápida {Platform.OS === 'web' ? '(Ctrl+K)' : ''}
+          </Text>
+        </Pressable>
+      </View>
+
       {(showBack || title) && (
         <View style={styles.header}>
           {showBack && (
@@ -67,7 +166,7 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
                 if (router.canGoBack()) {
                   router.back();
                 } else {
-                  router.replace('/(tabs)/learn');
+                  router.replace(isResearch ? '/(tabs)/research' : '/(tabs)/learn');
                 }
               }}
               accessibilityRole="button"
@@ -91,7 +190,7 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
   );
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: palette.bg }]} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: bgColor }]} edges={['top', 'left', 'right']}>
       {showTopBar && <TopStatusBar />}
       {scrollable ? (
         <ScrollView
@@ -104,6 +203,7 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
       ) : (
         <View style={[styles.flex, styles.scrollContainer]}>{inner}</View>
       )}
+      <QuickReferenceModal visible={quickRefVisible} onClose={() => setQuickRefVisible(false)} />
     </SafeAreaView>
   );
 };
@@ -120,6 +220,38 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 760,
     gap: 14,
+  },
+  envStrip: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 8,
+  },
+  envPills: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  envPill: {
+    borderWidth: 1.5,
+    borderRadius: 999,
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+  },
+  envPillText: {
+    fontSize: 12,
+    fontWeight: '800',
+  },
+  quickRefBtn: {
+    borderWidth: 1.5,
+    borderRadius: 10,
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+  },
+  quickRefText: {
+    fontSize: 12,
+    fontWeight: '700',
   },
   offlineBar: {
     borderWidth: 1,

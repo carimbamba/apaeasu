@@ -29,6 +29,8 @@ CREATE TABLE IF NOT EXISTS users (
   subscription_expires_at TEXT,
   schools_mode INTEGER NOT NULL DEFAULT 0,
   age_restricted INTEGER NOT NULL DEFAULT 0,
+  age_group TEXT NOT NULL DEFAULT 'adult_18_plus' CHECK (age_group IN ('under_12','teen_12_17','adult_18_plus')),
+  jandaia_voice_mode TEXT NOT NULL DEFAULT 'escolar' CHECK (jandaia_voice_mode IN ('escolar','vestibular','historiador')),
   ads_personalized_opt_out INTEGER NOT NULL DEFAULT 0,
   timezone_offset TEXT NOT NULL DEFAULT '-300',
   session_count INTEGER NOT NULL DEFAULT 0,
@@ -320,7 +322,52 @@ CREATE TABLE IF NOT EXISTS idempotency_records (
   created_at TEXT NOT NULL
 );
 
+-- 23. Vínculos institucionais verificados (impede autoatribuição de Modo Escola)
+CREATE TABLE IF NOT EXISTS school_memberships (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  school_code TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'student' CHECK (role IN ('student','teacher','admin')),
+  verified INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, school_code)
+);
+
+-- 24. Progresso nos 4 módulos fundacionais do ambiente Pesquisa
+CREATE TABLE IF NOT EXISTS research_foundation_progress (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  module_id TEXT NOT NULL,
+  completed INTEGER NOT NULL DEFAULT 0,
+  selected_option_id TEXT,
+  completed_at TEXT,
+  PRIMARY KEY (user_id, module_id)
+);
+
+-- 25. Submissões e avaliações determinísticas da Mesa de Análise Documental
+CREATE TABLE IF NOT EXISTS research_dossier_submissions (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  dossier_id TEXT NOT NULL,
+  area_id TEXT NOT NULL,
+  score INTEGER NOT NULL,
+  passed INTEGER NOT NULL DEFAULT 0,
+  voice_mode TEXT NOT NULL DEFAULT 'escolar' CHECK (voice_mode IN ('escolar','vestibular','historiador')),
+  submission_json TEXT NOT NULL,
+  evaluation_json TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+-- 26. Progresso diário do Arquivo do Dia
+CREATE TABLE IF NOT EXISTS daily_archive_progress (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  card_date TEXT NOT NULL,
+  card_id TEXT NOT NULL,
+  correct INTEGER NOT NULL DEFAULT 0,
+  answered_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, card_date)
+);
+
 CREATE INDEX IF NOT EXISTS idx_nodes_course_order ON curriculum_nodes(course_id, section_order, unit_index, level_index);
 CREATE INDEX IF NOT EXISTS idx_mistakes_user_open ON user_mistakes(user_id, resolved, expires_at);
 CREATE INDEX IF NOT EXISTS idx_xp_user_date ON xp_summaries(user_id, summary_date);
 CREATE INDEX IF NOT EXISTS idx_league_scores ON league_memberships(cohort_id, score_xp DESC);
+CREATE INDEX IF NOT EXISTS idx_research_submissions_user ON research_dossier_submissions(user_id, dossier_id, created_at DESC);

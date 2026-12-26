@@ -1,8 +1,11 @@
 import cearaPilotCourseData from './data/courses/ceara-em-piloto.json';
+import researchBundleData from './data/research/ceara-dossiers.json';
 import taxonomyData from './data/taxonomy.json';
 import achievementsData from './data/achievements.json';
 import botsData from './data/bots.json';
 import shopCatalogData from './data/shop-catalog.json';
+
+import type { ResearchBundle } from './types/research';
 
 import type {
   ClaimRef,
@@ -28,6 +31,7 @@ export * from './types/lesson';
 export * from './types/user';
 export * from './types/social';
 export * from './types/api';
+export * from './types/research';
 
 export * from './formulas/xp';
 export * from './formulas/streak';
@@ -35,6 +39,7 @@ export * from './formulas/economy';
 export * from './formulas/leagues';
 
 export * from './engine/grading';
+export * from './engine/research-grading';
 export * from './engine/lesson-state';
 export * from './engine/spaced-repetition';
 
@@ -51,6 +56,7 @@ export interface PilotCourseBundle {
 }
 
 export const CEARA_PILOT_COURSE = cearaPilotCourseData as unknown as PilotCourseBundle;
+export const RESEARCH_BUNDLE = researchBundleData as unknown as ResearchBundle;
 export const TAXONOMY_MANIFEST = taxonomyData as unknown as TaxonomyManifest;
 
 export const ACHIEVEMENTS_CATALOG = (

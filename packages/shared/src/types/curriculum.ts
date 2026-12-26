@@ -1,3 +1,5 @@
+import type { ExamFocus, IcebergPortalRef } from './research';
+
 export type StageId = 'EF2_6' | 'EF2_7' | 'EF2_8' | 'EF2_9' | 'EM_1_3';
 
 export type MinStage = 'EF2' | 'EM';
@@ -108,6 +110,9 @@ export interface PathNode {
   fixedXpAward?: number;
   chestSmtReward?: number;
   jandaiaIntro?: string;
+  examTags?: ExamFocus[];
+  icebergPortal?: IcebergPortalRef;
+  isCapstoneDossier?: boolean;
 }
 
 export interface CourseMetadata {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { DAILY_GOAL_PRESETS, type XpGoal } from '@ape-acu/shared';
+import { DAILY_GOAL_PRESETS, type JandaiaVoiceMode, type XpGoal } from '@ape-acu/shared';
 import { ScreenShell } from '../src/components/ui/ScreenShell';
 import { useAppStore } from '../src/state/app-store';
 import { formatDatePtBr } from '../src/theme/tokens';
@@ -26,12 +26,15 @@ export default function SettingsScreen() {
     flushOfflineQueue,
     ackNotifications,
     treatExperiment,
+    exportUserData,
+    deleteAccount,
     logout,
     palette,
   } = useAppStore();
 
   const [displayName, setDisplayName] = useState(user?.displayName ?? '');
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   if (!user) {
     return (
@@ -169,15 +172,45 @@ export default function SettingsScreen() {
           />
         </View>
 
-        <View style={styles.switchRow}>
+        <View style={[styles.notifRow, { backgroundColor: palette.surfaceMuted, borderColor: palette.border }]}>
           <Text style={[styles.switchLabel, { color: palette.text }]}>
-            Modo Escola (sem monetização / corações ∞)
+            Modo Escola: {user.schoolsMode ? 'Ativo (vínculo institucional verificado)' : 'Inativo'}
           </Text>
-          <Switch
-            value={user.schoolsMode}
-            onValueChange={(val) => void updateProfile({ schoolsMode: val })}
-            accessibilityLabel="Alternar Modo Escola"
-          />
+          <Text style={[styles.meta, { color: palette.textMuted }]}>
+            Por segurança, o Modo Escola não pode ser autoativado no perfil; ele é derivado apenas de vínculo institucional verificado no servidor.
+          </Text>
+        </View>
+
+        <Text style={[styles.label, { color: palette.textSecondary }]}>Registro da Jandaia Orientadora:</Text>
+        <View style={styles.chipRow}>
+          {(
+            [
+              { id: 'escolar', label: 'Escolar' },
+              { id: 'vestibular', label: 'Vestibular' },
+              { id: 'historiador', label: 'Historiador' },
+            ] as Array<{ id: JandaiaVoiceMode; label: string }>
+          ).map((voice) => {
+            const active = (user.jandaiaVoiceMode ?? 'escolar') === voice.id;
+            return (
+              <Pressable
+                key={voice.id}
+                onPress={() => void updateProfile({ jandaiaVoiceMode: voice.id })}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: active }}
+                style={[
+                  styles.chip,
+                  {
+                    backgroundColor: active ? palette.researchAccent : palette.surfaceMuted,
+                    borderColor: active ? palette.researchAccent : palette.border,
+                  },
+                ]}
+              >
+                <Text style={{ color: active ? '#FFFFFF' : palette.text, fontWeight: '700', fontSize: 12 }}>
+                  {voice.label}
+                </Text>
+              </Pressable>
+            );
+          })}
         </View>
 
         <View style={styles.switchRow}>
@@ -334,6 +367,51 @@ export default function SettingsScreen() {
             </View>
           </View>
         ))}
+      </View>
+
+      <View style={[styles.card, { backgroundColor: palette.surface, borderColor: palette.border }]}>
+        <Text style={[styles.cardTitle, { color: palette.text }]}>Privacidade & LGPD</Text>
+        <Text style={[styles.meta, { color: palette.textSecondary }]}>
+          Faixa etária: {user.ageGroup ?? 'adult_18_plus'} • Proteção de menores: {user.ageRestricted ? 'Ativa' : 'Padrão'}
+        </Text>
+        <View style={styles.accountRow}>
+          <Pressable
+            onPress={async () => {
+              try {
+                const exp = await exportUserData();
+                setFeedback(
+                  `Dados exportados (${exp.sessionsCount} sessões, ${exp.researchSubmissionsCount} pareceres de pesquisa).`,
+                );
+              } catch (err) {
+                setFeedback(err instanceof Error ? err.message : 'Erro ao exportar dados.');
+              }
+            }}
+            accessibilityRole="button"
+            style={[styles.secondaryBtn, { borderColor: palette.primary }]}
+          >
+            <Text style={[styles.secondaryBtnText, { color: palette.primary }]}>Exportar meus dados</Text>
+          </Pressable>
+          <Pressable
+            onPress={async () => {
+              if (!confirmDelete) {
+                setConfirmDelete(true);
+                return;
+              }
+              try {
+                await deleteAccount();
+                router.replace('/onboarding');
+              } catch (err) {
+                setFeedback(err instanceof Error ? err.message : 'Erro ao excluir conta.');
+              }
+            }}
+            accessibilityRole="button"
+            style={[styles.secondaryBtn, { borderColor: palette.danger }]}
+          >
+            <Text style={[styles.secondaryBtnText, { color: palette.danger }]}>
+              {confirmDelete ? 'Confirmar exclusão' : 'Excluir conta'}
+            </Text>
+          </Pressable>
+        </View>
       </View>
 
       <View style={styles.accountRow}>

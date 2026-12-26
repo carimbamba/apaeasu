@@ -1,3 +1,4 @@
+import type { AgeGroup, JandaiaVoiceMode } from './research';
 import type {
   ClaimRef,
   CourseSummary,
@@ -43,6 +44,7 @@ import type {
 export interface HealthResponse {
   ok: boolean;
   db: 'sqlite';
+  storageReadyFor?: 'turso_libsql' | 'sqlite_local';
   version: string;
   courseCount: number;
 }
@@ -53,6 +55,7 @@ export interface TrialAuthRequest {
   xpGoal: XpGoal;
   acquisitionReason?: string;
   timezoneOffset?: string;
+  ageGroup?: AgeGroup;
 }
 
 export interface RegisterAuthRequest {
@@ -61,6 +64,7 @@ export interface RegisterAuthRequest {
   email: string;
   password: string;
   trialUserId?: string;
+  ageGroup?: AgeGroup;
 }
 
 export interface LoginAuthRequest {
@@ -80,12 +84,13 @@ export interface PatchUserRequest {
   timezoneOffset?: string;
   stagePreference?: StageId;
   darkMode?: boolean;
-  schoolsMode?: boolean;
   unlimitedHeartsShieldOff?: boolean;
   adsPersonalizedOptOut?: boolean;
   notificationsEnabled?: boolean;
   soundEffectsEnabled?: boolean;
   avatarPreset?: string;
+  jandaiaVoiceMode?: JandaiaVoiceMode;
+  ageGroup?: AgeGroup;
 }
 
 export interface ConfigResponse {
@@ -127,6 +132,7 @@ export interface CreateSessionRequest {
   nodeId?: string;
   sessionType: SessionType;
   stageMode?: StageId;
+  blindMode?: boolean;
 }
 
 export interface CreateSessionResponse {
@@ -167,6 +173,28 @@ export interface CompleteSessionResponse {
   questUpdates: QuestItem[];
   unlockedAchievements: UserAchievementState[];
   rewardsSmt: number;
+  verificationMode?: 'server_graded' | 'mixed' | 'offline_unverified';
+}
+
+export interface JumpUnitRequest {
+  unitIndex: number;
+}
+
+export interface JumpUnitResponse {
+  courseId: string;
+  unitIndex: number;
+  unlockedNodeId: string;
+  pendingPrerequisitesCount: number;
+}
+
+export interface UserDataExportResponse {
+  exportedAt: string;
+  user: UserProfile;
+  nodeProgressCount: number;
+  sessionsCount: number;
+  researchSubmissionsCount: number;
+  foundationCompletedIds: string[];
+  dailyArchiveAnsweredCount: number;
 }
 
 export interface RemoveHeartRequest {

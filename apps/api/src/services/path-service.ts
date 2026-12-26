@@ -5,6 +5,7 @@ import {
   type CourseMetadata,
   type CoursePathResponse,
   type CourseSummary,
+  type JumpUnitResponse,
   type NodeState,
   type NodeType,
   type PathNodeWithProgress,
@@ -205,6 +206,9 @@ export function getCoursePath(
       fixedXpAward: r.fixed_xp_award ?? undefined,
       chestSmtReward: r.chest_smt_reward ?? 0,
       jandaiaIntro: meta?.jandaiaIntro,
+      examTags: meta?.examTags,
+      icebergPortal: meta?.icebergPortal,
+      isCapstoneDossier: meta?.isCapstoneDossier,
       state: r.state ?? fallbackState,
       finishedSessions: r.finished_sessions ?? 0,
       crowns: r.crowns ?? 0,
@@ -413,4 +417,61 @@ export function advancePathOnSessionComplete(
   }
 
   return { unlockedNodeIds, chestSmtGranted };
+}
+
+/**
+ * Voluntary jump ("Jump to section"): unlocks the first node of target unitIndex
+ * without erasing or faking mastery of prior pending units.
+ */
+export function jumpToUnit(
+  db: DatabaseSync,
+  userId: string,
+  courseId: string,
+  unitIndex: number,
+): JumpUnitResponse {
+  getUserRowOrThrow(db, userId);
+
+  const unitNodes = db
+    .prepare(
+      `SELECT id, node_type, unit_index FROM curriculum_nodes
+       WHERE course_id = ? AND unit_index = ?
+       ORDER BY section_order ASC, level_index ASC`,
+    )
+    .all(courseId, unitIndex) as Array<{ id: string; node_type: NodeType; unit_index: number }>;
+
+  if (unitNodes.length === 0) {
+    throw new HttpError(404, 'UNIT_NOT_FOUND', `Unidade ${unitIndex} não encontrada neste curso.`);
+  }
+
+  const firstNode = unitNodes[0]!;
+  const existing = db
+    .prepare(`SELECT state FROM user_node_progress WHERE user_id = ? AND node_id = ?`)
+    .get(userId, firstNode.id) as { state: NodeState } | undefined;
+
+  if (!existing || existing.state === 'locked') {
+    db.prepare(
+      `INSERT INTO user_node_progress (user_id, node_id, state, finished_sessions, crowns, strength, last_practiced_at)
+       VALUES (?, ?, 'active', 0, 0, 0.0, NULL)
+       ON CONFLICT(user_id, node_id) DO UPDATE SET state = 'active'`,
+    ).run(userId, firstNode.id);
+  }
+
+  const pendingPrerequisitesCount = (
+    db
+      .prepare(
+        `SELECT COUNT(*) AS cnt
+         FROM curriculum_nodes cn
+         LEFT JOIN user_node_progress unp ON unp.node_id = cn.id AND unp.user_id = ?
+         WHERE cn.course_id = ? AND cn.unit_index < ?
+           AND (unp.state IS NULL OR unp.state NOT IN ('passed','legendary'))`,
+      )
+      .get(userId, courseId, unitIndex) as { cnt: number }
+  ).cnt;
+
+  return {
+    courseId,
+    unitIndex,
+    unlockedNodeId: firstNode.id,
+    pendingPrerequisitesCount,
+  };
 }

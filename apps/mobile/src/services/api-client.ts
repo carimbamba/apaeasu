@@ -7,12 +7,17 @@ import type {
   CourseSummary,
   CreateSessionRequest,
   CreateSessionResponse,
+  DailyArchiveTodayResponse,
+  DossierEvaluationResult,
+  DossierSubmissionRequest,
   ExperimentRecord,
   FamilyInviteRequest,
   FamilyInviteResponse,
   GlossaryResponse,
   HealthResponse,
   HeartsState,
+  JandaiaVoiceMode,
+  JumpUnitResponse,
   LeaderboardCurrentResponse,
   LeagueReactionCode,
   LoginAuthRequest,
@@ -27,6 +32,8 @@ import type {
   QuestsResponse,
   RegisterAuthRequest,
   RemoveHeartRequest,
+  ResearchDossier,
+  ResearchOverviewResponse,
   ShopItemsResponse,
   SocialFeedResponse,
   SocialFollowRequest,
@@ -36,6 +43,7 @@ import type {
   SyncBatchResponse,
   TelemetryBatchRequest,
   TrialAuthRequest,
+  UserDataExportResponse,
   UserHydrationResponse,
   UserMistakeRecord,
   UserProfile,
@@ -586,6 +594,100 @@ export const apiClient = {
     if (params?.unit !== undefined) search.set('unit', String(params.unit));
     const qs = search.toString();
     return requestJson<GlossaryResponse>(`/api/v1/glossary${qs ? `?${qs}` : ''}`, {
+      simulatedOffline,
+    });
+  },
+
+  jumpToUnit(
+    token: string,
+    courseId: string,
+    unitIndex: number,
+    simulatedOffline = false,
+  ): Promise<JumpUnitResponse> {
+    return requestJson<JumpUnitResponse>(
+      `/api/v1/courses/${encodeURIComponent(courseId)}/jump-unit`,
+      { method: 'POST', token, body: { unitIndex }, simulatedOffline },
+    );
+  },
+
+  exportUserData(token: string, simulatedOffline = false): Promise<UserDataExportResponse> {
+    return requestJson<UserDataExportResponse>('/api/v1/users/me/export', {
+      token,
+      simulatedOffline,
+    });
+  },
+
+  deleteAccount(token: string, simulatedOffline = false): Promise<{ deleted: true }> {
+    return requestJson<{ deleted: true }>('/api/v1/users/me', {
+      method: 'DELETE',
+      token,
+      simulatedOffline,
+    });
+  },
+
+  getResearchOverview(token: string, simulatedOffline = false): Promise<ResearchOverviewResponse> {
+    return requestJson<ResearchOverviewResponse>('/api/v1/research/overview', {
+      token,
+      simulatedOffline,
+    });
+  },
+
+  completeResearchFoundation(
+    token: string,
+    moduleId: string,
+    selectedOptionId: string,
+    voiceMode: JandaiaVoiceMode,
+    simulatedOffline = false,
+  ): Promise<{ moduleId: string; correct: boolean; xpAwarded: number; feedback: string; completed: boolean }> {
+    return requestJson(`/api/v1/research/foundations/${encodeURIComponent(moduleId)}/complete`, {
+      method: 'POST',
+      token,
+      body: { selectedOptionId, voiceMode },
+      simulatedOffline,
+    });
+  },
+
+  getResearchDossier(
+    token: string,
+    dossierId: string,
+    simulatedOffline = false,
+  ): Promise<{ dossier: ResearchDossier; lastEvaluation: DossierEvaluationResult | null }> {
+    return requestJson(`/api/v1/research/dossiers/${encodeURIComponent(dossierId)}`, {
+      token,
+      simulatedOffline,
+    });
+  },
+
+  submitResearchDossier(
+    token: string,
+    dossierId: string,
+    body: DossierSubmissionRequest,
+    simulatedOffline = false,
+  ): Promise<{ submissionId: string; evaluation: DossierEvaluationResult; xpAwarded: number; smtAwarded: number }> {
+    return requestJson(`/api/v1/research/dossiers/${encodeURIComponent(dossierId)}/submit`, {
+      method: 'POST',
+      token,
+      body,
+      simulatedOffline,
+    });
+  },
+
+  getDailyArchive(token: string, simulatedOffline = false): Promise<DailyArchiveTodayResponse> {
+    return requestJson<DailyArchiveTodayResponse>('/api/v1/archive/today', {
+      token,
+      simulatedOffline,
+    });
+  },
+
+  answerDailyArchive(
+    token: string,
+    selectedOptionId: string,
+    simulatedOffline = false,
+  ): Promise<{ dateKey: string; cardId: string; correct: boolean; xpAwarded: number; explanation: string }> {
+    return requestJson('/api/v1/archive/today/answer', {
+      method: 'POST',
+      token,
+      body: { selectedOptionId },
       simulatedOffline,
     });
   },

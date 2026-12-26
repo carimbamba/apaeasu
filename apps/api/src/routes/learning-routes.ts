@@ -1,4 +1,5 @@
 import type {
+  ChallengeSubmission,
   CompleteSessionRequest,
   CreateSessionRequest,
   RemoveHeartRequest,
@@ -7,11 +8,12 @@ import { requireBearer } from '../services/auth-service.ts';
 import { queryGlossary } from '../services/config-telemetry-service.ts';
 import { removeUserHeart } from '../services/economy-service.ts';
 import { executeIdempotent } from '../services/errors.ts';
-import { getCoursePath, listCourses } from '../services/path-service.ts';
+import { getCoursePath, jumpToUnit, listCourses } from '../services/path-service.ts';
 import {
   completeSession,
   createSession,
   getUserMistakes,
+  gradeSessionItem,
   resolveUserMistakes,
 } from '../services/session-service.ts';
 import { sendJson, type RouteContext } from './route-utils.ts';
@@ -39,11 +41,34 @@ export function handleLearningRoutes(ctx: RouteContext): boolean {
     return true;
   }
 
+  // Salto voluntário: POST /api/v1/courses/:courseId/jump-unit
+  const jumpMatch = /^\/api\/v1\/courses\/([^/]+)\/jump-unit$/.exec(path);
+  if (method === 'POST' && jumpMatch) {
+    const auth = requireBearer(db, req.headers.authorization, nowMs);
+    const courseId = decodeURIComponent(jumpMatch[1]!);
+    const unitIndex = Math.trunc(Number(body.unitIndex));
+    const result = jumpToUnit(db, auth.userId, courseId, unitIndex);
+    sendJson(res, 200, result);
+    return true;
+  }
+
   // 12. POST /api/v1/sessions
   if (method === 'POST' && path === '/api/v1/sessions') {
     const auth = requireBearer(db, req.headers.authorization, nowMs);
     const result = createSession(db, auth.userId, body as unknown as CreateSessionRequest, nowMs);
     sendJson(res, 201, result);
+    return true;
+  }
+
+  // Correção server-side individual: POST /api/v1/sessions/:id/grade-item
+  const gradeItemMatch = /^\/api\/v1\/sessions\/([^/]+)\/grade-item$/.exec(path);
+  if (method === 'POST' && gradeItemMatch) {
+    const auth = requireBearer(db, req.headers.authorization, nowMs);
+    const sessionId = decodeURIComponent(gradeItemMatch[1]!);
+    const challengeId = String(body.challengeId ?? '');
+    const submission = body.submission as unknown as ChallengeSubmission;
+    const result = gradeSessionItem(db, auth.userId, sessionId, challengeId, submission);
+    sendJson(res, 200, result);
     return true;
   }
 

@@ -6,6 +6,8 @@ import type {
 } from '@ape-acu/shared';
 import {
   createTrialUser,
+  deleteUserAccount,
+  exportUserData,
   loginUser,
   logoutSession,
   patchUserProfile,
@@ -59,6 +61,22 @@ export function handleAuthRoutes(ctx: RouteContext): boolean {
   if (method === 'PATCH' && path === '/api/v1/users/me') {
     const auth = requireBearer(db, req.headers.authorization, nowMs);
     const result = patchUserProfile(db, auth.userId, body as unknown as PatchUserRequest, nowMs);
+    sendJson(res, 200, result);
+    return true;
+  }
+
+  // LGPD: GET /api/v1/users/me/export
+  if (method === 'GET' && path === '/api/v1/users/me/export') {
+    const auth = requireBearer(db, req.headers.authorization, nowMs);
+    const result = exportUserData(db, auth.userId, nowMs);
+    sendJson(res, 200, result);
+    return true;
+  }
+
+  // LGPD: DELETE /api/v1/users/me
+  if (method === 'DELETE' && path === '/api/v1/users/me') {
+    const auth = requireBearer(db, req.headers.authorization, nowMs);
+    const result = deleteUserAccount(db, auth.userId);
     sendJson(res, 200, result);
     return true;
   }

@@ -4,9 +4,11 @@ import { handleAuthRoutes } from './routes/auth-routes.ts';
 import { handleEconomyRoutes } from './routes/economy-routes.ts';
 import { handleEngagementRoutes } from './routes/engagement-routes.ts';
 import { handleLearningRoutes } from './routes/learning-routes.ts';
+import { handleResearchRoutes } from './routes/research-routes.ts';
 import { getCorsHeaders, sendJson, type RouteContext } from './routes/route-utils.ts';
 import { handleSystemRoutes } from './routes/system-routes.ts';
 import { HttpError } from './services/errors.ts';
+import { createRateLimiter, type RateLimitGroup } from './services/rate-limit.ts';
 import { hasStaticWebBuild, tryServeStaticWeb } from './static-web.ts';
 
 async function parseJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
@@ -27,10 +29,15 @@ async function parseJsonBody(req: IncomingMessage): Promise<Record<string, unkno
 export function createRequestHandler(
   db: DatabaseSync,
   nowProvider: () => number = () => Date.now(),
-  options?: { staticDir?: string | false },
+  options?: {
+    staticDir?: string | false;
+    rateLimits?: Partial<Record<RateLimitGroup, { max: number; windowMs: number }>>;
+    disableRateLimit?: boolean;
+  },
 ) {
   const staticDir =
     options?.staticDir && hasStaticWebBuild(options.staticDir) ? options.staticDir : undefined;
+  const checkRateLimit = createRateLimiter(options?.rateLimits);
 
   return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     const method = (req.method ?? 'GET').toUpperCase();
@@ -44,6 +51,25 @@ export function createRequestHandler(
     try {
       const url = new URL(req.url ?? '/', 'http://localhost');
       const path = url.pathname;
+      const nowMs = nowProvider();
+
+      if (!options?.disableRateLimit) {
+        const rl = checkRateLimit(req, method, path, nowMs);
+        if (!rl.allowed) {
+          res.setHeader('Retry-After', String(rl.retryAfterSeconds));
+          sendJson(
+            res,
+            429,
+            {
+              error: 'RATE_LIMITED',
+              message: `Muitas requisições. Tente novamente em ${rl.retryAfterSeconds}s.`,
+            },
+            req,
+          );
+          return;
+        }
+      }
+
       const body =
         method === 'POST' || method === 'PUT' || method === 'PATCH'
           ? await parseJsonBody(req)
@@ -61,13 +87,14 @@ export function createRequestHandler(
         path,
         body,
         idempotencyKey,
-        nowMs: nowProvider(),
+        nowMs,
       };
 
       const handled =
         handleSystemRoutes(ctx) ||
         handleAuthRoutes(ctx) ||
         handleLearningRoutes(ctx) ||
+        handleResearchRoutes(ctx) ||
         handleEconomyRoutes(ctx) ||
         handleEngagementRoutes(ctx);
 
