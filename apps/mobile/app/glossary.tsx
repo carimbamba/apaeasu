@@ -51,7 +51,7 @@ export default function GlossaryScreen() {
   return (
     <ScreenShell
       title="Dossiê de Fontes e Glossário"
-      subtitle="Curadoria historiográfica CL-001..CL-030, fontes primárias PS-01..PS-09 e datas dd/mm/aaaa."
+      subtitle="Curadoria historiográfica CL-001..CL-045, fontes primárias PS-01..PS-12 e datas dd/mm/aaaa."
       showBack
     >
       <TextInput
@@ -67,7 +67,7 @@ export default function GlossaryScreen() {
       />
 
       <View style={styles.filterRow}>
-        {[undefined, 1, 2, 3].map((u) => {
+        {[undefined, 1, 2, 3, 4].map((u) => {
           const active = unitFilter === u;
           const label = u === undefined ? 'Todas as Unidades' : `Unidade ${u}`;
           return (

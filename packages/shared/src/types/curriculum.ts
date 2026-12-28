@@ -12,7 +12,7 @@ export type AxisId =
   | 'HISTORIA_AMERICA_AFRICA'
   | 'HISTORIA_REGIONAL';
 
-export type SectionCode = 'INTRO' | 'EXPLORER' | 'CONSOLIDATION' | 'DAILY_REFRESH';
+export type SectionCode = 'INTRO' | 'EXPLORER' | 'CONSOLIDATION' | 'CONTEMPORARY' | 'DAILY_REFRESH';
 
 export type NodeType =
   | 'skill'
@@ -34,7 +34,7 @@ export interface BnccSkill {
 
 export interface ClaimRef {
   id: string;
-  unitIndex: 1 | 2 | 3;
+  unitIndex: 1 | 2 | 3 | 4;
   statement: string;
   bnccCodes: string[];
   sourceIds: string[];
@@ -47,7 +47,7 @@ export interface ClaimRef {
 
 export interface PrimarySourceRef {
   id: string;
-  unitIndex: 1 | 2 | 3;
+  unitIndex: 1 | 2 | 3 | 4;
   title: string;
   sourceCode: string;
   citation: string;

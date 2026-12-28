@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import zlib from 'node:zlib';
+import { CEARA_PILOT_COURSE } from '@ape-acu/shared';
 import { openDatabase } from '../../apps/api/src/db/client.ts';
 import { seedDatabase } from '../../apps/api/src/db/seed.ts';
 import { safeJsonLd } from '../../apps/api/src/routes/seo-public-routes.ts';
@@ -160,18 +161,20 @@ describe('SEO Técnico, SSR Programático, Canonical, Open Graph & Compressão (
     }
   });
 
-  it('SEO-05: 301-redirects /glossario-publico to /glossario, publishes 34 sitemap URLs with lastmod, renders term/source pages and /privacidade', async () => {
+  it('SEO-05: 301-redirects /glossario-publico to /glossario, publishes dynamic sitemap URLs with lastmod, renders term/source pages and /privacidade', async () => {
     const legacy = await httpGetRaw(`${baseUrl}/glossario-publico`);
     assert.equal(legacy.status, 301);
     assert.match(String(legacy.headers.location), /\/glossario$/);
 
+    const expectedSitemapCount =
+      5 + CEARA_PILOT_COURSE.glossaryTerms.length + CEARA_PILOT_COURSE.primarySources.length;
     const sitemap = await fetch(`${baseUrl}/sitemap.xml`);
     assert.equal(sitemap.status, 200);
     const xml = await sitemap.text();
     const locs = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]!);
     const lastmods = Array.from(xml.matchAll(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g));
-    assert.equal(locs.length, 34);
-    assert.equal(lastmods.length, 34);
+    assert.equal(locs.length, expectedSitemapCount);
+    assert.equal(lastmods.length, expectedSitemapCount);
     assert.ok(locs.some((u) => u.endsWith('/glossario')));
     assert.ok(locs.some((u) => u.endsWith('/privacidade')));
     assert.ok(!locs.some((u) => u.endsWith('/glossario-publico')));

@@ -2,14 +2,14 @@
   "course": {
     "id": "ceara-em-piloto",
     "title": "História do Ceará: Povos, Secas, Abolição e Memória",
-    "subtitle": "Trilha Piloto (séc. XVI–XXI) — Ensino Médio com ponte para EF II (6º–9º ano)",
+    "subtitle": "Trilha em 4 Unidades (Pré-história ao séc. XXI) — alinhada à divisão de História do Ceará (Airton de Farias, 7ª ed., 2018)",
     "stageId": "EM_1_3",
     "axisId": "HISTORIA_REGIONAL",
     "isPilot": true,
     "metadata": {
       "locale": "pt-BR",
-      "version": "1.0.0",
-      "scopeDescription": "Curso piloto autoral de História do Ceará em 3 unidades, ancorado em CL-001..CL-030, PS-01..PS-09 e 37 habilidades BNCC.",
+      "version": "2.0.0",
+      "scopeDescription": "Curso autoral de História do Ceará estruturado em 4 Unidades e 38 nós sequenciais (alinhado à divisão historiográfica de Airton de Farias, 7ª ed., 2018), ancorado em CL-001..CL-045, PS-01..PS-12 e 37 habilidades da BNCC.",
       "institutionsCredit": [
         "Instituto do Ceará (Histórico, Geográfico e Antropológico)",
         "Arquivo Público do Estado do Ceará (APEC)",
@@ -33,8 +33,8 @@
     {
       "code": "INTRO",
       "order": 1,
-      "title": "Seção 1 — Raízes Indígenas e o Ceará Colonial",
-      "description": "Territorialidades originárias, disputas atlânticas, Guerra dos Bárbaros, charqueadas e etnogênese.",
+      "title": "Povos Originários e Colônia (Pré-história a 1817)",
+      "description": "Vestígios pré-coloniais, disputas atlânticas, economia colonial, indígenas, Igreja e emancipação de 1799.",
       "unitIndexes": [
         1
       ]
@@ -42,8 +42,8 @@
     {
       "code": "EXPLORER",
       "order": 2,
-      "title": "Seção 2 — Império, Secas e Abolicionismo",
-      "description": "Confederação do Equador (1824), Grande Seca (1877–1879), abolicionismo (1880–1884) e crítica ao mito da Terra da Luz.",
+      "title": "Império: Conflitos, Secas e Abolição (1822–1889)",
+      "description": "Independência, Confederação do Equador, Pinto Madeira, Romantismo, Grande Seca e abolicionismo.",
       "unitIndexes": [
         2
       ]
@@ -51,10 +51,19 @@
     {
       "code": "CONSOLIDATION",
       "order": 3,
-      "title": "Seção 3 — República, Confinamentos, Caldeirão e Patrimônio",
-      "description": "Coronelismo e Sedição de Juazeiro, Campos de Concentração (1915/1932), Caldeirão (1926–1937) e divulgação científica.",
+      "title": "Primeira República e Era Vargas (1889–1945)",
+      "description": "Oligarquia Acciolyna, Juazeiro, secas e campos de concentração, movimento operário, LCT, Caldeirão e 1945.",
       "unitIndexes": [
         3
+      ]
+    },
+    {
+      "code": "CONTEMPORARY",
+      "order": 4,
+      "title": "Ceará Contemporâneo: Metropolização, Ditadura e Cultura (1945–séc. XXI)",
+      "description": "Metropolização de Fortaleza, Ditadura Civil-Militar, Ciclo dos Coronéis, Cambeba, patrimônio e cultura.",
+      "unitIndexes": [
+        4
       ]
     }
   ],
@@ -593,7 +602,7 @@
     },
     {
       "id": "CL-028",
-      "unitIndex": 3,
+      "unitIndex": 4,
       "statement": "Instituições públicas como IPHAN, Secult-CE, Museu do Ceará, CDMAC/MCC e MIS-CE atuam na salvaguarda do patrimônio material, imaterial e audiovisual e na democratização da memória social cearense.",
       "bnccCodes": [
         "EM13CHS104",
@@ -612,7 +621,7 @@
     },
     {
       "id": "CL-029",
-      "unitIndex": 3,
+      "unitIndex": 4,
       "statement": "O Geopark Araripe (URCA, UNESCO desde 2006) e o Museu de Paleontologia Plácido Cidade Nuvens (Santana do Cariri) articulam pesquisa, patrimônio e divulgação científica, incluindo a luta pela repatriação fóssil (ex.: Ubirajara jubatus).",
       "bnccCodes": [
         "EM13CHS106",
@@ -631,7 +640,7 @@
     },
     {
       "id": "CL-030",
-      "unitIndex": 3,
+      "unitIndex": 4,
       "statement": "Avaliação das permanências históricas das secas e desigualdades no Ceará contemporâneo, distinguindo clima semiárido natural da vulnerabilidade social ('indústria da seca' vs. convivência com o semiárido).",
       "bnccCodes": [
         "EM13CHS606",
@@ -647,6 +656,307 @@
       "abstractOnly": false,
       "singleSource": false,
       "flags": []
+    },
+    {
+      "id": "CL-031",
+      "unitIndex": 1,
+      "statement": "Na União Ibérica (1580–1640), expedições como a de Pero Coelho (1603), dos jesuítas (1607) e de Martim Soares Moreno cumpriram função logístico-defensiva, originando disputas memoriais entre \"morenistas\" e \"beckistas\" (Raimundo Girão × Ismael Pordeus).",
+      "bnccCodes": [
+        "EF07HI10",
+        "EM13CHS101"
+      ],
+      "sourceIds": [
+        "SRC-02",
+        "SRC-22"
+      ],
+      "controversySummary": "Crítica ao \"mito de origem\" único de Fortaleza (1603/1612 na Barra do Ceará × 1649–1654–1726 no riacho Pajeú).",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-032",
+      "unitIndex": 1,
+      "statement": "A economia colonial cearense articulou pecuária extensiva nas ribeiras, charqueadas e expansão algodoeira no final do século XVIII (estimulada pela Revolução Industrial e Independência dos EUA), com peso expressivo do trabalho livre e da agricultura de subsistência.",
+      "bnccCodes": [
+        "EF07HI12",
+        "EM13CHS201"
+      ],
+      "sourceIds": [
+        "SRC-06"
+      ],
+      "controversySummary": "Reconhecimento da presença escravizada e indígena sem reduzir a economia colonial à plantation açucareira clássica.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-033",
+      "unitIndex": 1,
+      "statement": "A atuação da Igreja colonial no Ceará incluiu a catequese jesuítica (Relação do Maranhão, de Luiz Figueira), a Missão da Ibiapaba e os escritos do Padre Antônio Vieira, que chegou a caracterizar a serra como \"Genebra dos sertões\" diante de tensões doutrinárias.",
+      "bnccCodes": [
+        "EF07HI09",
+        "EM13CHS102"
+      ],
+      "sourceIds": [
+        "PS-10"
+      ],
+      "controversySummary": "Tensão entre projeto catequético, controle inquisitorial e autonomia indígena nas aldeias missionárias.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-034",
+      "unitIndex": 1,
+      "statement": "Após 143 anos de subordinação à Capitania de Pernambuco (1656–1799), a Carta Régia de 17/01/1799 emancipou administrativamente o Ceará; em 1817, reflexos da Revolução Pernambucana repercutiram em movimentos políticos locais (como no Crato).",
+      "bnccCodes": [
+        "EF08HI15",
+        "EM13CHS204"
+      ],
+      "sourceIds": [
+        "PS-11"
+      ],
+      "controversySummary": "A emancipação de 1799 respondeu tanto a interesses fiscais/algodoeiros quanto ao rearranjo imperial português.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-035",
+      "unitIndex": 2,
+      "statement": "Na Independência do Brasil (1822–1823), contingentes sertanejos do Ceará liderados por Pereira Filgueiras e pela família Alencar marcharam contra tropas portuguesas fiéis às Cortes de Lisboa no Piauí e no Maranhão.",
+      "bnccCodes": [
+        "EF08HI16",
+        "EM13CHS204"
+      ],
+      "sourceIds": [
+        "SRC-07"
+      ],
+      "controversySummary": "Disputas locais entre câmaras, elites agrárias e projetos liberais/republicanos durante a consolidação do Império.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-036",
+      "unitIndex": 2,
+      "statement": "A Sedição de Pinto Madeira (1831–1832), no Cariri, e a instabilidade do Ceará Regencial expressaram confrontos armados entre facções restauradoras/absolutistas e liberais/moderados no pós-abdicação de D. Pedro I.",
+      "bnccCodes": [
+        "EF08HI16",
+        "EM13CHS603"
+      ],
+      "sourceIds": [
+        "SRC-07"
+      ],
+      "controversySummary": "Historiografia debate o peso da fidelidade monárquica frente a rivalidades familiares e agrárias no Cariri.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-037",
+      "unitIndex": 2,
+      "statement": "No Segundo Reinado, cronistas e historiadores positivistas/pioneiros (Tristão de Alencar Araripe, Thomaz Pompeu, João Brígido e Pedro Theberge) e o indianismo romântico de Iracema (1865), de José de Alencar, moldaram narrativas fundadoras da identidade cearense.",
+      "bnccCodes": [
+        "EF08HI19",
+        "EM13CHS104"
+      ],
+      "sourceIds": [
+        "SRC-12"
+      ],
+      "controversySummary": "Idealização literária e heroificação das elites frequentemente obscureceram sujeitos negros, populares e indígenas contemporâneos.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-038",
+      "unitIndex": 2,
+      "statement": "Na segunda metade do século XIX, o surto algodoeiro da Guerra Civil Americana, a expansão ferroviária/portuária, a participação cearense na Guerra do Paraguai e a centralização fiscal consolidaram a hegemonia política e comercial de Fortaleza sobre o interior.",
+      "bnccCodes": [
+        "EF08HI20",
+        "EM13CHS201"
+      ],
+      "sourceIds": [
+        "SRC-08"
+      ],
+      "controversySummary": "O crescimento urbano de Fortaleza acentuou desigualdades regionais frente a antigos polos coloniais como Icó e Aracati.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-039",
+      "unitIndex": 3,
+      "statement": "Durante a Primeira República, a Oligarquia Acciolyna (1896–1912) estruturou-se em torno do controle eleitoral, do nepotismo político e da articulação com coronéis do interior, até ser deposta no movimento de salvação de 1912.",
+      "bnccCodes": [
+        "EF09HI01",
+        "EM13CHS603"
+      ],
+      "sourceIds": [
+        "SRC-15"
+      ],
+      "controversySummary": "A queda de Nogueira Accioly não eliminou práticas oligárquicas, rearranjadas no Pacto dos Coronéis.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-040",
+      "unitIndex": 3,
+      "statement": "Entre o final da Primeira República e os anos 1930, coexistiram no Ceará o movimento operário urbano (greves e associações de trabalhadores) e a Legião Cearense do Trabalho (1931), organização de cunho corporativista e autoritário liderada por Severino Sombra.",
+      "bnccCodes": [
+        "EF09HI06",
+        "EM13CHS401"
+      ],
+      "sourceIds": [
+        "SRC-17"
+      ],
+      "controversySummary": "Disputa entre sindicalismo autônomo/de esquerda e projetos conservadores de enquadramento dos trabalhadores na Era Vargas.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-041",
+      "unitIndex": 3,
+      "statement": "A redemocratização de 1945 no Ceará acompanhou o fim do Estado Novo, promovendo a reorganização partidária local (PSD, UDN, PTB e PCB) em disputa pelos rumos urbanos e agrários do estado.",
+      "bnccCodes": [
+        "EF09HI06",
+        "EM13CHS603"
+      ],
+      "sourceIds": [
+        "SRC-21"
+      ],
+      "controversySummary": "A reabertura eleitoral conviveu com permanências de lideranças tradicionais no interior cearense.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-042",
+      "unitIndex": 4,
+      "statement": "Na República Liberal Democrática (1945–1964), o Ceará viveu intensa migração campo-cidade, metropolização de Fortaleza e institucionalização do ensino superior e da pesquisa histórica, com a criação da UFC (1955) e cursos de História (FAFICE/UECE).",
+      "bnccCodes": [
+        "EF09HI23",
+        "EM13CHS201"
+      ],
+      "sourceIds": [
+        "SRC-21"
+      ],
+      "controversySummary": "A modernização universitária e urbana contrastava com graves déficits habitacionais e hídricos nas periferias e no semiárido.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-043",
+      "unitIndex": 4,
+      "statement": "Durante a Ditadura Civil-Militar (1964–1985), o Ceará vivenciou repressão política, cassações, transformações econômicas e resistências sociais, incluindo a rearticulação do movimento indigenista nos anos 1980 com apoio de setores como Dom Aloísio Lorscheider.",
+      "bnccCodes": [
+        "EF09HI26",
+        "EM13CHS503"
+      ],
+      "sourceIds": [
+        "PS-12"
+      ],
+      "controversySummary": "Confronto entre memória oficial de modernização infraestrutural e registros de violações de direitos humanos e luta por terra.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-044",
+      "unitIndex": 4,
+      "statement": "A política cearense recente transitou do \"Ciclo dos Coronéis\" para o projeto tecnocrático-empresarial da Geração Cambeba (a partir de 1987) e, posteriormente, para o Pós-Cambeba (do ciclo de Cid Gomes às disputas entre Camilo Santana e Eunício Oliveira).",
+      "bnccCodes": [
+        "EF09HI36",
+        "EM13CHS603"
+      ],
+      "sourceIds": [
+        "SRC-21"
+      ],
+      "controversySummary": "Debate entre modernização fiscal/educacional e continuidade de coalizões políticas verticais no estado.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
+    },
+    {
+      "id": "CL-045",
+      "unitIndex": 4,
+      "statement": "A cultura e o cotidiano cearenses nos séculos XX e XXI articulam intelectualidade, humor popular/\"molecagem\", futebol como elemento identitário e iniciativas de patrimônio e divulgação científica no semiárido.",
+      "bnccCodes": [
+        "EF09HI23",
+        "EM13CHS104"
+      ],
+      "sourceIds": [
+        "SRC-21"
+      ],
+      "controversySummary": "Atenção crítica aos estereótipos midiáticos sobre o humor cearense frente à pluralidade cultural do estado.",
+      "strength": "SINGLE-SOURCE",
+      "abstractOnly": true,
+      "singleSource": true,
+      "flags": [
+        "SINGLE-SOURCE",
+        "ABSTRACT-ONLY"
+      ]
     }
   ],
   "primarySources": [
@@ -846,6 +1156,63 @@
         {
           "term": "A ordem dos penitentes",
           "modernMeaning": "Título de relatório policial produzido pelo Tenente José Góis de Campos Barros enquadrando grupos religiosos populares."
+        }
+      ]
+    },
+    {
+      "id": "PS-10",
+      "unitIndex": 1,
+      "title": "Relação do Maranhão e Escritos da Missão da Ibiapaba (Luiz Figueira e Pe. Antônio Vieira)",
+      "sourceCode": "PS-10",
+      "citation": "FIGUEIRA, Luiz (1607–1609) e VIEIRA, Antônio (séc. XVII). Síntese editorial da documentação jesuítica sobre a Serra da Ibiapaba.",
+      "dateRangeBr": "1607 – 1660",
+      "supportType": "Correspondência e crônica missionária jesuítica (ABSTRACT-ONLY)",
+      "excerpt": "[DOCUMENTO EM MODO ABSTRACT-ONLY: síntese didática da atuação missionária de Luiz Figueira na Ibiapaba e do modo como Pe. Antônio Vieira descreveu a região como \"Genebra dos sertões\" diante de conflitos entre colonização, aldeamentos e resistência indígena.]",
+      "abstractOnly": true,
+      "singleSource": true,
+      "readingFocus": "Identificar o papel das missões na disputa territorial e na tentativa de controle cultural e trabalhista dos povos originários.",
+      "historicalGlossary": [
+        {
+          "term": "Genebra dos sertões",
+          "modernMeaning": "Expressão usada por Vieira em alusão a reduto de heterodoxia e resistência fora do controle colonial e eclesiástico."
+        }
+      ]
+    },
+    {
+      "id": "PS-11",
+      "unitIndex": 1,
+      "title": "Carta Régia de Emancipação da Capitania do Ceará (17/01/1799)",
+      "sourceCode": "PS-11",
+      "citation": "PORTUGAL. Carta Régia de 17 de janeiro de 1799 (síntese institucional da autonomia administrativa frente a Pernambuco).",
+      "dateRangeBr": "17/01/1799",
+      "supportType": "Ato régio / documentação oficial colonial (ABSTRACT-ONLY)",
+      "excerpt": "[DOCUMENTO EM MODO ABSTRACT-ONLY: após 143 anos de subordinação a Pernambuco (1656–1799), a Coroa portuguesa determinou a separação administrativa do Ceará em 17/01/1799, nomeando Bernardo Manuel de Vasconcelos como governador para gerir rendas e comércio algodoeiro.]",
+      "abstractOnly": true,
+      "singleSource": true,
+      "readingFocus": "Relacionar a autonomia administrativa de 1799 à expansão econômica do algodão e da pecuária no fim do século XVIII.",
+      "historicalGlossary": [
+        {
+          "term": "Capitania subalterna",
+          "modernMeaning": "Unidade administrativa subordinada a uma capitania geral (no caso cearense, Pernambuco entre 1656 e 1799)."
+        }
+      ]
+    },
+    {
+      "id": "PS-12",
+      "unitIndex": 4,
+      "title": "Registros de Memória da Ditadura Civil-Militar e Rearticulação Indigenista no Ceará (1964–1985)",
+      "sourceCode": "PS-12",
+      "citation": "Síntese editorial baseada em pesquisas sobre o regime militar no Ceará e apoio pastoral (Dom Aloísio Lorscheider) aos povos indígenas nos anos 1980.",
+      "dateRangeBr": "1964 – 1985",
+      "supportType": "Relatórios de memória e documentação eclesial/social (ABSTRACT-ONLY)",
+      "excerpt": "[DOCUMENTO EM MODO ABSTRACT-ONLY: documentação didática sobre o contraste entre a propaganda desenvolvimentista do regime militar e os registros de censura, cassações, lutas sindicais e retomada pública das identidades indígenas no Ceará dos anos 1980.]",
+      "abstractOnly": true,
+      "singleSource": true,
+      "readingFocus": "Confrontar discursos estatais de modernização com demandas por direitos humanos, redemocratização e demarcação de terras.",
+      "historicalGlossary": [
+        {
+          "term": "Etnogênese",
+          "modernMeaning": "Processo histórico e político de reafirmação pública e reorganização de identidades e territórios indígenas."
         }
       ]
     }
@@ -1051,6 +1418,51 @@
       "claim_ids": [
         "CL-030"
       ]
+    },
+    {
+      "termo": "Emancipação do Ceará",
+      "grafia_oficial": "Emancipação do Ceará (1799)",
+      "periodo": "17/01/1799",
+      "definicao_concisa": "Separação administrativa da Capitania do Ceará em relação a Pernambuco por Carta Régia de 17/01/1799, após 143 anos de subordinação.",
+      "claim_ids": [
+        "CL-034"
+      ]
+    },
+    {
+      "termo": "Sedição de Pinto Madeira",
+      "grafia_oficial": "Sedição de Pinto Madeira",
+      "periodo": "1831–1832",
+      "definicao_concisa": "Conflito armado no Cariri cearense durante a Regência, opondo forças lideradas por Joaquim Pinto Madeira a grupos liberais e governistas.",
+      "claim_ids": [
+        "CL-036"
+      ]
+    },
+    {
+      "termo": "Oligarquia Acciolyna",
+      "grafia_oficial": "Oligarquia Acciolyna",
+      "periodo": "1896–1912",
+      "definicao_concisa": "Domínio político estadual de Antônio Pinto Nogueira Accioly na Primeira República, sustentado por redes de parentesco, clientelismo e pactos locais.",
+      "claim_ids": [
+        "CL-039"
+      ]
+    },
+    {
+      "termo": "Legião Cearense do Trabalho",
+      "grafia_oficial": "Legião Cearense do Trabalho",
+      "periodo": "1931",
+      "definicao_concisa": "Movimento operário corporativista e autoritário criado no Ceará por Severino Sombra no início dos anos 1930, distinto do sindicalismo autônomo.",
+      "claim_ids": [
+        "CL-040"
+      ]
+    },
+    {
+      "termo": "Geração Cambeba",
+      "grafia_oficial": "Geração Cambeba",
+      "periodo": "1987",
+      "definicao_concisa": "Grupo político-empresarial liderado por Tasso Jereissati a partir de 1987, marcado por discurso de modernização administrativa e ajuste fiscal.",
+      "claim_ids": [
+        "CL-044"
+      ]
     }
   ],
   "keyDates": [
@@ -1247,6 +1659,55 @@
       "evento": "Reconhecimento do Geopark Araripe (URCA) pela Rede Global de Geoparques da UNESCO.",
       "claim_ids": [
         "CL-029"
+      ]
+    },
+    {
+      "data_br": "17/01/1799",
+      "evento": "Carta Régia de emancipação administrativa da Capitania do Ceará",
+      "claim_ids": [
+        "CL-034"
+      ]
+    },
+    {
+      "data_br": "1831–1832",
+      "evento": "Sedição de Pinto Madeira no Cariri durante a Regência",
+      "claim_ids": [
+        "CL-036"
+      ]
+    },
+    {
+      "data_br": "1896–1912",
+      "evento": "Oligarquia Acciolyna na Primeira República cearense",
+      "claim_ids": [
+        "CL-039"
+      ]
+    },
+    {
+      "data_br": "1931",
+      "evento": "Fundação da Legião Cearense do Trabalho no Ceará",
+      "claim_ids": [
+        "CL-040"
+      ]
+    },
+    {
+      "data_br": "1955",
+      "evento": "Instalação da Universidade Federal do Ceará (UFC)",
+      "claim_ids": [
+        "CL-042"
+      ]
+    },
+    {
+      "data_br": "1964–1985",
+      "evento": "Ditadura Civil-Militar no Ceará e resistências sociais",
+      "claim_ids": [
+        "CL-043"
+      ]
+    },
+    {
+      "data_br": "1987",
+      "evento": "Início do ciclo político da Geração Cambeba no Ceará",
+      "claim_ids": [
+        "CL-044"
       ]
     }
   ],
@@ -1722,17 +2183,17 @@
   ],
   "nodes": [
     {
-      "id": "u1-n1-povos-indigenas",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u1-n1-povos-indigenas",
       "sectionCode": "INTRO",
       "sectionOrder": 1,
       "unitIndex": 1,
-      "unitTitle": "Unidade 1 — Povos Indígenas, Ocupação Colonial e o 'Ceará Grande' (séc. XVI–XVIII)",
+      "unitTitle": "Povos Originários e Colônia (Pré-história a 1817)",
       "levelIndex": 1,
       "nodeType": "skill",
-      "title": "Povos Originários e Territorialidades",
-      "subtitle": "Tremembé, Potiguara, Tabajara, Kariri e a crítica ao rótulo 'Tapuia'",
-      "totalSessions": 2,
+      "title": "Cap. 0 – Povos Originários e Territorialidades",
+      "subtitle": "Vestígios pré-coloniais (milênios a.C.) e diversidade étnica antes do contato europeu",
       "bnccCodes": [
         "EM13CHS104",
         "EF06HI08"
@@ -1749,101 +2210,68 @@
         "BNCC",
         "ENEM",
         "UECE"
-      ]
+      ],
+      "icebergPortal": {
+        "dossierId": "dos-arqueologia-cariri",
+        "areaId": "arqueologia_patrimonio",
+        "label": "Portal: Patrimônio & Arqueologia",
+        "questionTeaser": "Como a cultura material do Araripe e vestígios pré-coloniais desafiam visões eurocêntricas?"
+      }
     },
     {
-      "id": "u1-n2-matias-beck",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u1-n2-matias-beck",
       "sectionCode": "INTRO",
       "sectionOrder": 1,
       "unitIndex": 1,
-      "unitTitle": "Unidade 1 — Povos Indígenas, Ocupação Colonial e o 'Ceará Grande' (séc. XVI–XVIII)",
+      "unitTitle": "Povos Originários e Colônia (Pré-história a 1817)",
       "levelIndex": 2,
       "nodeType": "primary_source_reading",
-      "title": "Diário de Matias Beck e Fortes (1649–1726)",
-      "subtitle": "Mucuripe, Pajeú, Forte Schoonenborch e Vila da Fortaleza (13/04/1726)",
-      "totalSessions": 2,
+      "title": "Cap. 1 – A Invasão e as Disputas Atlânticas (séc. XVII)",
+      "subtitle": "União Ibérica, Pero Coelho, Martim Soares Moreno, Matias Beck e debate Morenistas × Beckistas",
       "bnccCodes": [
         "EM13CHS101",
         "EF07HI10",
-        "EM13CHS204",
         "EF07HI11"
       ],
       "claimIds": [
         "CL-002",
-        "CL-003"
+        "CL-003",
+        "CL-031"
       ],
       "sourceIds": [
-        "SRC-02",
-        "SRC-22"
+        "PS-01"
       ],
       "jandaiaIntro": "Vamos abrir o Diário de 1649 (PS-01) e observar como a expedição neerlandesa dependeu de mediadores indígenas.",
       "examTags": [
         "BNCC",
         "UECE",
         "IFCE"
-      ],
-      "icebergPortal": {
-        "dossierId": "dos-arqueologia-cariri",
-        "areaId": "arqueologia_patrimonio",
-        "label": "Portal: Patrimônio & Arqueologia",
-        "questionTeaser": "Compare marcos coloniais com o Geopark Araripe e cultura material."
-      }
-    },
-    {
-      "id": "u1-n3-guerra-barbaros",
-      "courseId": "ceara-em-piloto",
-      "sectionCode": "INTRO",
-      "sectionOrder": 1,
-      "unitIndex": 1,
-      "unitTitle": "Unidade 1 — Povos Indígenas, Ocupação Colonial e o 'Ceará Grande' (séc. XVI–XVIII)",
-      "levelIndex": 3,
-      "nodeType": "historiography_debate",
-      "title": "Guerra dos Bárbaros (1650–1720)",
-      "subtitle": "Sesmarias, pecuária e o debate sobre a 'Confederação dos Cariris'",
-      "totalSessions": 2,
-      "bnccCodes": [
-        "EM13CHS203",
-        "EF07HI09",
-        "EM13CHS105"
-      ],
-      "claimIds": [
-        "CL-004",
-        "CL-005"
-      ],
-      "sourceIds": [
-        "SRC-03"
-      ],
-      "jandaiaIntro": "Cuidado com o anacronismo: por que 'Confederação dos Cariris' não descreve um Estado militar unificado?",
-      "examTags": [
-        "BNCC",
-        "ENEM",
-        "UECE"
       ]
     },
     {
-      "id": "u1-n4-charqueadas-escravidao",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u1-n4-charqueadas-escravidao",
       "sectionCode": "INTRO",
       "sectionOrder": 1,
       "unitIndex": 1,
-      "unitTitle": "Unidade 1 — Povos Indígenas, Ocupação Colonial e o 'Ceará Grande' (séc. XVI–XVIII)",
-      "levelIndex": 4,
+      "unitTitle": "Povos Originários e Colônia (Pré-história a 1817)",
+      "levelIndex": 3,
       "nodeType": "skill",
-      "title": "Charqueadas, Secas e Escravidão Colonial",
-      "subtitle": "Aracati, Sobral, Icó, crises de 1777–1778 / 1790–1793 e trabalho cativo",
-      "totalSessions": 2,
+      "title": "Cap. 2 – Economia Colonial: Pecuária, Charque e Algodão",
+      "subtitle": "Ribeiras, charqueadas, boom algodoeiro do fim do séc. XVIII e peso do trabalho livre",
       "bnccCodes": [
         "EM13CHS201",
-        "EF07HI13",
-        "EM13CHS304",
-        "EM13CHS401",
-        "EF07HI12"
+        "EF07HI12",
+        "EF07HI13"
       ],
       "claimIds": [
         "CL-006",
         "CL-007",
-        "CL-008"
+        "CL-008",
+        "CL-032"
       ],
       "sourceIds": [
         "SRC-06",
@@ -1859,17 +2287,114 @@
       ]
     },
     {
-      "id": "u1-n5-bau-colonial",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u1-n3-guerra-barbaros",
       "sectionCode": "INTRO",
       "sectionOrder": 1,
       "unitIndex": 1,
-      "unitTitle": "Unidade 1 — Povos Indígenas, Ocupação Colonial e o 'Ceará Grande' (séc. XVI–XVIII)",
+      "unitTitle": "Povos Originários e Colônia (Pré-história a 1817)",
+      "levelIndex": 4,
+      "nodeType": "historiography_debate",
+      "title": "Cap. 3 – Os Indígenas do Ceará e a Guerra dos Bárbaros",
+      "subtitle": "Alianças, resistência à pecuária, Relatório de 1863 e etnogênese contemporânea",
+      "bnccCodes": [
+        "EF07HI12",
+        "EM13CHS104",
+        "EM13CHS503",
+        "EF08HI27"
+      ],
+      "claimIds": [
+        "CL-004",
+        "CL-005",
+        "CL-009",
+        "CL-010"
+      ],
+      "sourceIds": [
+        "PS-02"
+      ],
+      "jandaiaIntro": "Cuidado com o anacronismo: por que 'Confederação dos Cariris' não descreve um Estado militar unificado?",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ],
+      "icebergPortal": {
+        "dossierId": "dos-indigena-etnogenese",
+        "areaId": "indigena_afro",
+        "label": "Portal: Lei de Terras, 1863 & Etnogênese",
+        "questionTeaser": "Como o Relatório de 1863 é confrontado pela rearticulação indígena nos anos 1980?"
+      }
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u1-n6-igreja-colonial",
+      "sectionCode": "INTRO",
+      "sectionOrder": 1,
+      "unitIndex": 1,
+      "unitTitle": "Povos Originários e Colônia (Pré-história a 1817)",
       "levelIndex": 5,
+      "nodeType": "primary_source_reading",
+      "title": "Cap. 4 – A Igreja Colonial: Missões e Inquisição",
+      "subtitle": "Catequese jesuítica (Luiz Figueira), Missão da Ibiapaba e Pe. Antônio Vieira",
+      "bnccCodes": [
+        "EF07HI09",
+        "EM13CHS102"
+      ],
+      "claimIds": [
+        "CL-033"
+      ],
+      "sourceIds": [
+        "PS-10"
+      ],
+      "examTags": [
+        "BNCC",
+        "UECE"
+      ],
+      "jandaiaIntro": "Vamos ler os registros jesuíticos sobre a Ibiapaba e entender a expressão \"Genebra dos sertões\"."
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u1-n6b-emancipacao-1817",
+      "sectionCode": "INTRO",
+      "sectionOrder": 1,
+      "unitIndex": 1,
+      "unitTitle": "Povos Originários e Colônia (Pré-história a 1817)",
+      "levelIndex": 6,
+      "nodeType": "historiography_debate",
+      "title": "Caps. 5, 6 e 7 – Subordinação, Emancipação (1799) e 1817",
+      "subtitle": "143 anos ligado a Pernambuco (1656–1799), Carta Régia de 1799 e Revolução de 1817",
+      "bnccCodes": [
+        "EF08HI15",
+        "EM13CHS204"
+      ],
+      "claimIds": [
+        "CL-034"
+      ],
+      "sourceIds": [
+        "PS-11"
+      ],
+      "examTags": [
+        "BNCC",
+        "UECE",
+        "IFCE"
+      ],
+      "jandaiaIntro": "Por que o Ceará ficou ligado a Pernambuco por 143 anos e o que mudou em 17/01/1799?"
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 1,
+      "id": "u1-n5-bau-colonial",
+      "sectionCode": "INTRO",
+      "sectionOrder": 1,
+      "unitIndex": 1,
+      "unitTitle": "Povos Originários e Colônia (Pré-história a 1817)",
+      "levelIndex": 7,
       "nodeType": "chest",
       "title": "Baú de Arquivo Colonial",
-      "subtitle": "Recompensa em Sementes (SMT) pela jornada na Unidade 1",
-      "totalSessions": 1,
+      "subtitle": "Recompensa em Sementes (SMT) pelos avanços da Unidade 1",
       "bnccCodes": [
         "EM13CHS104"
       ],
@@ -1885,56 +2410,17 @@
       ]
     },
     {
-      "id": "u1-n6-apagamento-etnogenese",
       "courseId": "ceara-em-piloto",
-      "sectionCode": "INTRO",
-      "sectionOrder": 1,
-      "unitIndex": 1,
-      "unitTitle": "Unidade 1 — Povos Indígenas, Ocupação Colonial e o 'Ceará Grande' (séc. XVI–XVIII)",
-      "levelIndex": 6,
-      "nodeType": "primary_source_reading",
-      "title": "Relatório de 1863 e Etnogênese",
-      "subtitle": "Do apagamento jurídico oficial às retomadas indígenas contemporâneas",
-      "totalSessions": 2,
-      "bnccCodes": [
-        "EM13CHS102",
-        "EF08HI21",
-        "EM13CHS601",
-        "EF09HI36"
-      ],
-      "claimIds": [
-        "CL-009",
-        "CL-010"
-      ],
-      "sourceIds": [
-        "SRC-04",
-        "SRC-05"
-      ],
-      "jandaiaIntro": "Atenção ao selo ABSTRACT-ONLY em PS-02: vamos analisar como o Relatório de 1863 tentou apagar identidades indígenas.",
-      "examTags": [
-        "BNCC",
-        "ENEM",
-        "UECE"
-      ],
-      "icebergPortal": {
-        "dossierId": "dos-indigena-etnogenese",
-        "areaId": "indigena_afro",
-        "label": "Portal: Relatório de 1863 & Etnogênese",
-        "questionTeaser": "Cruze o apagamento burocrático com a memória oral indígena."
-      }
-    },
-    {
-      "id": "u1-n7-revisao-u1",
-      "courseId": "ceara-em-piloto",
-      "sectionCode": "INTRO",
-      "sectionOrder": 1,
-      "unitIndex": 1,
-      "unitTitle": "Unidade 1 — Povos Indígenas, Ocupação Colonial e o 'Ceará Grande' (séc. XVI–XVIII)",
-      "levelIndex": 7,
-      "nodeType": "unit_review",
-      "title": "Revisão da Unidade 1",
-      "subtitle": "Síntese de fontes, cronologias e conceitos coloniais",
       "totalSessions": 1,
+      "id": "u1-n7-revisao-u1",
+      "sectionCode": "INTRO",
+      "sectionOrder": 1,
+      "unitIndex": 1,
+      "unitTitle": "Povos Originários e Colônia (Pré-história a 1817)",
+      "levelIndex": 8,
+      "nodeType": "unit_review",
+      "title": "Revisão da Unidade 1 (Capítulo-Dossiê)",
+      "subtitle": "Síntese de Povos Originários e Colônia (Pré-história a 1817)",
       "bnccCodes": [
         "EM13CHS101",
         "EM13CHS105",
@@ -1956,23 +2442,24 @@
       "fixedXpAward": 20,
       "examTags": [
         "BNCC",
+        "ENEM",
         "UECE",
         "IFCE"
       ],
       "isCapstoneDossier": true
     },
     {
-      "id": "u1-n8-teste-u1",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 1,
+      "id": "u1-n8-teste-u1",
       "sectionCode": "INTRO",
       "sectionOrder": 1,
       "unitIndex": 1,
-      "unitTitle": "Unidade 1 — Povos Indígenas, Ocupação Colonial e o 'Ceará Grande' (séc. XVI–XVIII)",
-      "levelIndex": 8,
+      "unitTitle": "Povos Originários e Colônia (Pré-história a 1817)",
+      "levelIndex": 9,
       "nodeType": "unit_test",
       "title": "Avaliação da Unidade 1",
-      "subtitle": "Salto ou validação integral da Unidade 1",
-      "totalSessions": 1,
+      "subtitle": "Teste de consolidação: Povos Originários e Colônia",
       "bnccCodes": [
         "EM13CHS101",
         "EM13CHS203",
@@ -2000,17 +2487,44 @@
       ]
     },
     {
-      "id": "u2-n1-confederacao-equador",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u2-n0-independencia-ceara",
       "sectionCode": "EXPLORER",
       "sectionOrder": 2,
       "unitIndex": 2,
-      "unitTitle": "Unidade 2 — Conflitos do Século XIX, Secas e Abolição no Ceará (1824–1884)",
+      "unitTitle": "Império: Conflitos, Secas e Abolição (1822–1889)",
       "levelIndex": 1,
-      "nodeType": "primary_source_reading",
-      "title": "Confederação do Equador (1824–1825)",
-      "subtitle": "Grande Conselho (26/08/1824), Bárbara de Alencar, Tristão Gonçalves e Padre Mororó",
+      "nodeType": "skill",
+      "title": "Cap. 8 – O Ceará na Independência do Brasil",
+      "subtitle": "Pereira Filgueiras, família Alencar e lutas sertanejas contra tropas portuguesas",
+      "bnccCodes": [
+        "EF08HI16",
+        "EM13CHS204"
+      ],
+      "claimIds": [
+        "CL-035"
+      ],
+      "sourceIds": [],
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ],
+      "jandaiaIntro": "A Independência também foi disputada no sertão! Vamos conhecer o papel de Pereira Filgueiras e dos Alencar."
+    },
+    {
+      "courseId": "ceara-em-piloto",
       "totalSessions": 2,
+      "id": "u2-n1-confederacao-equador",
+      "sectionCode": "EXPLORER",
+      "sectionOrder": 2,
+      "unitIndex": 2,
+      "unitTitle": "Império: Conflitos, Secas e Abolição (1822–1889)",
+      "levelIndex": 2,
+      "nodeType": "primary_source_reading",
+      "title": "Cap. 9 – A Confederação do Equador (1824–1825)",
+      "subtitle": "Movimento republicano e separatista no Ceará e a Ata de 1824",
       "bnccCodes": [
         "EM13CHS603",
         "EF08HI16",
@@ -2042,17 +2556,97 @@
       }
     },
     {
-      "id": "u2-n2-grande-seca-1877",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u2-n1b-pinto-madeira-regencia",
       "sectionCode": "EXPLORER",
       "sectionOrder": 2,
       "unitIndex": 2,
-      "unitTitle": "Unidade 2 — Conflitos do Século XIX, Secas e Abolição no Ceará (1824–1884)",
-      "levelIndex": 2,
-      "nodeType": "primary_source_reading",
-      "title": "Grande Seca de 1877–1879 e Rodolfo Teófilo",
-      "subtitle": "Retirantes, epidemia de varíola ('Dia dos Mil Mortos') e crítica à 'habitual incúria'",
+      "unitTitle": "Império: Conflitos, Secas e Abolição (1822–1889)",
+      "levelIndex": 3,
+      "nodeType": "skill",
+      "title": "Caps. 10 e 11 – Sedição de Pinto Madeira e Ceará Regencial",
+      "subtitle": "Conflitos armados no Cariri (1831–1832) e instabilidade política da Regência",
+      "bnccCodes": [
+        "EF08HI16",
+        "EM13CHS603"
+      ],
+      "claimIds": [
+        "CL-036"
+      ],
+      "sourceIds": [],
+      "examTags": [
+        "BNCC",
+        "UECE"
+      ],
+      "jandaiaIntro": "Após 1831, o Cariri tornou-se palco da Sedição de Pinto Madeira. Vamos analisar as disputas locais."
+    },
+    {
+      "courseId": "ceara-em-piloto",
       "totalSessions": 2,
+      "id": "u2-n1c-intelectualidade-romantismo",
+      "sectionCode": "EXPLORER",
+      "sectionOrder": 2,
+      "unitIndex": 2,
+      "unitTitle": "Império: Conflitos, Secas e Abolição (1822–1889)",
+      "levelIndex": 4,
+      "nodeType": "historiography_debate",
+      "title": "Cap. 12 – Política, Intelectualidade e Romantismo",
+      "subtitle": "Historiografia positivista pioneira e o indianismo de Iracema (1865)",
+      "bnccCodes": [
+        "EF08HI19",
+        "EM13CHS104"
+      ],
+      "claimIds": [
+        "CL-037"
+      ],
+      "sourceIds": [],
+      "examTags": [
+        "BNCC",
+        "UECE"
+      ],
+      "jandaiaIntro": "Como historiadores do século XIX e o romance Iracema ajudaram a construir uma imagem do Ceará?"
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u2-n1d-economia-hegemonia-fortaleza",
+      "sectionCode": "EXPLORER",
+      "sectionOrder": 2,
+      "unitIndex": 2,
+      "unitTitle": "Império: Conflitos, Secas e Abolição (1822–1889)",
+      "levelIndex": 5,
+      "nodeType": "skill",
+      "title": "Caps. 13 e 14 – Economia Imperial e Hegemonia de Fortaleza",
+      "subtitle": "Algodão, Guerra do Paraguai e centralização de Fortaleza sobre o interior",
+      "bnccCodes": [
+        "EF08HI20",
+        "EM13CHS201"
+      ],
+      "claimIds": [
+        "CL-038"
+      ],
+      "sourceIds": [],
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ],
+      "jandaiaIntro": "Por que Fortaleza superou polos coloniais como Icó e Aracati na segunda metade do século XIX?"
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u2-n2-grande-seca-1877",
+      "sectionCode": "EXPLORER",
+      "sectionOrder": 2,
+      "unitIndex": 2,
+      "unitTitle": "Império: Conflitos, Secas e Abolição (1822–1889)",
+      "levelIndex": 6,
+      "nodeType": "primary_source_reading",
+      "title": "Grande Seca (1877–1879)",
+      "subtitle": "Impacto social da seca e registros de época (Rodolfo Teófilo)",
       "bnccCodes": [
         "EM13CHS201",
         "EF08HI15",
@@ -2075,17 +2669,17 @@
       ]
     },
     {
-      "id": "u2-n3-libertadora-jangadeiros",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u2-n3-libertadora-jangadeiros",
       "sectionCode": "EXPLORER",
       "sectionOrder": 2,
       "unitIndex": 2,
-      "unitTitle": "Unidade 2 — Conflitos do Século XIX, Secas e Abolição no Ceará (1824–1884)",
-      "levelIndex": 3,
+      "unitTitle": "Império: Conflitos, Secas e Abolição (1822–1889)",
+      "levelIndex": 7,
       "nodeType": "primary_source_reading",
-      "title": "Abolicionismo Cearense (1880–1884)",
-      "subtitle": "Sala de Aço (30/01/1881), Dragão do Mar (30/08/1881), Acarape (01/01/1883) e 25/03/1884",
-      "totalSessions": 2,
+      "title": "Abolicionismo (1880–1884): Jangadeiros e o Porto",
+      "subtitle": "Sociedade Libertadora, bloqueio de 1881 e protagonismo popular",
       "bnccCodes": [
         "EM13CHS101",
         "EF08HI19",
@@ -2118,43 +2712,17 @@
       }
     },
     {
-      "id": "u2-n4-bau-abolicionismo",
       "courseId": "ceara-em-piloto",
-      "sectionCode": "EXPLORER",
-      "sectionOrder": 2,
-      "unitIndex": 2,
-      "unitTitle": "Unidade 2 — Conflitos do Século XIX, Secas e Abolição no Ceará (1824–1884)",
-      "levelIndex": 4,
-      "nodeType": "chest",
-      "title": "Baú da Data Magna",
-      "subtitle": "Recompensa em Sementes (SMT) pelas fontes do século XIX",
-      "totalSessions": 1,
-      "bnccCodes": [
-        "EM13CHS605"
-      ],
-      "claimIds": [
-        "CL-018"
-      ],
-      "sourceIds": [
-        "SRC-11"
-      ],
-      "chestSmtReward": 30,
-      "examTags": [
-        "BNCC"
-      ]
-    },
-    {
-      "id": "u2-n5-mito-terra-da-luz",
-      "courseId": "ceara-em-piloto",
-      "sectionCode": "EXPLORER",
-      "sectionOrder": 2,
-      "unitIndex": 2,
-      "unitTitle": "Unidade 2 — Conflitos do Século XIX, Secas e Abolição no Ceará (1824–1884)",
-      "levelIndex": 5,
-      "nodeType": "historiography_debate",
-      "title": "Controvérsia: O Mito da 'Terra da Luz'",
-      "subtitle": "Raimundo Girão vs. Pedro Alberto Silva e Eurípedes Funes, e os limites pós-1884",
       "totalSessions": 2,
+      "id": "u2-n5-mito-terra-da-luz",
+      "sectionCode": "EXPLORER",
+      "sectionOrder": 2,
+      "unitIndex": 2,
+      "unitTitle": "Império: Conflitos, Secas e Abolição (1822–1889)",
+      "levelIndex": 8,
+      "nodeType": "historiography_debate",
+      "title": "Controvérsia: O Mito da \"Terra da Luz\"",
+      "subtitle": "Monumento, memória pública e apagamento da escravidão no Ceará",
       "bnccCodes": [
         "EM13CHS102",
         "EF08HI27",
@@ -2174,7 +2742,8 @@
       "examTags": [
         "BNCC",
         "ENEM",
-        "UECE"
+        "UECE",
+        "IFCE"
       ],
       "icebergPortal": {
         "dossierId": "dos-cultural-terra-da-luz",
@@ -2184,17 +2753,43 @@
       }
     },
     {
-      "id": "u2-n6-revisao-u2",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 1,
+      "id": "u2-n4-bau-abolicionismo",
       "sectionCode": "EXPLORER",
       "sectionOrder": 2,
       "unitIndex": 2,
-      "unitTitle": "Unidade 2 — Conflitos do Século XIX, Secas e Abolição no Ceará (1824–1884)",
-      "levelIndex": 6,
-      "nodeType": "unit_review",
-      "title": "Revisão da Unidade 2",
-      "subtitle": "Século XIX cearense: república, secas e pós-abolição",
+      "unitTitle": "Império: Conflitos, Secas e Abolição (1822–1889)",
+      "levelIndex": 9,
+      "nodeType": "chest",
+      "title": "Baú da Data Magna",
+      "subtitle": "Recompensa em Sementes (SMT) pelos avanços da Unidade 2",
+      "bnccCodes": [
+        "EM13CHS605"
+      ],
+      "claimIds": [
+        "CL-018"
+      ],
+      "sourceIds": [
+        "SRC-11"
+      ],
+      "chestSmtReward": 30,
+      "examTags": [
+        "BNCC"
+      ]
+    },
+    {
+      "courseId": "ceara-em-piloto",
       "totalSessions": 1,
+      "id": "u2-n6-revisao-u2",
+      "sectionCode": "EXPLORER",
+      "sectionOrder": 2,
+      "unitIndex": 2,
+      "unitTitle": "Império: Conflitos, Secas e Abolição (1822–1889)",
+      "levelIndex": 10,
+      "nodeType": "unit_review",
+      "title": "Revisão da Unidade 2 (Capítulo-Dossiê)",
+      "subtitle": "Síntese de Império: Conflitos, Secas e Abolição (1822–1889)",
       "bnccCodes": [
         "EM13CHS102",
         "EM13CHS401",
@@ -2216,23 +2811,24 @@
       "fixedXpAward": 20,
       "examTags": [
         "BNCC",
+        "ENEM",
         "UECE",
         "IFCE"
       ],
       "isCapstoneDossier": true
     },
     {
-      "id": "u2-n7-teste-u2",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 1,
+      "id": "u2-n7-teste-u2",
       "sectionCode": "EXPLORER",
       "sectionOrder": 2,
       "unitIndex": 2,
-      "unitTitle": "Unidade 2 — Conflitos do Século XIX, Secas e Abolição no Ceará (1824–1884)",
-      "levelIndex": 7,
+      "unitTitle": "Império: Conflitos, Secas e Abolição (1822–1889)",
+      "levelIndex": 11,
       "nodeType": "unit_test",
       "title": "Avaliação da Unidade 2",
-      "subtitle": "Validação integral dos marcos de 1824 a 1884",
-      "totalSessions": 1,
+      "subtitle": "Teste de consolidação: Império, Secas e Abolição",
       "bnccCodes": [
         "EM13CHS101",
         "EM13CHS102",
@@ -2260,17 +2856,45 @@
       ]
     },
     {
-      "id": "u3-n1-pacto-sedicao-juazeiro",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u3-n0-oligarquia-acciolyna",
       "sectionCode": "CONSOLIDATION",
       "sectionOrder": 3,
       "unitIndex": 3,
-      "unitTitle": "Unidade 3 — República, Movimentos Sociais, Memória e Divulgação Científica (séc. XX–XXI)",
+      "unitTitle": "Primeira República e Era Vargas (1889–1945)",
       "levelIndex": 1,
       "nodeType": "primary_source_reading",
-      "title": "Pacto dos Coronéis e Sedição de Juazeiro",
-      "subtitle": "04/10/1911 (PS-07 ABSTRACT-ONLY), Franco Rabelo, Floro Bartolomeu e Ralph Della Cava",
+      "title": "Cap. 18 – A Oligarquia Acciolyna",
+      "subtitle": "Mecanismos de poder oligárquico (1896–1912) e o Pacto dos Coronéis",
+      "bnccCodes": [
+        "EF09HI01",
+        "EM13CHS603"
+      ],
+      "claimIds": [
+        "CL-039"
+      ],
+      "sourceIds": [],
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ],
+      "jandaiaIntro": "Como Nogueira Accioly consolidou seu poder na Primeira República e o que levou à queda em 1912?"
+    },
+    {
+      "courseId": "ceara-em-piloto",
       "totalSessions": 2,
+      "id": "u3-n1-pacto-sedicao-juazeiro",
+      "sectionCode": "CONSOLIDATION",
+      "sectionOrder": 3,
+      "unitIndex": 3,
+      "unitTitle": "Primeira República e Era Vargas (1889–1945)",
+      "levelIndex": 2,
+      "nodeType": "historiography_debate",
+      "title": "Caps. 19 e 20 – Padre Cícero, Milagre e Sedição de Juazeiro",
+      "subtitle": "Messianismo no sertão e a Sedição de Juazeiro como ruptura regional",
       "bnccCodes": [
         "EM13CHS602",
         "EF09HI01",
@@ -2294,17 +2918,74 @@
       ]
     },
     {
-      "id": "u3-n2-campos-concentracao",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u3-n1b-crise-rep-seca-1915",
       "sectionCode": "CONSOLIDATION",
       "sectionOrder": 3,
       "unitIndex": 3,
-      "unitTitle": "Unidade 3 — República, Movimentos Sociais, Memória e Divulgação Científica (séc. XX–XXI)",
-      "levelIndex": 2,
+      "unitTitle": "Primeira República e Era Vargas (1889–1945)",
+      "levelIndex": 3,
       "nodeType": "primary_source_reading",
-      "title": "Campos de Concentração das Secas (1915/1932)",
-      "subtitle": "Alagadiço, Patu, Buriti, Cariús e o discurso higienista em O Povo (PS-08)",
+      "title": "Cap. 21 – Crise da Primeira República e Secas (1915)",
+      "subtitle": "Desgaste oligárquico e primeiros campos de concentração para retirantes",
+      "bnccCodes": [
+        "EF09HI05",
+        "EM13CHS201"
+      ],
+      "claimIds": [
+        "CL-022",
+        "CL-023"
+      ],
+      "sourceIds": [
+        "PS-08"
+      ],
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ],
+      "jandaiaIntro": "A seca de 1915 inaugurou o confinamento estatal de retirantes no Ceará. Vamos ler essa história criticamente."
+    },
+    {
+      "courseId": "ceara-em-piloto",
       "totalSessions": 2,
+      "id": "u3-n1c-operarios-lct",
+      "sectionCode": "CONSOLIDATION",
+      "sectionOrder": 3,
+      "unitIndex": 3,
+      "unitTitle": "Primeira República e Era Vargas (1889–1945)",
+      "levelIndex": 4,
+      "nodeType": "skill",
+      "title": "Caps. 22 e 24 – Movimento Operário e Legião Cearense do Trabalho",
+      "subtitle": "Organização trabalhadora urbana e a atuação da LCT nos anos 1930",
+      "bnccCodes": [
+        "EF09HI06",
+        "EM13CHS401"
+      ],
+      "claimIds": [
+        "CL-040"
+      ],
+      "sourceIds": [],
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ],
+      "jandaiaIntro": "Dos sindicatos urbanos da Primeira República à Legião Cearense do Trabalho (1931): disputas pelo trabalhador."
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u3-n2-campos-concentracao",
+      "sectionCode": "CONSOLIDATION",
+      "sectionOrder": 3,
+      "unitIndex": 3,
+      "unitTitle": "Primeira República e Era Vargas (1889–1945)",
+      "levelIndex": 5,
+      "nodeType": "primary_source_reading",
+      "title": "Cap. 23 – O Ceará na Era Vargas e Campos de 1932",
+      "subtitle": "Interventoria federal, confinamento de flagelados e jornal O Povo",
       "bnccCodes": [
         "EM13CHS201",
         "EF09HI05",
@@ -2333,17 +3014,17 @@
       }
     },
     {
-      "id": "u3-n3-caldeirao-historia-oral",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u3-n3-caldeirao-historia-oral",
       "sectionCode": "CONSOLIDATION",
       "sectionOrder": 3,
       "unitIndex": 3,
-      "unitTitle": "Unidade 3 — República, Movimentos Sociais, Memória e Divulgação Científica (séc. XX–XXI)",
-      "levelIndex": 3,
+      "unitTitle": "Primeira República e Era Vargas (1889–1945)",
+      "levelIndex": 6,
       "nodeType": "historiography_debate",
-      "title": "Caldeirão (1926–1937) e História Oral",
-      "subtitle": "Beato José Lourenço, invasão (11/09/1936), maio de 1937 e arquivos policiais vs. História Oral",
-      "totalSessions": 2,
+      "title": "Cap. 25 – O Caldeirão (1926–1937)",
+      "subtitle": "Experiência comunitária do beato José Lourenço, inquérito e História Oral",
       "bnccCodes": [
         "EM13CHS501",
         "EF09HI06",
@@ -2375,17 +3056,17 @@
       }
     },
     {
-      "id": "u3-n4-bau-memoria",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 1,
+      "id": "u3-n4-bau-memoria",
       "sectionCode": "CONSOLIDATION",
       "sectionOrder": 3,
       "unitIndex": 3,
-      "unitTitle": "Unidade 3 — República, Movimentos Sociais, Memória e Divulgação Científica (séc. XX–XXI)",
-      "levelIndex": 4,
+      "unitTitle": "Primeira República e Era Vargas (1889–1945)",
+      "levelIndex": 7,
       "nodeType": "chest",
       "title": "Baú da Memória e Patrimônio",
-      "subtitle": "Recompensa em Sementes (SMT) pelos estudos republicanos",
-      "totalSessions": 1,
+      "subtitle": "Recompensa em Sementes (SMT) pelos avanços da Unidade 3",
       "bnccCodes": [
         "EM13CHS104"
       ],
@@ -2401,55 +3082,43 @@
       ]
     },
     {
-      "id": "u3-n5-patrimonio-geopark",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u3-n5-redemocratizacao-1945",
       "sectionCode": "CONSOLIDATION",
       "sectionOrder": 3,
       "unitIndex": 3,
-      "unitTitle": "Unidade 3 — República, Movimentos Sociais, Memória e Divulgação Científica (séc. XX–XXI)",
-      "levelIndex": 5,
+      "unitTitle": "Primeira República e Era Vargas (1889–1945)",
+      "levelIndex": 8,
       "nodeType": "skill",
-      "title": "Patrimônio, Geopark Araripe e Semiárido",
-      "subtitle": "Museus públicos, Ubirajara jubatus e convivência com o semiárido",
-      "totalSessions": 2,
+      "title": "Cap. 26 – A Redemocratização de 1945 no Ceará",
+      "subtitle": "Transição do pós-Estado Novo e reorganização partidária estadual",
       "bnccCodes": [
-        "EM13CHS104",
-        "EF09HI23",
-        "EM13CHS106",
-        "EF09HI05",
-        "EM13CHS606"
+        "EF09HI06",
+        "EM13CHS603"
       ],
       "claimIds": [
-        "CL-028",
-        "CL-029",
-        "CL-030"
+        "CL-041"
       ],
-      "sourceIds": [
-        "SRC-21",
-        "SRC-09",
-        "SRC-17"
-      ],
-      "jandaiaIntro": "Da repatriação fóssil no Araripe às tecnologias sociais de convivência com o semiárido!",
+      "sourceIds": [],
       "examTags": [
         "BNCC",
-        "ENEM",
-        "UECE",
-        "IFCE"
+        "UECE"
       ],
-      "isCapstoneDossier": true
+      "jandaiaIntro": "Com o fim do Estado Novo em 1945, novas siglas e disputas ocuparam a cena política cearense."
     },
     {
-      "id": "u3-n6-revisao-u3",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 1,
+      "id": "u3-n6-revisao-u3",
       "sectionCode": "CONSOLIDATION",
       "sectionOrder": 3,
       "unitIndex": 3,
-      "unitTitle": "Unidade 3 — República, Movimentos Sociais, Memória e Divulgação Científica (séc. XX–XXI)",
-      "levelIndex": 6,
+      "unitTitle": "Primeira República e Era Vargas (1889–1945)",
+      "levelIndex": 9,
       "nodeType": "unit_review",
-      "title": "Revisão da Unidade 3",
-      "subtitle": "Síntese crítica de fontes republicanas e patrimônio",
-      "totalSessions": 1,
+      "title": "Revisão da Unidade 3 (Capítulo-Dossiê)",
+      "subtitle": "Síntese de Primeira República e Era Vargas (1889–1945)",
       "bnccCodes": [
         "EM13CHS103",
         "EM13CHS503",
@@ -2471,23 +3140,24 @@
       "fixedXpAward": 20,
       "examTags": [
         "BNCC",
+        "ENEM",
         "UECE",
         "IFCE"
       ],
       "isCapstoneDossier": true
     },
     {
-      "id": "u3-n7-teste-u3",
       "courseId": "ceara-em-piloto",
+      "totalSessions": 1,
+      "id": "u3-n7-teste-u3",
       "sectionCode": "CONSOLIDATION",
       "sectionOrder": 3,
       "unitIndex": 3,
-      "unitTitle": "Unidade 3 — República, Movimentos Sociais, Memória e Divulgação Científica (séc. XX–XXI)",
-      "levelIndex": 7,
+      "unitTitle": "Primeira República e Era Vargas (1889–1945)",
+      "levelIndex": 10,
       "nodeType": "unit_test",
-      "title": "Avaliação Final do Curso Piloto",
-      "subtitle": "Integração das Unidades 1, 2 e 3 da História do Ceará",
-      "totalSessions": 1,
+      "title": "Avaliação da Unidade 3",
+      "subtitle": "Teste de consolidação: Primeira República e Era Vargas",
       "bnccCodes": [
         "EM13CHS101",
         "EM13CHS106",
@@ -2507,6 +3177,240 @@
         "SRC-21"
       ],
       "fixedXpAward": 20,
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ]
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u4-n1-republica-liberal-metropolizacao",
+      "sectionCode": "CONTEMPORARY",
+      "sectionOrder": 4,
+      "unitIndex": 4,
+      "unitTitle": "Ceará Contemporâneo: Metropolização, Ditadura e Cultura (1945–séc. XXI)",
+      "levelIndex": 1,
+      "nodeType": "skill",
+      "title": "Cap. 27 – República Liberal (1945–64) e Metropolização",
+      "subtitle": "Êxodo rural, metropolização de Fortaleza, UFC (1955) e cursos de História (FAFICE/UECE)",
+      "bnccCodes": [
+        "EF09HI23",
+        "EM13CHS201"
+      ],
+      "claimIds": [
+        "CL-042"
+      ],
+      "sourceIds": [],
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ],
+      "jandaiaIntro": "Chegamos ao Ceará contemporâneo! Vamos observar o crescimento urbano e universitário de 1945 a 1964."
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u4-n2-ditadura-civil-militar",
+      "sectionCode": "CONTEMPORARY",
+      "sectionOrder": 4,
+      "unitIndex": 4,
+      "unitTitle": "Ceará Contemporâneo: Metropolização, Ditadura e Cultura (1945–séc. XXI)",
+      "levelIndex": 2,
+      "nodeType": "primary_source_reading",
+      "title": "Cap. 28 – O Ceará e a Ditadura Civil-Militar (1964–1985)",
+      "subtitle": "Repressão, transformações econômicas, resistências e rearticulação indigenista nos anos 1980",
+      "bnccCodes": [
+        "EF09HI26",
+        "EM13CHS503"
+      ],
+      "claimIds": [
+        "CL-043"
+      ],
+      "sourceIds": [
+        "PS-12"
+      ],
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ],
+      "jandaiaIntro": "Vamos confrontar a propaganda oficial do regime militar com memórias de resistência e luta indígena."
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u4-n3-ciclo-coroneis",
+      "sectionCode": "CONTEMPORARY",
+      "sectionOrder": 4,
+      "unitIndex": 4,
+      "unitTitle": "Ceará Contemporâneo: Metropolização, Ditadura e Cultura (1945–séc. XXI)",
+      "levelIndex": 3,
+      "nodeType": "skill",
+      "title": "Cap. 29 – O Ciclo dos Coronéis",
+      "subtitle": "Reconfiguração do poder político estadual durante e após o regime militar",
+      "bnccCodes": [
+        "EF09HI36",
+        "EM13CHS603"
+      ],
+      "claimIds": [
+        "CL-044"
+      ],
+      "sourceIds": [],
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE"
+      ],
+      "jandaiaIntro": "Como alianças políticas se reorganizaram no Ceará entre os anos 1960 e 1980?"
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u4-n4-geracao-cambeba-pos",
+      "sectionCode": "CONTEMPORARY",
+      "sectionOrder": 4,
+      "unitIndex": 4,
+      "unitTitle": "Ceará Contemporâneo: Metropolização, Ditadura e Cultura (1945–séc. XXI)",
+      "levelIndex": 4,
+      "nodeType": "historiography_debate",
+      "title": "Caps. 30 e 31 – Geração Cambeba e Pós-Cambeba",
+      "subtitle": "Modernização fiscal (1987+), ciclo de Cid Gomes e disputas recentes (Camilo Santana × Eunício Oliveira)",
+      "bnccCodes": [
+        "EF09HI36",
+        "EM13CHS603"
+      ],
+      "claimIds": [
+        "CL-044"
+      ],
+      "sourceIds": [],
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ],
+      "jandaiaIntro": "Vamos debater continuidades e rupturas entre o Ciclo dos Coronéis, a Geração Cambeba e o Pós-Cambeba."
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 2,
+      "id": "u4-n5-cultura-cotidiano-patrimonio",
+      "sectionCode": "CONTEMPORARY",
+      "sectionOrder": 4,
+      "unitIndex": 4,
+      "unitTitle": "Ceará Contemporâneo: Metropolização, Ditadura e Cultura (1945–séc. XXI)",
+      "levelIndex": 5,
+      "nodeType": "skill",
+      "title": "Cultura, Cotidiano e Patrimônio (séc. XX–XXI)",
+      "subtitle": "Intelectualidade, \"molecagem\", futebol, Geopark Araripe e divulgação científica no Semiárido",
+      "bnccCodes": [
+        "EM13CHS104",
+        "EM13CHS106",
+        "EM13CHS606",
+        "EF09HI23"
+      ],
+      "claimIds": [
+        "CL-028",
+        "CL-029",
+        "CL-030",
+        "CL-045"
+      ],
+      "sourceIds": [],
+      "jandaiaIntro": "Da repatriação fóssil no Araripe às tecnologias sociais de convivência com o semiárido!",
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ],
+      "isCapstoneDossier": true
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 1,
+      "id": "u4-n6-bau-contemporaneo",
+      "sectionCode": "CONTEMPORARY",
+      "sectionOrder": 4,
+      "unitIndex": 4,
+      "unitTitle": "Ceará Contemporâneo: Metropolização, Ditadura e Cultura (1945–séc. XXI)",
+      "levelIndex": 6,
+      "nodeType": "chest",
+      "title": "Baú do Ceará Contemporâneo",
+      "subtitle": "Recompensa em Sementes (SMT) pelos avanços da Unidade 4",
+      "chestSmtReward": 50,
+      "fixedXpAward": 0,
+      "bnccCodes": [],
+      "claimIds": [],
+      "sourceIds": []
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 1,
+      "id": "u4-n7-revisao-u4",
+      "sectionCode": "CONTEMPORARY",
+      "sectionOrder": 4,
+      "unitIndex": 4,
+      "unitTitle": "Ceará Contemporâneo: Metropolização, Ditadura e Cultura (1945–séc. XXI)",
+      "levelIndex": 7,
+      "nodeType": "unit_review",
+      "title": "Revisão da Unidade 4 (Capítulo-Dossiê)",
+      "subtitle": "Síntese do Ceará Contemporâneo (1945–séc. XXI)",
+      "bnccCodes": [
+        "EM13CHS201",
+        "EM13CHS503",
+        "EM13CHS603",
+        "EM13CHS106"
+      ],
+      "claimIds": [
+        "CL-042",
+        "CL-043",
+        "CL-044",
+        "CL-045"
+      ],
+      "sourceIds": [
+        "PS-12"
+      ],
+      "isCapstoneDossier": true,
+      "examTags": [
+        "BNCC",
+        "ENEM",
+        "UECE",
+        "IFCE"
+      ]
+    },
+    {
+      "courseId": "ceara-em-piloto",
+      "totalSessions": 1,
+      "id": "u4-n8-teste-final",
+      "sectionCode": "CONTEMPORARY",
+      "sectionOrder": 4,
+      "unitIndex": 4,
+      "unitTitle": "Ceará Contemporâneo: Metropolização, Ditadura e Cultura (1945–séc. XXI)",
+      "levelIndex": 8,
+      "nodeType": "unit_test",
+      "title": "Avaliação Final Integrada do Curso",
+      "subtitle": "Síntese das 4 Unidades: Pré-história ao século XXI",
+      "bnccCodes": [
+        "EM13CHS101",
+        "EM13CHS204",
+        "EM13CHS503",
+        "EM13CHS606"
+      ],
+      "claimIds": [
+        "CL-031",
+        "CL-034",
+        "CL-043",
+        "CL-045"
+      ],
+      "sourceIds": [
+        "PS-11",
+        "PS-12"
+      ],
       "examTags": [
         "BNCC",
         "ENEM",
@@ -2955,7 +3859,7 @@
     },
     {
       "id": "ch-u1-10",
-      "nodeId": "u1-n6-apagamento-etnogenese",
+      "nodeId": "u1-n3-guerra-barbaros",
       "challengeType": "PRIMARY_SOURCE_ANALYSIS",
       "minStage": "EF2",
       "controversyDepth": "introductory",
@@ -3014,7 +3918,7 @@
     },
     {
       "id": "ch-u1-11",
-      "nodeId": "u1-n6-apagamento-etnogenese",
+      "nodeId": "u1-n3-guerra-barbaros",
       "challengeType": "EVIDENCE_WRITTEN_RESPONSE",
       "minStage": "EM",
       "controversyDepth": "critical",
@@ -4111,7 +5015,7 @@
     },
     {
       "id": "ch-u3-08",
-      "nodeId": "u3-n5-patrimonio-geopark",
+      "nodeId": "u4-n5-cultura-cotidiano-patrimonio",
       "challengeType": "TERM_MATCH",
       "minStage": "EF2",
       "controversyDepth": "introductory",
@@ -4154,7 +5058,7 @@
     },
     {
       "id": "ch-u3-09",
-      "nodeId": "u3-n5-patrimonio-geopark",
+      "nodeId": "u4-n5-cultura-cotidiano-patrimonio",
       "challengeType": "EVIDENCE_WRITTEN_RESPONSE",
       "minStage": "EF2",
       "controversyDepth": "introductory",
@@ -4219,7 +5123,7 @@
     },
     {
       "id": "ch-u3-10",
-      "nodeId": "u3-n5-patrimonio-geopark",
+      "nodeId": "u4-n5-cultura-cotidiano-patrimonio",
       "challengeType": "ANACHRONISM_DETECTOR",
       "minStage": "EF2",
       "controversyDepth": "introductory",
@@ -4588,7 +5492,7 @@
     },
     {
       "id": "ch-u1-18",
-      "nodeId": "u1-n6-apagamento-etnogenese",
+      "nodeId": "u1-n3-guerra-barbaros",
       "challengeType": "MULTIPLE_CHOICE_CONCEPT",
       "minStage": "EF2",
       "controversyDepth": "introductory",
@@ -4904,6 +5808,891 @@
         "jandaiaTip": "Estudar essas memórias dolorosas fortalece a cultura de paz, empatia e respeito aos direitos humanos (EF09HI26).",
         "whySourceSaysThis": "Articulação entre SRC-17, SRC-18, SRC-20 e BNCC (SRC-01).",
         "historicalFact": "Tombamento de sítios históricos e acervos orais mantêm viva a memória dessas populações."
+      }
+    },
+    {
+      "id": "ch-v2-u1-01",
+      "nodeId": "u1-n2-matias-beck",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF07HI10",
+      "claimId": "CL-031",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Na historiografia cearense, o debate entre \"morenistas\" (Raimundo Girão) e \"beckistas\" (Ismael Pordeus) gira em torno de quê?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Da disputa sobre o \"mito de origem\" de Fortaleza entre a ocupação na Barra do Ceará (1603/1612) e o Forte Schoonenborch no Pajeú (1649)."
+          },
+          {
+            "id": "opt-b",
+            "text": "Da escolha do local da Universidade Federal do Ceará em 1955."
+          },
+          {
+            "id": "opt-c",
+            "text": "Da data da abolição da escravidão no município de Acarape."
+          },
+          {
+            "id": "opt-d",
+            "text": "Da criação da Legião Cearense do Trabalho nos anos 1930."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "O debate opõe defensores da primazia de Martim Soares Moreno (Barra do Ceará) aos que destacam o eixo de Matias Beck no riacho Pajeú (1649–1654–1726).",
+        "jandaiaTip": "Evite pensar em um único \"fundador\": cidades resultam de processos longos e disputas de memória.",
+        "whySourceSaysThis": "O debate opõe defensores da primazia de Martim Soares Moreno (Barra do Ceará) aos que destacam o eixo de Matias Beck no riacho Pajeú (1649–1654–1726).",
+        "historicalFact": "O debate opõe defensores da primazia de Martim Soares Moreno (Barra do Ceará) aos que destacam o eixo de Matias Beck no riacho Pajeú (1649–1654–1726)."
+      }
+    },
+    {
+      "id": "ch-v2-u1-02",
+      "nodeId": "u1-n4-charqueadas-escravidao",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF07HI12",
+      "claimId": "CL-032",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "O que impulsionou o crescimento da cotonicultura no Ceará no final do século XVIII?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A demanda externa gerada pela Revolução Industrial britânica e pela Independência dos Estados Unidos."
+          },
+          {
+            "id": "opt-b",
+            "text": "O fechamento definitivo do comércio atlântico de tecidos em 1750."
+          },
+          {
+            "id": "opt-c",
+            "text": "A proibição do cultivo de subsistência e da pecuária nas ribeiras."
+          },
+          {
+            "id": "opt-d",
+            "text": "A instalação de fábricas têxteis mecanizadas no Cariri em 1720."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "No fim do século XVIII, o algodão cearense ganhou destaque no mercado internacional junto com a pecuária e a lavoura de subsistência.",
+        "jandaiaTip": "Note o predomínio histórico do trabalho livre frente ao escravizado, sem apagar a presença cativa no Ceará.",
+        "whySourceSaysThis": "No fim do século XVIII, o algodão cearense ganhou destaque no mercado internacional junto com a pecuária e a lavoura de subsistência.",
+        "historicalFact": "No fim do século XVIII, o algodão cearense ganhou destaque no mercado internacional junto com a pecuária e a lavoura de subsistência."
+      }
+    },
+    {
+      "id": "ch-v2-u1-03",
+      "nodeId": "u1-n6-igreja-colonial",
+      "challengeType": "PRIMARY_SOURCE_ANALYSIS",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF07HI09",
+      "claimId": "CL-033",
+      "sourceId": "PS-10",
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Na documentação jesuítica sobre a Serra da Ibiapaba, por que o Pe. Antônio Vieira se referiu à região como \"Genebra dos sertões\"?",
+      "payload": {
+        "sourceId": "PS-10",
+        "sourceTitle": "Relação do Maranhão e Escritos da Missão da Ibiapaba (Luiz Figueira e Pe. Antônio Vieira)",
+        "author": "FIGUEIRA, Luiz (1607–1609) e VIEIRA, Antônio (séc. XVII). Síntese editorial da documentação jesuítica sobre a Serra da Ibiapaba.",
+        "dateBr": "1607 – 1660",
+        "supportType": "Correspondência e crônica missionária jesuítica (ABSTRACT-ONLY)",
+        "excerpt": "[DOCUMENTO EM MODO ABSTRACT-ONLY: síntese didática da atuação missionária de Luiz Figueira na Ibiapaba e do modo como Pe. Antônio Vieira descreveu a região como \"Genebra dos sertões\" diante de conflitos entre colonização, aldeamentos e resistência indígena.]",
+        "abstractOnly": true,
+        "singleSource": true,
+        "archivalRef": "FIGUEIRA, Luiz (1607–1609) e VIEIRA, Antônio (séc. XVII). Síntese editorial da documentação jesuítica sobre a Serra da Ibiapaba.",
+        "historicalGlossary": [
+          {
+            "term": "Genebra dos sertões",
+            "modernMeaning": "Expressão usada por Vieira em alusão a reduto de heterodoxia e resistência fora do controle colonial e eclesiástico."
+          }
+        ],
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Para sugerir a existência de um reduto de heterodoxia religiosa e resistência fora do pleno controle colonial e eclesiástico."
+          },
+          {
+            "id": "opt-b",
+            "text": "Porque a serra havia sido anexada oficialmente pelo governo da Suíça no século XVII."
+          },
+          {
+            "id": "opt-c",
+            "text": "Para elogiar a completa ausência de conflitos entre colonos e povos indígenas."
+          },
+          {
+            "id": "opt-d",
+            "text": "Em referência às charqueadas instaladas no litoral do Mucuripe."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "A analogia com Genebra expressava a percepção missionária de autonomia e tensão doutrinária na Ibiapaba.",
+        "jandaiaTip": "Leia adjetivos coloniais sempre perguntando qual interesse eclesiástico ou político eles revelam.",
+        "whySourceSaysThis": "Identificar o papel das missões na disputa territorial e na tentativa de controle cultural e trabalhista dos povos originários.",
+        "historicalFact": "A analogia com Genebra expressava a percepção missionária de autonomia e tensão doutrinária na Ibiapaba."
+      }
+    },
+    {
+      "id": "ch-v2-u1-04",
+      "nodeId": "u1-n6-igreja-colonial",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EM13CHS102",
+      "claimId": "CL-033",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Qual papel exerceram as missões jesuíticas (como a registrada na Relação do Maranhão, de Luiz Figueira) no Ceará colonial?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Atuaram como espaços ambíguos de catequese, controle do trabalho indígena e mediação de conflitos territoriais."
+          },
+          {
+            "id": "opt-b",
+            "text": "Substituíram integralmente a Coroa portuguesa em todo o território desde 1500."
+          },
+          {
+            "id": "opt-c",
+            "text": "Impediram qualquer contato comercial ou militar no litoral cearense."
+          },
+          {
+            "id": "opt-d",
+            "text": "Foram criadas apenas durante a redemocratização de 1945."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "As missões combinaram evangelização, reorganização de aldeamentos e disputas com fazendeiros e autoridades coloniais.",
+        "jandaiaTip": "A Igreja colonial não era um bloco homogêneo nem alheio aos conflitos de terra.",
+        "whySourceSaysThis": "As missões combinaram evangelização, reorganização de aldeamentos e disputas com fazendeiros e autoridades coloniais.",
+        "historicalFact": "As missões combinaram evangelização, reorganização de aldeamentos e disputas com fazendeiros e autoridades coloniais."
+      }
+    },
+    {
+      "id": "ch-v2-u1-05",
+      "nodeId": "u1-n6b-emancipacao-1817",
+      "challengeType": "PRIMARY_SOURCE_ANALYSIS",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF08HI15",
+      "claimId": "CL-034",
+      "sourceId": "PS-11",
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Segundo a Carta Régia de 17/01/1799, qual foi a principal mudança institucional para o Ceará?",
+      "payload": {
+        "sourceId": "PS-11",
+        "sourceTitle": "Carta Régia de Emancipação da Capitania do Ceará (17/01/1799)",
+        "author": "PORTUGAL. Carta Régia de 17 de janeiro de 1799 (síntese institucional da autonomia administrativa frente a Pernambuco).",
+        "dateBr": "17/01/1799",
+        "supportType": "Ato régio / documentação oficial colonial (ABSTRACT-ONLY)",
+        "excerpt": "[DOCUMENTO EM MODO ABSTRACT-ONLY: após 143 anos de subordinação a Pernambuco (1656–1799), a Coroa portuguesa determinou a separação administrativa do Ceará em 17/01/1799, nomeando Bernardo Manuel de Vasconcelos como governador para gerir rendas e comércio algodoeiro.]",
+        "abstractOnly": true,
+        "singleSource": true,
+        "archivalRef": "PORTUGAL. Carta Régia de 17 de janeiro de 1799 (síntese institucional da autonomia administrativa frente a Pernambuco).",
+        "historicalGlossary": [
+          {
+            "term": "Capitania subalterna",
+            "modernMeaning": "Unidade administrativa subordinada a uma capitania geral (no caso cearense, Pernambuco entre 1656 e 1799)."
+          }
+        ],
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "O Ceará tornou-se capitania autônoma, encerrando 143 anos de subordinação administrativa a Pernambuco (1656–1799)."
+          },
+          {
+            "id": "opt-b",
+            "text": "O Ceará proclamou sua independência definitiva em relação a Portugal em 1799."
+          },
+          {
+            "id": "opt-c",
+            "text": "Fortaleza foi subordinada administrativamente ao Maranhão e ao Pará."
+          },
+          {
+            "id": "opt-d",
+            "text": "Foi abolida imediatamente a escravidão em toda a capitania."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "A emancipação de 1799 garantiu autonomia administrativa frente a Pernambuco, acompanhando o crescimento econômico do algodão e da pecuária.",
+        "jandaiaTip": "Grave a data-chave: 17/01/1799! E lembre: emancipação da capitania ≠ independência do Brasil (1822).",
+        "whySourceSaysThis": "Relacionar a autonomia administrativa de 1799 à expansão econômica do algodão e da pecuária no fim do século XVIII.",
+        "historicalFact": "A emancipação de 1799 garantiu autonomia administrativa frente a Pernambuco, acompanhando o crescimento econômico do algodão e da pecuária."
+      }
+    },
+    {
+      "id": "ch-v2-u1-06",
+      "nodeId": "u1-n6b-emancipacao-1817",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EM13CHS204",
+      "claimId": "CL-034",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Como a Revolução Pernambucana de 1817 repercutiu no Ceará?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Gerou ecos políticos e articulações republicanas em vilas como o Crato, prontamente reprimidos pela administração colonial."
+          },
+          {
+            "id": "opt-b",
+            "text": "Não produziu nenhum reflexo em razão do isolamento absoluto da capitania."
+          },
+          {
+            "id": "opt-c",
+            "text": "Instaurou uma monarquia cearense independente por vinte anos."
+          },
+          {
+            "id": "opt-d",
+            "text": "Resultou na transferência da capital federal para Fortaleza."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "Mesmo emancipado em 1799, o Ceará manteve forte circulação política com Pernambuco, preparando o terreno para 1824.",
+        "jandaiaTip": "Atenção à continuidade histórica entre 1817 e a Confederação do Equador (1824).",
+        "whySourceSaysThis": "Mesmo emancipado em 1799, o Ceará manteve forte circulação política com Pernambuco, preparando o terreno para 1824.",
+        "historicalFact": "Mesmo emancipado em 1799, o Ceará manteve forte circulação política com Pernambuco, preparando o terreno para 1824."
+      }
+    },
+    {
+      "id": "ch-v2-u2-01",
+      "nodeId": "u2-n0-independencia-ceara",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF08HI16",
+      "claimId": "CL-035",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Qual foi a atuação de Pereira Filgueiras e da família Alencar no processo de Independência do Brasil (1822–1823)?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Organizaram contingentes sertanejos no Ceará que marcharam contra tropas portuguesas fiéis a Lisboa no Piauí e no Maranhão."
+          },
+          {
+            "id": "opt-b",
+            "text": "Defenderam a permanência da subordinação do Ceará a Pernambuco e a Portugal."
+          },
+          {
+            "id": "opt-c",
+            "text": "Negaram apoio à Independência e se aliaram às Cortes de Lisboa no Recife."
+          },
+          {
+            "id": "opt-d",
+            "text": "Lideraram apenas o movimento operário urbano de Fortaleza em 1919."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "A Independência não foi pacífica: tropas sertanejas cearenses combateram resistências lusitanas no Norte/Nordeste.",
+        "jandaiaTip": "Isso desmonta o mito de uma Independência feita apenas no Rio de Janeiro.",
+        "whySourceSaysThis": "A Independência não foi pacífica: tropas sertanejas cearenses combateram resistências lusitanas no Norte/Nordeste.",
+        "historicalFact": "A Independência não foi pacífica: tropas sertanejas cearenses combateram resistências lusitanas no Norte/Nordeste."
+      }
+    },
+    {
+      "id": "ch-v2-u2-02",
+      "nodeId": "u2-n1b-pinto-madeira-regencia",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EM13CHS603",
+      "claimId": "CL-036",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "O que caracterizou a Sedição de Pinto Madeira (1831–1832) no Cariri cearense?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Um conflito armado regencial opondo facções ligadas a Joaquim Pinto Madeira (de perfil restaurador/absolutista) a lideranças liberais."
+          },
+          {
+            "id": "opt-b",
+            "text": "Uma greve pacífica de jangadeiros no porto de Fortaleza em 1881."
+          },
+          {
+            "id": "opt-c",
+            "text": "Uma disputa eleitoral contemporânea pós-1987."
+          },
+          {
+            "id": "opt-d",
+            "text": "Um levante jesuítico contra a criação da UFC."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "A Sedição de Pinto Madeira expressou as tensões do Período Regencial somadas a disputas locais de poder no Cariri.",
+        "jandaiaTip": "Conecte o conflito regional à abdicação de D. Pedro I em 1831.",
+        "whySourceSaysThis": "A Sedição de Pinto Madeira expressou as tensões do Período Regencial somadas a disputas locais de poder no Cariri.",
+        "historicalFact": "A Sedição de Pinto Madeira expressou as tensões do Período Regencial somadas a disputas locais de poder no Cariri."
+      }
+    },
+    {
+      "id": "ch-v2-u2-03",
+      "nodeId": "u2-n1c-intelectualidade-romantismo",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF08HI19",
+      "claimId": "CL-037",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Qual é a principal crítica contemporânea ao romance indianista \"Iracema\" (1865), de José de Alencar, e à historiografia positivista pioneira do século XIX?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Construíram narrativas de identidade que idealizavam o passado e frequentemente apagavam a agência cotidiana de povos indígenas vivos, negros e trabalhadores."
+          },
+          {
+            "id": "opt-b",
+            "text": "Proibiram o estudo de História do Ceará em todas as escolas do Império."
+          },
+          {
+            "id": "opt-c",
+            "text": "Foram produzidos exclusivamente por historiadores orais do século XXI."
+          },
+          {
+            "id": "opt-d",
+            "text": "Negavam qualquer relação entre o Ceará e o território brasileiro."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "Autores como Tristão de Alencar Araripe, Thomaz Pompeu, João Brígido, Pedro Theberge e José de Alencar foram marcos fundadores, mas exigem leitura crítica de seus vieses.",
+        "jandaiaTip": "Literatura e historiografia positivista também são fontes para estudar como um período imaginou a si mesmo.",
+        "whySourceSaysThis": "Autores como Tristão de Alencar Araripe, Thomaz Pompeu, João Brígido, Pedro Theberge e José de Alencar foram marcos fundadores, mas exigem leitura crítica de seus vieses.",
+        "historicalFact": "Autores como Tristão de Alencar Araripe, Thomaz Pompeu, João Brígido, Pedro Theberge e José de Alencar foram marcos fundadores, mas exigem leitura crítica de seus vieses."
+      }
+    },
+    {
+      "id": "ch-v2-u2-04",
+      "nodeId": "u2-n1d-economia-hegemonia-fortaleza",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF08HI20",
+      "claimId": "CL-038",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Qual fator contribuiu para consolidar a hegemonia de Fortaleza sobre antigos polos do interior na segunda metade do século XIX?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "O boom algodoeiro durante a Guerra Civil Americana, melhorias portuárias/ferroviárias e centralização administrativa e comercial."
+          },
+          {
+            "id": "opt-b",
+            "text": "A descoberta de grandes minas de prata no riacho Pajeú em 1865."
+          },
+          {
+            "id": "opt-c",
+            "text": "O declínio populacional completo do litoral após 1850."
+          },
+          {
+            "id": "opt-d",
+            "text": "A transferência da sede das charqueadas para o Araripe em 1877."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "Com o algodão, ferrovias e serviços urbanos, Fortaleza assumiu o papel centralizador no Ceará imperial.",
+        "jandaiaTip": "Compare com o período colonial, quando Aquiraz, Icó e Aracati disputavam protagonismo.",
+        "whySourceSaysThis": "Com o algodão, ferrovias e serviços urbanos, Fortaleza assumiu o papel centralizador no Ceará imperial.",
+        "historicalFact": "Com o algodão, ferrovias e serviços urbanos, Fortaleza assumiu o papel centralizador no Ceará imperial."
+      }
+    },
+    {
+      "id": "ch-v2-u3-01",
+      "nodeId": "u3-n0-oligarquia-acciolyna",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF09HI01",
+      "claimId": "CL-039",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Como se sustentava politicamente a Oligarquia Acciolyna (1896–1912) no Ceará da Primeira República?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Por redes de parentesco, clientelismo, controle eleitoral e alianças com coronéis do interior."
+          },
+          {
+            "id": "opt-b",
+            "text": "Por voto universal secreto e eleições diretas auditadas por tribunais independentes."
+          },
+          {
+            "id": "opt-c",
+            "text": "Por conselhos operários autônomos sediados em Fortaleza."
+          },
+          {
+            "id": "opt-d",
+            "text": "Por governadores eleitos diretamente pelo movimento indigenista."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "O regime de Nogueira Accioly ilustra o coronelismo e o controle oligárquico típicos da Primeira República brasileira.",
+        "jandaiaTip": "Sua deposição em 1912 não eliminou as práticas oligárquicas, que se reorganizaram depois.",
+        "whySourceSaysThis": "O regime de Nogueira Accioly ilustra o coronelismo e o controle oligárquico típicos da Primeira República brasileira.",
+        "historicalFact": "O regime de Nogueira Accioly ilustra o coronelismo e o controle oligárquico típicos da Primeira República brasileira."
+      }
+    },
+    {
+      "id": "ch-v2-u3-02",
+      "nodeId": "u3-n1b-crise-rep-seca-1915",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF09HI05",
+      "claimId": "CL-022",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Qual é o significado histórico da seca de 1915 na gestão estatal da pobreza no Ceará?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Marcou a criação dos primeiros campos de concentração para confinar retirantes e impedir sua chegada a Fortaleza."
+          },
+          {
+            "id": "opt-b",
+            "text": "Eliminou definitivamente a vulnerabilidade social no semiárido."
+          },
+          {
+            "id": "opt-c",
+            "text": "Promoveu reforma agrária ampla nas áreas afetadas."
+          },
+          {
+            "id": "opt-d",
+            "text": "Substituiu a agricultura familiar por indústrias digitais."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "O campo do Alagadiço (1915) antecipou a política de confinamento ampliada na seca de 1932.",
+        "jandaiaTip": "Lembre-se da obra literária \"O Quinze\", de Rachel de Queiroz, e da distinção entre seca natural e política pública.",
+        "whySourceSaysThis": "O campo do Alagadiço (1915) antecipou a política de confinamento ampliada na seca de 1932.",
+        "historicalFact": "O campo do Alagadiço (1915) antecipou a política de confinamento ampliada na seca de 1932."
+      }
+    },
+    {
+      "id": "ch-v2-u3-03",
+      "nodeId": "u3-n1c-operarios-lct",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF09HI06",
+      "claimId": "CL-040",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Qual diferença fundamental separava o movimento operário autônomo da Primeira República da Legião Cearense do Trabalho (1931)?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Enquanto associações operárias priorizavam mobilização independente e greves, a LCT defendia organização corporativista, católica e autoritária sob influência de Severino Sombra."
+          },
+          {
+            "id": "opt-b",
+            "text": "A LCT era uma organização abolicionista fundada em 1881 por Dragão do Mar."
+          },
+          {
+            "id": "opt-c",
+            "text": "Ambas defenderam exatamente o mesmo programa anarcossindicalista."
+          },
+          {
+            "id": "opt-d",
+            "text": "O movimento operário atuou apenas após a Constituição de 1988."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "A LCT antecipou elementos do integralismo/corporativismo dos anos 1930, disputando a adesão dos trabalhadores urbanos.",
+        "jandaiaTip": "Atenção para não confundir mobilização trabalhadora com identidade ideológica única.",
+        "whySourceSaysThis": "A LCT antecipou elementos do integralismo/corporativismo dos anos 1930, disputando a adesão dos trabalhadores urbanos.",
+        "historicalFact": "A LCT antecipou elementos do integralismo/corporativismo dos anos 1930, disputando a adesão dos trabalhadores urbanos."
+      }
+    },
+    {
+      "id": "ch-v2-u3-04",
+      "nodeId": "u3-n5-redemocratizacao-1945",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EM13CHS603",
+      "claimId": "CL-041",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "O que marcou a redemocratização de 1945 no Ceará após o fim do Estado Novo?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A retomada das eleições pluripartidárias e a reorganização de forças locais como PSD, UDN, PTB e PCB."
+          },
+          {
+            "id": "opt-b",
+            "text": "A extinção permanente da Assembleia Legislativa estadual."
+          },
+          {
+            "id": "opt-c",
+            "text": "O retorno imediato do Ceará à condição de capitania subalterna."
+          },
+          {
+            "id": "opt-d",
+            "text": "A proibição de qualquer partido político até 2000."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "Em 1945 o Ceará acompanhou a transição democrática nacional, embora mantendo permanências oligárquicas no interior.",
+        "jandaiaTip": "Conecte o fim do Estado Novo (1945) ao período da República Liberal (1945–1964).",
+        "whySourceSaysThis": "Em 1945 o Ceará acompanhou a transição democrática nacional, embora mantendo permanências oligárquicas no interior.",
+        "historicalFact": "Em 1945 o Ceará acompanhou a transição democrática nacional, embora mantendo permanências oligárquicas no interior."
+      }
+    },
+    {
+      "id": "ch-v2-u4-01",
+      "nodeId": "u4-n1-republica-liberal-metropolizacao",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF09HI23",
+      "claimId": "CL-042",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Qual transformação marcou o Ceará durante a República Liberal Democrática (1945–1964)?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Acelerada migração campo-cidade, metropolização de Fortaleza e criação de universidades como a UFC (1955) e cursos de História (FAFICE/UECE)."
+          },
+          {
+            "id": "opt-b",
+            "text": "Esvaziamento total de Fortaleza em favor de vilas coloniais."
+          },
+          {
+            "id": "opt-c",
+            "text": "Fechamento de todas as instituições de ensino superior no estado."
+          },
+          {
+            "id": "opt-d",
+            "text": "Retorno exclusivo da economia às charqueadas de Aracati."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "Entre 1945 e 1964, a urbanização intensa e a institucionalização universitária transformaram a vida cultural e social cearense.",
+        "jandaiaTip": "A criação da UFC (1955) fortaleceu a pesquisa histórica profissional no Ceará.",
+        "whySourceSaysThis": "Entre 1945 e 1964, a urbanização intensa e a institucionalização universitária transformaram a vida cultural e social cearense.",
+        "historicalFact": "Entre 1945 e 1964, a urbanização intensa e a institucionalização universitária transformaram a vida cultural e social cearense."
+      }
+    },
+    {
+      "id": "ch-v2-u4-02",
+      "nodeId": "u4-n2-ditadura-civil-militar",
+      "challengeType": "PRIMARY_SOURCE_ANALYSIS",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF09HI26",
+      "claimId": "CL-043",
+      "sourceId": "PS-12",
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Ao confrontar a propaganda oficial da Ditadura Civil-Militar (1964–1985) com registros de memória social no Ceará, o que se evidencia?",
+      "payload": {
+        "sourceId": "PS-12",
+        "sourceTitle": "Registros de Memória da Ditadura Civil-Militar e Rearticulação Indigenista no Ceará (1964–1985)",
+        "author": "Síntese editorial baseada em pesquisas sobre o regime militar no Ceará e apoio pastoral (Dom Aloísio Lorscheider) aos povos indígenas nos anos 1980.",
+        "dateBr": "1964 – 1985",
+        "supportType": "Relatórios de memória e documentação eclesial/social (ABSTRACT-ONLY)",
+        "excerpt": "[DOCUMENTO EM MODO ABSTRACT-ONLY: documentação didática sobre o contraste entre a propaganda desenvolvimentista do regime militar e os registros de censura, cassações, lutas sindicais e retomada pública das identidades indígenas no Ceará dos anos 1980.]",
+        "abstractOnly": true,
+        "singleSource": true,
+        "archivalRef": "Síntese editorial baseada em pesquisas sobre o regime militar no Ceará e apoio pastoral (Dom Aloísio Lorscheider) aos povos indígenas nos anos 1980.",
+        "historicalGlossary": [
+          {
+            "term": "Etnogênese",
+            "modernMeaning": "Processo histórico e político de reafirmação pública e reorganização de identidades e territórios indígenas."
+          }
+        ],
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Censura, repressão e desigualdades coexistiram com resistências urbanas, sindicais e com a rearticulação do movimento indigenista nos anos 1980."
+          },
+          {
+            "id": "opt-b",
+            "text": "Ausência completa de oposição política ou social durante todo o período."
+          },
+          {
+            "id": "opt-c",
+            "text": "Demarcação plena e imediata de todas as terras indígenas em 1964."
+          },
+          {
+            "id": "opt-d",
+            "text": "Descontinuidade de todas as instituições de memória até o século XXII."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "O período 1964–1985 articulou projetos estatais de modernização com repressão política e novas frentes de luta por direitos.",
+        "jandaiaTip": "Observe o apoio pastoral de Dom Aloísio Lorscheider à reorganização pública dos povos indígenas nos anos 1980.",
+        "whySourceSaysThis": "Confrontar discursos estatais de modernização com demandas por direitos humanos, redemocratização e demarcação de terras.",
+        "historicalFact": "O período 1964–1985 articulou projetos estatais de modernização com repressão política e novas frentes de luta por direitos."
+      }
+    },
+    {
+      "id": "ch-v2-u4-03",
+      "nodeId": "u4-n3-ciclo-coroneis",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EM13CHS603",
+      "claimId": "CL-044",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Na história política recente do Ceará, o que caracteriza o chamado \"Ciclo dos Coronéis\"?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A reconfiguração de lideranças e acordos políticos estaduais durante o regime militar e a transição democrática."
+          },
+          {
+            "id": "opt-b",
+            "text": "Uma expedição militar neerlandesa do século XVII."
+          },
+          {
+            "id": "opt-c",
+            "text": "A criação dos primeiros campos de concentração em 1915."
+          },
+          {
+            "id": "opt-d",
+            "text": "O fechamento do porto de Fortaleza em 1881."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "O Ciclo dos Coronéis (como Virgílio Távora, César Cals e Adauto Bezerra) articulou alianças regionais antes da ascensão da Geração Cambeba.",
+        "jandaiaTip": "Compare as formas de poder oligárquico da Primeira República com os arranjos do pós-1964.",
+        "whySourceSaysThis": "O Ciclo dos Coronéis (como Virgílio Távora, César Cals e Adauto Bezerra) articulou alianças regionais antes da ascensão da Geração Cambeba.",
+        "historicalFact": "O Ciclo dos Coronéis (como Virgílio Távora, César Cals e Adauto Bezerra) articulou alianças regionais antes da ascensão da Geração Cambeba."
+      }
+    },
+    {
+      "id": "ch-v2-u4-04",
+      "nodeId": "u4-n4-geracao-cambeba-pos",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EF09HI36",
+      "claimId": "CL-044",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Que mudança de projeto marcou a passagem do Ciclo dos Coronéis para a Geração Cambeba (a partir de 1987) e o Pós-Cambeba?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "A adoção de um discurso tecnocrático-empresarial de modernização fiscal/educacional, seguido por novas disputas políticas do ciclo de Cid Gomes ao embate Camilo Santana × Eunício Oliveira."
+          },
+          {
+            "id": "opt-b",
+            "text": "O retorno ao regime monárquico imperial no Ceará."
+          },
+          {
+            "id": "opt-c",
+            "text": "A dissolução do governo estadual e reanexação a Pernambuco."
+          },
+          {
+            "id": "opt-d",
+            "text": "A suspensão das eleições estaduais após 1988."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "A história recente do Ceará combina mudanças de gestão pública com realinhamentos de coalizões políticas estaduais.",
+        "jandaiaTip": "Em temas recentes, diferencie fatos políticos verificáveis de opiniões partidárias.",
+        "whySourceSaysThis": "A história recente do Ceará combina mudanças de gestão pública com realinhamentos de coalizões políticas estaduais.",
+        "historicalFact": "A história recente do Ceará combina mudanças de gestão pública com realinhamentos de coalizões políticas estaduais."
+      }
+    },
+    {
+      "id": "ch-v2-u4-05",
+      "nodeId": "u4-n5-cultura-cotidiano-patrimonio",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EM13CHS104",
+      "claimId": "CL-045",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Por que a historiografia atual inclui temas como intelectualidade, \"molecagem\" (humor popular) e futebol ao estudar o Ceará contemporâneo?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Porque práticas culturais, cotidianas e esportivas ajudam a compreender identidades sociais, formas de sociabilidade e disputas de representação."
+          },
+          {
+            "id": "opt-b",
+            "text": "Porque não existem documentos políticos ou econômicos após 1945."
+          },
+          {
+            "id": "opt-c",
+            "text": "Para substituir totalmente a análise crítica de fontes primárias por piadas."
+          },
+          {
+            "id": "opt-d",
+            "text": "Porque futebol é um fenômeno exclusivo do século XVII no Ceará."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "História cultural e cotidiana amplia o olhar sobre o passado, sempre problematizando estereótipos midiáticos.",
+        "jandaiaTip": "Conecte cultura e patrimônio ao papel do Museu do Ceará, MIS-CE, CDMAC e Geopark Araripe.",
+        "whySourceSaysThis": "História cultural e cotidiana amplia o olhar sobre o passado, sempre problematizando estereótipos midiáticos.",
+        "historicalFact": "História cultural e cotidiana amplia o olhar sobre o passado, sempre problematizando estereótipos midiáticos."
+      }
+    },
+    {
+      "id": "ch-v2-u4-06",
+      "nodeId": "u4-n7-revisao-u4",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EM13CHS503",
+      "claimId": "CL-043",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Na síntese da Unidade 4 (1945–séc. XXI), qual é a relação entre memória, patrimônio e cidadania no Ceará?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Preservar patrimônios materiais, imateriais, indígenas e científicos permite reconhecer múltiplas memórias e fortalecer direitos democráticos."
+          },
+          {
+            "id": "opt-b",
+            "text": "A memória pública deve registrar exclusivamente governantes do período imperial."
+          },
+          {
+            "id": "opt-c",
+            "text": "Divulgação científica não tem nenhuma relação com história regional."
+          },
+          {
+            "id": "opt-d",
+            "text": "A redemocratização impediu o tombamento de lugares de memória dolorosa."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "A Unidade 4 articula urbanização, ditadura, política contemporânea, cultura e preservação patrimonial.",
+        "jandaiaTip": "Pense na ponte entre o passado analisado e os desafios cidadãos do presente.",
+        "whySourceSaysThis": "A Unidade 4 articula urbanização, ditadura, política contemporânea, cultura e preservação patrimonial.",
+        "historicalFact": "A Unidade 4 articula urbanização, ditadura, política contemporânea, cultura e preservação patrimonial."
+      }
+    },
+    {
+      "id": "ch-v2-u4-07",
+      "nodeId": "u4-n8-teste-final",
+      "challengeType": "MULTIPLE_CHOICE_CONCEPT",
+      "minStage": "EF2",
+      "controversyDepth": "introductory",
+      "bnccCode": "EM13CHS606",
+      "claimId": "CL-045",
+      "sourceId": null,
+      "abstractOnly": true,
+      "singleSource": true,
+      "prompt": "Ao percorrer as 4 Unidades de História do Ceará (Pré-história ao século XXI), qual princípio metodológico sintetiza a proposta do Ape-Açu?",
+      "payload": {
+        "options": [
+          {
+            "id": "opt-a",
+            "text": "Articular contexto temporal, análise crítica de fontes primárias e reconhecimento de múltiplos sujeitos históricos sem anacronismos."
+          },
+          {
+            "id": "opt-b",
+            "text": "Decorar datas isoladas sem questionar autoria nem intenção dos documentos."
+          },
+          {
+            "id": "opt-c",
+            "text": "Tratar a seca apenas como destino natural inevitável e imutável."
+          },
+          {
+            "id": "opt-d",
+            "text": "Aceitar mitos de origem únicos como verdades absolutas e consensuais."
+          }
+        ],
+        "correctOptionId": "opt-a"
+      },
+      "explanation": {
+        "summary": "As 4 Unidades (Colônia, Império, Primeira República/Vargas e Contemporâneo) consolidam leitura histórica crítica e rigor curricular.",
+        "jandaiaTip": "Parabéns por chegar à Avaliação Final Integrada do curso!",
+        "whySourceSaysThis": "As 4 Unidades (Colônia, Império, Primeira República/Vargas e Contemporâneo) consolidam leitura histórica crítica e rigor curricular.",
+        "historicalFact": "As 4 Unidades (Colônia, Império, Primeira República/Vargas e Contemporâneo) consolidam leitura histórica crítica e rigor curricular."
       }
     }
   ]

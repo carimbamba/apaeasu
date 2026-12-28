@@ -33,8 +33,8 @@ export function validateCurriculumIntegrity(): {
   const errors: string[] = [];
   const glossario = JSON.parse(fs.readFileSync(GLOSSARIO_PATH, 'utf8')) as GlossarioFile;
 
-  // 1. Validate 30 claims CL-001..CL-030
-  const expectedClaims = Array.from({ length: 30 }, (_, i) => `CL-${String(i + 1).padStart(3, '0')}`);
+  // 1. Validate 45 claims CL-001..CL-045 (original CL-001..CL-030 + Airton de Farias 4-unit expansion CL-031..CL-045)
+  const expectedClaims = Array.from({ length: 45 }, (_, i) => `CL-${String(i + 1).padStart(3, '0')}`);
   const claimMap = new Map(CEARA_PILOT_COURSE.claims.map((c) => [c.id, c]));
   for (const id of expectedClaims) {
     const claim = claimMap.get(id);
@@ -49,22 +49,22 @@ export function validateCurriculumIntegrity(): {
       }
     }
   }
-  if (CEARA_PILOT_COURSE.claims.length !== 30) {
-    errors.push(`Esperados 30 claims, encontrados ${CEARA_PILOT_COURSE.claims.length}`);
+  if (CEARA_PILOT_COURSE.claims.length !== 45) {
+    errors.push(`Esperados 45 claims, encontrados ${CEARA_PILOT_COURSE.claims.length}`);
   }
 
-  // 2. Validate 9 primary sources PS-01..PS-09
-  const expectedSources = Array.from({ length: 9 }, (_, i) => `PS-${String(i + 1).padStart(2, '0')}`);
+  // 2. Validate 12 primary sources PS-01..PS-12
+  const expectedSources = Array.from({ length: 12 }, (_, i) => `PS-${String(i + 1).padStart(2, '0')}`);
   const sourceMap = new Map(CEARA_PILOT_COURSE.primarySources.map((s) => [s.id, s]));
   for (const id of expectedSources) {
     if (!sourceMap.has(id)) {
       errors.push(`Fonte primária ausente: ${id}`);
     }
   }
-  if (CEARA_PILOT_COURSE.primarySources.length !== 9) {
-    errors.push(`Esperadas 9 fontes primárias, encontradas ${CEARA_PILOT_COURSE.primarySources.length}`);
+  if (CEARA_PILOT_COURSE.primarySources.length !== 12) {
+    errors.push(`Esperadas 12 fontes primárias, encontradas ${CEARA_PILOT_COURSE.primarySources.length}`);
   }
-  for (const abstractId of ['PS-02', 'PS-07', 'PS-09']) {
+  for (const abstractId of ['PS-02', 'PS-07', 'PS-09', 'PS-10', 'PS-11', 'PS-12']) {
     if (!sourceMap.get(abstractId)?.abstractOnly) {
       errors.push(`${abstractId} deve estar marcada com abstractOnly = true`);
     }
@@ -72,6 +72,14 @@ export function validateCurriculumIntegrity(): {
   for (const singleId of ['PS-01', 'PS-04']) {
     if (!sourceMap.get(singleId)?.singleSource) {
       errors.push(`${singleId} deve estar marcada com singleSource = true`);
+    }
+  }
+
+  // 2b. Validate all 4 units are present in sections and nodes
+  const unitSet = new Set(CEARA_PILOT_COURSE.nodes.map((n) => n.unitIndex));
+  for (const u of [1, 2, 3, 4]) {
+    if (!unitSet.has(u)) {
+      errors.push(`Unidade ${u} ausente em CEARA_PILOT_COURSE.nodes`);
     }
   }
 
@@ -194,6 +202,7 @@ export function validateCurriculumIntegrity(): {
     ok: errors.length === 0,
     errors,
     summary: {
+      units: unitSet.size,
       nodes: CEARA_PILOT_COURSE.nodes.length,
       challenges: CEARA_PILOT_COURSE.challenges.length,
       challengeTypes: coveredTypes.size,

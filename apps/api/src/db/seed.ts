@@ -365,6 +365,24 @@ export function seedDatabase(db: DatabaseSync): {
       );
     }
 
+    // Remove obsolete nodes/challenges from previous curriculum layouts on re-seed
+    const activeNodeIds = CEARA_PILOT_COURSE.nodes.map((n) => n.id);
+    const activeChallengeIds = CEARA_PILOT_COURSE.challenges.map((c) => c.id);
+    if (activeChallengeIds.length > 0) {
+      const chPlaceholders = activeChallengeIds.map(() => '?').join(',');
+      db.prepare(
+        `DELETE FROM challenges_bank
+         WHERE node_id IN (SELECT id FROM curriculum_nodes WHERE course_id = ?)
+           AND id NOT IN (${chPlaceholders})`,
+      ).run(pilot.id, ...activeChallengeIds);
+    }
+    if (activeNodeIds.length > 0) {
+      const nPlaceholders = activeNodeIds.map(() => '?').join(',');
+      db.prepare(
+        `DELETE FROM curriculum_nodes WHERE course_id = ? AND id NOT IN (${nPlaceholders})`,
+      ).run(pilot.id, ...activeNodeIds);
+    }
+
     // 4. Seed feature flags and experiments (Section 7.5)
     const flags: Array<{
       key: string;

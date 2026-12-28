@@ -176,7 +176,7 @@ export function createSession(
     unlimitedHeartsShieldOff: user.unlimitedHeartsShieldOff,
     schoolsMode: user.schoolsMode,
     isBeginner: user.sessionCount < 3,
-    isFinalLevel: nodeRow?.unit_index === 3 && nodeRow.node_type === 'unit_test',
+    isFinalLevel: nodeRow?.unit_index === 4 && nodeRow.node_type === 'unit_test',
   });
 
   if (
@@ -211,10 +211,11 @@ export function createSession(
          ORDER BY cn.unit_index ASC, cb.id ASC`,
       )
       .all(req.courseId) as unknown as ChallengeBankRow[];
-    // Pick up to 10 distributed across units 1-3
+    // Pick up to 10 distributed across units 1-4 (3 + 3 + 2 + 2)
     const picked: ChallengeBankRow[] = [];
-    for (const u of [1, 2, 3]) {
-      const unitSlice = allRows.filter((r) => r.id.includes(`-u${u}-`)).slice(0, u === 2 ? 4 : 3);
+    for (const u of [1, 2, 3, 4]) {
+      const take = u <= 2 ? 3 : 2;
+      const unitSlice = allRows.filter((r) => r.id.includes(`-u${u}-`)).slice(0, take);
       picked.push(...unitSlice);
     }
     challenges = (picked.length > 0 ? picked : allRows.slice(0, 10)).map(mapChallengeRow);

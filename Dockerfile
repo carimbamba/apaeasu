@@ -13,6 +13,7 @@ RUN npm ci --ignore-scripts
 COPY packages/shared ./packages/shared
 COPY apps/api ./apps/api
 COPY apps/mobile ./apps/mobile
+COPY scripts ./scripts
 
 RUN npm run build
 
@@ -31,6 +32,7 @@ COPY --from=builder /app/packages/shared/package.json ./packages/shared/package.
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder /app/apps/api ./apps/api
 COPY --from=builder /app/apps/mobile/dist ./apps/mobile/dist
+COPY --from=builder /app/scripts ./scripts
 
 RUN mkdir -p /var/data /app/node_modules/@ape-acu && \
     ln -s /app/packages/shared /app/node_modules/@ape-acu/shared

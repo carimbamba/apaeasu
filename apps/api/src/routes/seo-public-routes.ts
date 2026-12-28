@@ -564,7 +564,7 @@ function buildHistoriaDoCearaHtml(origin: string): string {
   const faq = [
     {
       q: 'O ambiente Conteúdo é suficiente para estudar para ENEM, UECE e IFCE?',
-      a: 'Sim. A superfície (Conteúdo) reúne as 3 unidades piloto alinhadas às habilidades da BNCC, com filtros de foco de prova (BNCC, ENEM, UECE e IFCE), revisão espaçada sem perda de corações e leitura dirigida de fontes.',
+      a: 'Sim. A superfície (Conteúdo) reúne as 4 unidades alinhadas à divisão historiográfica de História do Ceará (Pré-história ao séc. XXI) e às 37 habilidades da BNCC, com filtros de foco de prova (BNCC, ENEM, UECE e IFCE), revisão espaçada sem perda de corações e leitura dirigida de fontes.',
     },
     {
       q: 'Qual é a diferença entre os ambientes Conteúdo e Pesquisa?',
@@ -691,7 +691,7 @@ function buildGlossarioIndexHtml(origin: string): string {
     canonicalPath: '/glossario',
     title: 'Glossário e Fontes Primárias de História do Ceará — Ape-Açu',
     description:
-      'Consulte 20 conceitos históricos com páginas individuais, marcos cronológicos e 9 fontes primárias catalogadas para História do Ceará (BNCC, ENEM e UECE).',
+      `Consulte ${INDEXED_TERMS.length} conceitos históricos com páginas individuais, marcos cronológicos e ${INDEXED_SOURCES.length} fontes primárias catalogadas para História do Ceará (BNCC, ENEM e UECE).`,
     breadcrumbs: [
       { name: 'Início', path: '/' },
       { name: 'Glossário e Fontes', path: '/glossario' },

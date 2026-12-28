@@ -76,7 +76,7 @@ export default function CertificatesScreen() {
           A elegibilidade é validada exclusivamente no servidor com base no seu progresso real.
         </Text>
         <View style={styles.chipRow}>
-          {(['1', '2', '3'] as const).map((unit) => (
+          {(['1', '2', '3', '4'] as const).map((unit) => (
             <Pressable
               key={unit}
               onPress={() => void handleIssue('content_unit', unit)}

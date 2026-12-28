@@ -154,7 +154,7 @@ describe('API Contract (32 endpoints), SQLite 22 tables and Idempotency-Key', ()
       { token: activeToken },
     );
     assert.equal(pathRes.status, 200);
-    assert.equal(pathRes.data.nodes.length, 22);
+    assert.equal(pathRes.data.nodes.length, 38);
     assert.ok(pathRes.data.prefetchedSessions.length >= 3);
 
     // Guard check: locked node returns 403 LOCKED
