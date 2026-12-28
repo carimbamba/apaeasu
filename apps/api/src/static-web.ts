@@ -3,6 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
+import { resolvePublicOrigin, safeJsonLd } from './routes/seo-public-routes.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -54,7 +55,27 @@ const KNOWN_SPA_EXACT = new Set([
 
 const KNOWN_SPA_PREFIXES = ['/lesson/', '/research/'];
 
-const NOINDEX_ROUTES = ['/onboarding', '/auth', '/settings', '/lesson/'];
+const NOINDEX_ROUTES = [
+  '/onboarding',
+  '/auth',
+  '/settings',
+  '/lesson/',
+  '/learn',
+  '/research',
+  '/practice-hub',
+  '/leaderboard',
+  '/quests',
+  '/profile',
+  '/glossary',
+  '/sections',
+  '/placement',
+  '/plans',
+  '/shop',
+  '/social',
+  '/certificates',
+  '/teams',
+  '/teacher',
+];
 
 export function resolveDefaultWebDistDir(): string {
   return path.resolve(__dirname, '../../mobile/dist');
@@ -132,6 +153,7 @@ function sendPrecompressedBuffer(
   contentType: string,
   cacheControl: string,
   entry: PrecompressedPayload,
+  injectNoIndex: boolean = false,
 ): void {
   const isHtml = contentType.startsWith('text/html');
   const headers: Record<string, string> = {
@@ -139,6 +161,9 @@ function sendPrecompressedBuffer(
     'Cache-Control': cacheControl,
     ...buildSecurityHeaders(req, isHtml),
   };
+  if (injectNoIndex) {
+    headers['X-Robots-Tag'] = 'noindex, follow';
+  }
 
   let payload = entry.raw;
   if (entry.raw.length >= 512) {
@@ -165,7 +190,7 @@ function sendPrecompressedBuffer(
 const SPA_DESCRIPTION =
   'Plataforma interativa e aberta para aprender História do Ceará e da Educação Básica (BNCC) com leitura crítica de fontes primárias, glossário histórico e pesquisa orientada.';
 
-const SPA_JSON_LD = JSON.stringify({
+const SPA_JSON_LD = safeJsonLd({
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -187,7 +212,7 @@ const SPA_JSON_LD = JSON.stringify({
   ],
 });
 
-function enhanceSpaHtml(html: string, injectNoIndex: boolean): string {
+function enhanceSpaHtml(html: string, origin: string, injectNoIndex: boolean): string {
   let out = html;
   if (out.includes('<html lang="en">')) {
     out = out.replace('<html lang="en">', '<html lang="pt-BR">');
@@ -199,25 +224,35 @@ function enhanceSpaHtml(html: string, injectNoIndex: boolean): string {
     );
   }
   if (!out.includes('name="description"') && out.includes('</head>')) {
-    const seoHead = [
+    const ogImageUrl = `${origin}/og-ape-acu.png`;
+    const seoHeadLines = [
       `  <meta name="description" content="${SPA_DESCRIPTION}" />`,
       '  <meta name="theme-color" content="#167956" />',
       '  <meta property="og:title" content="Ape-Açu — História do Ceará e BNCC" />',
       `  <meta property="og:description" content="${SPA_DESCRIPTION}" />`,
       '  <meta property="og:type" content="website" />',
       '  <meta property="og:locale" content="pt_BR" />',
-      '  <meta name="twitter:card" content="summary" />',
+      `  <meta property="og:image" content="${ogImageUrl}" />`,
+      '  <meta property="og:image:width" content="1200" />',
+      '  <meta property="og:image:height" content="630" />',
+      '  <meta property="og:image:alt" content="Ape-Açu — História do Ceará e Educação Básica (BNCC)" />',
+      '  <meta name="twitter:card" content="summary_large_image" />',
       '  <meta name="twitter:title" content="Ape-Açu — História do Ceará e BNCC" />',
       `  <meta name="twitter:description" content="${SPA_DESCRIPTION}" />`,
-      `  <script type="application/ld+json">${SPA_JSON_LD}</script>`,
-      '  <style>html, body { background-color: #FAF6EE; color: #1B231E; }</style>',
-    ].join('\n');
-    out = out.replace('</head>', `${seoHead}\n</head>`);
+      `  <meta name="twitter:image" content="${ogImageUrl}" />`,
+      '  <style>html, body { background-color: #FAF6EE; color: #1B231E; } :focus-visible { outline: 2px solid #134B6B; outline-offset: 2px; }</style>',
+    ];
+    // SEO-04: Avoid duplicating canonical/Course JSON-LD on authenticated noindex SPA routes
+    if (!injectNoIndex) {
+      seoHeadLines.unshift(`  <link rel="canonical" href="${origin}/" />`);
+      seoHeadLines.push(`  <script type="application/ld+json">${SPA_JSON_LD}</script>`);
+    }
+    out = out.replace('</head>', `${seoHeadLines.join('\n')}\n</head>`);
   }
   if (out.includes('You need to enable JavaScript to run this app.')) {
     out = out.replace(
       /<noscript>[^<]*You need to enable JavaScript to run this app\.[^<]*<\/noscript>/,
-      `<noscript><main style="max-width:680px;margin:40px auto;padding:24px;background:#fff;border:1px solid #dfd5c0;border-radius:16px;font-family:system-ui,sans-serif;line-height:1.6"><h1 style="color:#167956;margin-top:0">Ape-Açu — História do Ceará e Educação Básica (BNCC)</h1><p>${SPA_DESCRIPTION}</p><p>Para usar a trilha interativa e a Mesa de Análise Documental, ative o JavaScript no navegador ou acesse nossas páginas públicas:</p><nav style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><a href="/historia-do-ceara" style="color:#134b6b;font-weight:700">Curso de História do Ceará</a> · <a href="/glossario-publico" style="color:#134b6b;font-weight:700">Glossário e Fontes</a> · <a href="/professores" style="color:#134b6b;font-weight:700">Para Professores</a> · <a href="/onboarding" style="color:#167956;font-weight:700">Começar gratuitamente</a></nav></main></noscript>`,
+      `<noscript><main style="max-width:680px;margin:40px auto;padding:24px;background:#fff;border:1px solid #dfd5c0;border-radius:16px;font-family:system-ui,sans-serif;line-height:1.6"><h1 style="color:#167956;margin-top:0">Ape-Açu — História do Ceará e Educação Básica (BNCC)</h1><p>${SPA_DESCRIPTION}</p><p>Para usar a trilha interativa e a Mesa de Análise Documental, ative o JavaScript no navegador ou acesse nossas páginas públicas:</p><nav style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><a href="/historia-do-ceara" style="color:#134b6b;font-weight:700">Curso de História do Ceará</a> · <a href="/glossario" style="color:#134b6b;font-weight:700">Glossário e Fontes</a> · <a href="/professores" style="color:#134b6b;font-weight:700">Para Professores</a> · <a href="/onboarding" style="color:#167956;font-weight:700">Começar gratuitamente</a></nav></main></noscript>`,
     );
   }
   if (injectNoIndex && !out.includes('name="robots"')) {
@@ -230,15 +265,16 @@ function enhanceSpaHtml(html: string, injectNoIndex: boolean): string {
 
 function getCachedEnhancedHtml(
   filePath: string,
+  origin: string,
   mtimeMs: number,
   injectNoIndex: boolean,
 ): PrecompressedPayload {
-  const cacheKey = `${filePath}:${mtimeMs}:${injectNoIndex ? '1' : '0'}`;
+  const cacheKey = `${filePath}:${origin}:${mtimeMs}:${injectNoIndex ? '1' : '0'}`;
   const cached = htmlCache.get(cacheKey);
   if (cached) return cached;
 
   const rawHtml = fs.readFileSync(filePath, 'utf8');
-  const enhanced = enhanceSpaHtml(rawHtml, injectNoIndex);
+  const enhanced = enhanceSpaHtml(rawHtml, origin, injectNoIndex);
   const entry = precompressPayload(Buffer.from(enhanced, 'utf8'));
 
   if (htmlCache.size >= MAX_HTML_CACHE_ENTRIES) {
@@ -264,8 +300,9 @@ function sendStaticFile(
   const isHead = (req.method ?? 'GET').toUpperCase() === 'HEAD';
 
   if (ext === '.html') {
-    const entry = getCachedEnhancedHtml(filePath, stat.mtimeMs, injectNoIndex);
-    sendPrecompressedBuffer(req, res, 200, contentType, cacheControl, entry);
+    const origin = resolvePublicOrigin(req);
+    const entry = getCachedEnhancedHtml(filePath, origin, stat.mtimeMs, injectNoIndex);
+    sendPrecompressedBuffer(req, res, 200, contentType, cacheControl, entry, injectNoIndex);
     return;
   }
 

@@ -141,6 +141,7 @@ export default function ResearchScreen() {
   return (
     <ScreenShell
       environment="research"
+      hideEnvPills
       title="Ambiente Pesquisa"
       subtitle="Camada submersa do iceberg: ofício de historiador, Olimpíadas (ONHB) e crítica de fontes primárias."
     >
@@ -524,7 +525,14 @@ const styles = StyleSheet.create({
   bannerBody: { fontSize: 13, lineHeight: 19 },
   voiceRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 4 },
   voiceLabel: { fontSize: 12, fontWeight: '700' },
-  voiceChip: { borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
+  voiceChip: {
+    borderWidth: 1.5,
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    minHeight: 38,
+    justifyContent: 'center',
+  },
   sectionBlock: { gap: 10 },
   sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 },
   sectionTitle: { fontSize: 17, fontWeight: '800' },

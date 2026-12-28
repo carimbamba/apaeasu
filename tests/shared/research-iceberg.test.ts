@@ -82,6 +82,40 @@ describe('Iceberg Research Bundle & Grading', () => {
     assert.equal(weakEval.socraticQuestion, dossier.socraticHints.escolar);
   });
 
+  it('blocks keyword stuffing, accepts semantic synonyms, and attaches missingHint for unmet rubric criteria', () => {
+    const dossier = RESEARCH_BUNDLE.dossiers.find((d) => d.id === 'dos-social-jangadeiros')!;
+    const relevantIds = dossier.documents
+      .flatMap((d) => d.highlightSegments)
+      .filter((s) => s.isRelevantEvidence)
+      .map((s) => s.id);
+
+    // Repeated keywords without lexical diversity or sentence structure must score 0 on Step 4
+    const stuffingEval = evaluateResearchDossier(dossier, {
+      selectedOptionStep1: dossier.step1ExternalCritique.correctOptionId,
+      selectedSegmentIds: relevantIds,
+      selectedOptionStep3: dossier.step3Comparison.correctOptionId,
+      opinionText:
+        'fortaleza jangadeiro silencio memoria protagonismo fortaleza jangadeiro silencio memoria protagonismo fortaleza jangadeiro silencio memoria protagonismo fortaleza jangadeiro silencio memoria protagonismo',
+      voiceMode: 'escolar',
+    });
+    assert.equal(stuffingEval.step4Score, 0);
+    assert.ok(stuffingEval.textualityWarning && stuffingEval.textualityWarning.length > 0);
+    assert.ok(stuffingEval.rubricBreakdown.every((r) => !r.met && Boolean(r.missingHint)));
+
+    // Well-structured text using synonyms ("silenciamento", "atuacao", "camadas populares", "comercio interno")
+    const synonymEval = evaluateResearchDossier(dossier, {
+      selectedOptionStep1: dossier.step1ExternalCritique.correctOptionId,
+      selectedSegmentIds: relevantIds,
+      selectedOptionStep3: dossier.step3Comparison.correctOptionId,
+      opinionText:
+        'No periodo de 1881 a 1884 em Fortaleza, o comercio interno de escravizados enfrentou a recusa dos jangadeiros e o registro da Sociedade Libertadora. Isso revela interesses politicos com silenciamento da atuacao de camadas populares e disputa de narrativas.',
+      voiceMode: 'vestibular',
+    });
+    assert.equal(synonymEval.textualityWarning, undefined);
+    assert.equal(synonymEval.step4Score, 35);
+    assert.equal(synonymEval.totalScore, 100);
+  });
+
   it('selects daily archive card deterministically for a given date', () => {
     const c1 = getDailyArchiveCardForDate(RESEARCH_BUNDLE, '2026-12-26');
     const c2 = getDailyArchiveCardForDate(RESEARCH_BUNDLE, '2026-12-26');

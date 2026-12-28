@@ -13,6 +13,7 @@ interface ScreenShellProps {
   showBack?: boolean;
   showTopBar?: boolean;
   showEnvStrip?: boolean;
+  hideEnvPills?: boolean;
   scrollable?: boolean;
   environment?: PlatformEnvironment;
   maxWidth?: number;
@@ -25,6 +26,7 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
   showBack = false,
   showTopBar = true,
   showEnvStrip,
+  hideEnvPills = false,
   scrollable = true,
   environment = 'content',
   maxWidth,
@@ -93,12 +95,14 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
       ) : null}
 
       {shouldShowEnvStrip && (
-      <View style={styles.envStrip}>
+      <View style={[styles.envStrip, hideEnvPills && { justifyContent: 'flex-end' }]}>
+        {!hideEnvPills && (
         <View style={styles.envPills}>
           <Pressable
             onPress={() => router.replace('/(tabs)/learn')}
             accessibilityRole="button"
             accessibilityLabel="Superfície: Conteúdo"
+            hitSlop={{ top: 4, bottom: 4, left: 2, right: 2 }}
             style={[
               styles.envPill,
               {
@@ -120,6 +124,7 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
             onPress={() => router.replace('/(tabs)/research')}
             accessibilityRole="button"
             accessibilityLabel="Submerso: Pesquisa"
+            hitSlop={{ top: 4, bottom: 4, left: 2, right: 2 }}
             style={[
               styles.envPill,
               {
@@ -138,11 +143,13 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
             </Text>
           </Pressable>
         </View>
+        )}
 
         <Pressable
           onPress={() => setQuickRefVisible(true)}
           accessibilityRole="button"
           accessibilityLabel="Consulta Rápida"
+          hitSlop={{ top: 4, bottom: 4, left: 2, right: 2 }}
           style={[
             styles.quickRefBtn,
             {
@@ -245,8 +252,10 @@ const styles = StyleSheet.create({
   envPill: {
     borderWidth: 1.5,
     borderRadius: 999,
-    paddingHorizontal: 11,
-    paddingVertical: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    minHeight: 38,
+    justifyContent: 'center',
   },
   envPillText: {
     fontSize: 12,
@@ -255,8 +264,10 @@ const styles = StyleSheet.create({
   quickRefBtn: {
     borderWidth: 1.5,
     borderRadius: 10,
-    paddingHorizontal: 11,
-    paddingVertical: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    minHeight: 38,
+    justifyContent: 'center',
   },
   quickRefText: {
     fontSize: 12,
@@ -290,7 +301,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 10,
     paddingHorizontal: 12,
-    paddingVertical: 7,
+    paddingVertical: 8,
+    minHeight: 38,
+    justifyContent: 'center',
   },
   backText: { fontSize: 13, fontWeight: '700' },
   headerTitles: { flex: 1, gap: 2 },

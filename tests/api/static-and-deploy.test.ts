@@ -55,16 +55,25 @@ describe('Static Web SPA serving, traversal guard and configurable CORS', () => 
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   });
 
-  it('serves index.html on / and SPA fallback routes without extension', async () => {
+  it('serves SSR showcase on / and index.html on SPA fallback routes without extension', async () => {
     const rootRes = await fetch(`${baseUrl}/`);
     assert.equal(rootRes.status, 200);
     assert.match(rootRes.headers.get('content-type') ?? '', /text\/html/);
-    assert.equal(rootRes.headers.get('cache-control'), 'no-cache');
-    assert.match(await rootRes.text(), /Ape-Acu SPA/);
+    const rootHtml = await rootRes.text();
+    assert.match(rootHtml, /<h1[^>]*>/);
+    assert.match(rootHtml, /<link rel="canonical" href="http/);
+
+    const onboardingRes = await fetch(`${baseUrl}/onboarding`);
+    assert.equal(onboardingRes.status, 200);
+    assert.match(onboardingRes.headers.get('content-type') ?? '', /text\/html/);
+    assert.equal(onboardingRes.headers.get('cache-control'), 'no-cache');
+    assert.equal(onboardingRes.headers.get('x-robots-tag'), 'noindex, follow');
+    assert.match(await onboardingRes.text(), /Ape-Acu SPA/);
 
     const spaRes = await fetch(`${baseUrl}/lesson/sess_123`);
     assert.equal(spaRes.status, 200);
     assert.match(spaRes.headers.get('content-type') ?? '', /text\/html/);
+    assert.equal(spaRes.headers.get('x-robots-tag'), 'noindex, follow');
     assert.match(await spaRes.text(), /Ape-Acu SPA/);
   });
 

@@ -1,15 +1,18 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { TAXONOMY_MANIFEST } from '@ape-acu/shared';
+import { CEARA_PILOT_COURSE, TAXONOMY_MANIFEST, type QuestsResponse } from '@ape-acu/shared';
 import { MascotJandaia } from '../../src/components/MascotJandaia';
 import { ScreenShell } from '../../src/components/ui/ScreenShell';
+import { apiClient } from '../../src/services/api-client';
 import { useAppStore } from '../../src/state/app-store';
 import { AVATAR_PRESETS, STAGE_LABELS, formatDatePtBr } from '../../src/theme/tokens';
 
 export default function ProfileScreen() {
   const router = useRouter();
   const {
+    authToken,
+    simulatedOffline,
     user,
     streakData,
     xpSummaries7d,
@@ -20,6 +23,36 @@ export default function ProfileScreen() {
     palette,
   } = useAppStore();
   const [msg, setMsg] = useState<string | null>(null);
+  const [quests, setQuests] = useState<QuestsResponse | null>(null);
+
+  useEffect(() => {
+    if (!authToken || simulatedOffline) return;
+    apiClient
+      .getQuests(authToken, false)
+      .then(setQuests)
+      .catch(() => undefined);
+  }, [authToken, simulatedOffline]);
+
+  const unlockedSources = useMemo(() => {
+    const passedUnits = new Set(
+      (coursePath?.nodes ?? [])
+        .filter((n) => n.state === 'passed' || n.state === 'legendary')
+        .map((n) => n.unitIndex),
+    );
+    return CEARA_PILOT_COURSE.primarySources.map((src) => ({
+      ...src,
+      unlocked: passedUnits.has(src.unitIndex),
+    }));
+  }, [coursePath?.nodes]);
+
+  const unlockedSourceCount = unlockedSources.filter((s) => s.unlocked).length;
+  const dailyDone = quests ? quests.daily.filter((q) => q.currentValue >= q.targetValue).length : 0;
+  const dailyTotal = quests ? quests.daily.length : 0;
+  const claimableCount = quests
+    ? [...quests.daily, quests.monthly, quests.friendsWeekly].filter(
+        (q) => q.currentValue >= q.targetValue && !q.rewardClaimed,
+      ).length
+    : 0;
 
   const bnccStats = useMemo(() => {
     const nodes = coursePath?.nodes ?? [];
@@ -80,7 +113,7 @@ export default function ProfileScreen() {
   };
 
   return (
-    <ScreenShell title={user.displayName} subtitle={`${STAGE_LABELS[user.stagePreference] ?? user.stagePreference} • Desde ${formatDatePtBr(user.createdAt)}`}>
+    <ScreenShell hideEnvPills title={user.displayName} subtitle={`${STAGE_LABELS[user.stagePreference] ?? user.stagePreference} • Desde ${formatDatePtBr(user.createdAt)}`}>
       <View style={[styles.heroCard, { backgroundColor: palette.surface, borderColor: palette.border }]}>
         <View style={[styles.avatarCircle, { backgroundColor: currentAvatar.color }]}>
           <Text style={styles.avatarBadge}>{currentAvatar.badge}</Text>
@@ -137,12 +170,20 @@ export default function ProfileScreen() {
           <Text style={[styles.actionChipText, { color: palette.info }]}>Amigos Bots</Text>
         </Pressable>
         <Pressable
+          onPress={() => router.push('/shop')}
+          accessibilityRole="button"
+          accessibilityLabel="Abrir loja de Sementes"
+          style={[styles.actionChip, { backgroundColor: palette.goldSoft }]}
+        >
+          <Text style={[styles.actionChipText, { color: palette.gold }]}>Loja SMT</Text>
+        </Pressable>
+        <Pressable
           onPress={() => router.push('/plans')}
           accessibilityRole="button"
           accessibilityLabel="Abrir planos fictícios"
-          style={[styles.actionChip, { backgroundColor: palette.goldSoft }]}
+          style={[styles.actionChip, { backgroundColor: palette.surfaceMuted }]}
         >
-          <Text style={[styles.actionChipText, { color: palette.gold }]}>Planos Fictícios</Text>
+          <Text style={[styles.actionChipText, { color: palette.text }]}>Planos Fictícios</Text>
         </Pressable>
         <Pressable
           onPress={() => router.push('/certificates' as never)}
@@ -270,6 +311,65 @@ export default function ProfileScreen() {
         </View>
       </View>
 
+      {/* UX-07: Live Missões do Dia card in 1 tap */}
+      <Pressable
+        onPress={() => router.push('/(tabs)/quests')}
+        accessibilityRole="button"
+        accessibilityLabel="Abrir missões do dia e recompensas"
+        style={[
+          styles.questsBanner,
+          {
+            backgroundColor: claimableCount > 0 ? palette.goldSoft : palette.surface,
+            borderColor: claimableCount > 0 ? palette.gold : palette.border,
+          },
+        ]}
+      >
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[styles.cardTitle, { color: claimableCount > 0 ? palette.gold : palette.text }]}>
+            Missões do Dia{dailyTotal > 0 ? ` • ${dailyDone}/${dailyTotal} concluídas` : ''}
+          </Text>
+          <Text style={[styles.achDesc, { color: palette.textSecondary }]}>
+            {claimableCount > 0
+              ? `${claimableCount} recompensa(s) pronta(s) para resgatar em SMT.`
+              : 'Acompanhe suas metas diárias, mensal e dupla semanal com bot.'}
+          </Text>
+        </View>
+        <Text style={{ fontSize: 13, fontWeight: '800', color: claimableCount > 0 ? palette.gold : palette.primary }}>
+          Abrir →
+        </Text>
+      </Pressable>
+
+      {/* UX-08: Meu Acervo — Linha do Tempo do Ceará */}
+      <View style={[styles.card, { backgroundColor: palette.surface, borderColor: palette.researchBorder }]}>
+        <Text style={[styles.cardTitle, { color: palette.researchAccent }]}>
+          Meu Acervo • Linha do Tempo do Ceará ({unlockedSourceCount}/{unlockedSources.length} fontes)
+        </Text>
+        <Text style={[styles.achDesc, { color: palette.textSecondary }]}>
+          Conclua níveis da trilha para desbloquear as fontes primárias catalogadas em ordem cronológica.
+        </Text>
+        <View style={styles.timelineList}>
+          {unlockedSources.map((src) => (
+            <View
+              key={src.id}
+              style={[
+                styles.timelineItem,
+                {
+                  backgroundColor: src.unlocked ? palette.researchAccentSoft : palette.bg,
+                  borderColor: src.unlocked ? palette.researchAccent : palette.border,
+                },
+              ]}
+            >
+              <Text style={{ fontSize: 11, fontWeight: '800', color: src.unlocked ? palette.researchAccent : palette.textMuted }}>
+                {src.unlocked ? '✓ Desbloqueada' : 'Bloqueada'} • {src.dateRangeBr} • Unidade {src.unitIndex}
+              </Text>
+              <Text style={{ fontSize: 13, fontWeight: '700', color: palette.text }}>
+                {src.id} — {src.title}
+              </Text>
+            </View>
+          ))}
+        </View>
+      </View>
+
       <View style={[styles.card, { backgroundColor: palette.surface, borderColor: palette.border }]}>
         <Text style={[styles.cardTitle, { color: palette.text }]}>
           Conquistas ({achievements.length})
@@ -364,4 +464,15 @@ const styles = StyleSheet.create({
   achBarTrack: { height: 6, borderRadius: 999, overflow: 'hidden', marginTop: 4 },
   achBarFill: { height: '100%', borderRadius: 999 },
   achMeta: { fontSize: 11 },
+  questsBanner: {
+    borderWidth: 1.5,
+    borderRadius: 14,
+    padding: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  timelineList: { gap: 8 },
+  timelineItem: { borderWidth: 1, borderRadius: 10, padding: 10, gap: 2 },
 });

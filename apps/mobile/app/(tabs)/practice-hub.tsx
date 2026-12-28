@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { CEARA_PILOT_COURSE, type SessionType, type UserMistakeRecord } from '@ape-acu/shared';
+import { CEARA_PILOT_COURSE, type QuestsResponse, type SessionType, type UserMistakeRecord } from '@ape-acu/shared';
 import { MascotJandaia } from '../../src/components/MascotJandaia';
 import { EmptyHeartsModal } from '../../src/components/modals/EmptyHeartsModal';
 import { ScreenShell } from '../../src/components/ui/ScreenShell';
@@ -80,6 +80,7 @@ export default function PracticeHubScreen() {
   } = useAppStore();
   const [mistakes, setMistakes] = useState<UserMistakeRecord[]>([]);
   const [totalOpenMistakes, setTotalOpenMistakes] = useState(0);
+  const [quests, setQuests] = useState<QuestsResponse | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [emptyHeartsVisible, setEmptyHeartsVisible] = useState(false);
   const [busyMode, setBusyMode] = useState<string | null>(null);
@@ -93,9 +94,20 @@ export default function PracticeHubScreen() {
         setTotalOpenMistakes(res.totalOpen);
       })
       .catch(() => undefined);
+    apiClient
+      .getQuests(authToken, false)
+      .then(setQuests)
+      .catch(() => undefined);
   }, [authToken, simulatedOffline]);
 
   const unlocked = Boolean(entitlements?.practiceHubUnlocked);
+  const dailyDone = quests ? quests.daily.filter((q) => q.currentValue >= q.targetValue).length : 0;
+  const dailyTotal = quests ? quests.daily.length : 0;
+  const claimableCount = quests
+    ? [...quests.daily, quests.monthly, quests.friendsWeekly].filter(
+        (q) => q.currentValue >= q.targetValue && !q.rewardClaimed,
+      ).length
+    : 0;
 
   const launchMode = async (mode: PracticeModeCard) => {
     if (!user) return;
@@ -125,9 +137,71 @@ export default function PracticeHubScreen() {
 
   return (
     <ScreenShell
+      hideEnvPills
       title="Oficina de Prática"
       subtitle="Revisão espaçada SM-2, fontes primárias e glossário histórico."
     >
+      {/* UX-08: Fast review hero (no heart loss) */}
+      <Pressable
+        disabled={busyMode !== null}
+        onPress={() => void launchMode(PRACTICE_MODES[0]!)}
+        accessibilityRole="button"
+        accessibilityLabel="Iniciar revisão rápida de 2 minutos sem perder corações"
+        style={[
+          styles.fastReviewCard,
+          { backgroundColor: palette.primarySoft, borderColor: palette.primary },
+        ]}
+      >
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[styles.fastEyebrow, { color: palette.primaryDark }]}>
+            REVISÃO RÁPIDA • 0 CORAÇÕES CONSUMIDOS
+          </Text>
+          <Text style={[styles.fastTitle, { color: palette.text }]}>
+            {totalOpenMistakes > 0
+              ? `Revisar ${totalOpenMistakes} conceito(s) pendente(s) (~2 min)`
+              : 'Revisão espaçada livre (~2 min)'}
+          </Text>
+        </View>
+        <Text style={[styles.fastCta, { color: palette.primaryDark }]}>Praticar →</Text>
+      </Pressable>
+
+      {/* UX-07: Compact Missões shortcut with live progress/claimable badge */}
+      <View style={styles.shortcutRow}>
+        <Pressable
+          onPress={() => router.push('/(tabs)/quests')}
+          accessibilityRole="button"
+          accessibilityLabel="Abrir missões do dia"
+          style={[
+            styles.shortcutBtn,
+            {
+              backgroundColor: claimableCount > 0 ? palette.goldSoft : palette.surface,
+              borderColor: claimableCount > 0 ? palette.gold : palette.border,
+            },
+          ]}
+        >
+          <Text style={[styles.shortcutTitle, { color: claimableCount > 0 ? palette.gold : palette.text }]}>
+            Missões do Dia{dailyTotal > 0 ? ` (${dailyDone}/${dailyTotal})` : ''}
+          </Text>
+          <Text style={[styles.shortcutSub, { color: palette.textSecondary }]}>
+            {claimableCount > 0
+              ? `${claimableCount} recompensa(s) pronta(s)!`
+              : 'Ver metas e dupla semanal →'}
+          </Text>
+        </Pressable>
+
+        <Pressable
+          onPress={() => router.push('/placement')}
+          accessibilityRole="button"
+          accessibilityLabel="Fazer teste de nivelamento"
+          style={[styles.shortcutBtn, { backgroundColor: palette.surface, borderColor: palette.border }]}
+        >
+          <Text style={[styles.shortcutTitle, { color: palette.text }]}>Nivelamento</Text>
+          <Text style={[styles.shortcutSub, { color: palette.textSecondary }]}>
+            Diagnosticar unidades →
+          </Text>
+        </Pressable>
+      </View>
+
       <MascotJandaia
         expression="thinking"
         speechTitle={
@@ -233,4 +307,29 @@ const styles = StyleSheet.create({
   dossierBtn: { borderWidth: 1.5, borderRadius: 16, padding: 14, gap: 4 },
   dossierTitle: { fontSize: 15, fontWeight: '800' },
   dossierSub: { fontSize: 13 },
+  fastReviewCard: {
+    borderWidth: 1.5,
+    borderRadius: 14,
+    padding: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  fastEyebrow: { fontSize: 10, fontWeight: '900', letterSpacing: 0.5 },
+  fastTitle: { fontSize: 14, fontWeight: '800' },
+  fastCta: { fontSize: 13, fontWeight: '900' },
+  shortcutRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  shortcutBtn: {
+    flex: 1,
+    minWidth: 150,
+    borderWidth: 1.5,
+    borderRadius: 14,
+    padding: 12,
+    minHeight: 56,
+    gap: 2,
+    justifyContent: 'center',
+  },
+  shortcutTitle: { fontSize: 13, fontWeight: '800' },
+  shortcutSub: { fontSize: 11, fontWeight: '600' },
 });

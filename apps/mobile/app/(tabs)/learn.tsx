@@ -44,6 +44,8 @@ export default function LearnScreen() {
   const [emptyHeartsVisible, setEmptyHeartsVisible] = useState(false);
   const [startingNodeId, setStartingNodeId] = useState<string | null>(null);
   const [examFocus, setExamFocus] = useState<ExamFocus>('ALL');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [archiveExpanded, setArchiveExpanded] = useState(false);
   const [archiveToday, setArchiveToday] = useState<DailyArchiveTodayResponse | null>(null);
   const [archiveFeedback, setArchiveFeedback] = useState<string | null>(null);
 
@@ -183,52 +185,140 @@ export default function LearnScreen() {
   };
 
   return (
-    <ScreenShell environment="content">
-      <MascotJandaia
-        expression="neutral"
-        speechTitle={activeNode ? `Próximo passo: ${activeNode.title}` : 'Trilha Ape-Açu'}
-        speechText={
-          activeNode?.jandaiaIntro ??
-          'Explore as fontes primárias e os marcos históricos do Ceará passo a passo.'
-        }
-      />
+    <ScreenShell environment="content" hideEnvPills>
+      {/* UX-01: Compact primary action card above the fold so PathTree starts immediately */}
+      {activeNode && (
+        <View
+          style={[
+            styles.continueCard,
+            { backgroundColor: palette.surface, borderColor: palette.primary },
+          ]}
+        >
+          <View style={styles.continueInfo}>
+            <Text style={[styles.continueEyebrow, { color: palette.primary }]}>
+              UNIDADE {activeNode.unitIndex} • PRÓXIMO PASSO
+            </Text>
+            <Text numberOfLines={1} style={[styles.continueTitle, { color: palette.text }]}>
+              {activeNode.title}
+            </Text>
+          </View>
+          <Pressable
+            disabled={startingNodeId !== null}
+            onPress={() => void launchNode(activeNode, false)}
+            accessibilityRole="button"
+            accessibilityLabel={`Continuar lição ${activeNode.title}`}
+            style={[styles.continueBtn, { backgroundColor: palette.primary }]}
+          >
+            <Text style={[styles.continueBtnText, { color: palette.primaryContrast }]}>
+              {startingNodeId === activeNode.id ? 'Abrindo...' : 'Continuar →'}
+            </Text>
+          </Pressable>
+        </View>
+      )}
 
-      <View style={styles.filterRow}>
-        <Text style={[styles.filterLabel, { color: palette.textSecondary }]}>Foco de prova:</Text>
-        {EXAM_FILTERS.map((f) => {
-          const active = examFocus === f.id;
-          return (
-            <Pressable
-              key={f.id}
-              onPress={() => setExamFocus(f.id)}
-              accessibilityRole="radio"
-              accessibilityState={{ checked: active }}
-              style={[
-                styles.filterChip,
-                {
-                  backgroundColor: active ? palette.primary : palette.surface,
-                  borderColor: active ? palette.primaryDark : palette.border,
-                },
-              ]}
-            >
-              <Text
-                style={{
-                  fontSize: 12,
-                  fontWeight: '800',
-                  color: active ? palette.primaryContrast : palette.text,
-                }}
-              >
-                {f.label}
-              </Text>
-            </Pressable>
-          );
-        })}
-        <Text style={[styles.filterCount, { color: palette.textMuted }]}>
-          {nodes.length}/{allNodes.length} nós
-        </Text>
+      {/* Compact contextual bar: only 2 contextual actions + exam filter toggle */}
+      <View style={styles.compactToolbar}>
+        <Pressable
+          onPress={() => setFiltersOpen((o) => !o)}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: filtersOpen }}
+          accessibilityLabel="Mostrar ou ocultar filtros de prova"
+          style={[
+            styles.toolbarChip,
+            {
+              backgroundColor: examFocus !== 'ALL' || filtersOpen ? palette.primarySoft : palette.surface,
+              borderColor: examFocus !== 'ALL' || filtersOpen ? palette.primary : palette.border,
+            },
+          ]}
+        >
+          <Text
+            style={{
+              fontSize: 12,
+              fontWeight: '800',
+              color: examFocus !== 'ALL' || filtersOpen ? palette.primaryDark : palette.text,
+            }}
+          >
+            Filtros{examFocus !== 'ALL' ? `: ${examFocus}` : ''} ({nodes.length})
+          </Text>
+        </Pressable>
+
+        <Pressable
+          onPress={() => router.push('/glossary')}
+          accessibilityRole="button"
+          accessibilityLabel="Abrir dossiê e glossário histórico"
+          style={[styles.toolbarChip, { backgroundColor: palette.surface, borderColor: palette.border }]}
+        >
+          <Text style={[styles.toolbarChipText, { color: palette.text }]}>Glossário</Text>
+        </Pressable>
+
+        <Pressable
+          onPress={() => router.push('/sections')}
+          accessibilityRole="button"
+          accessibilityLabel="Abrir mapa de seções e BNCC"
+          style={[styles.toolbarChip, { backgroundColor: palette.surface, borderColor: palette.border }]}
+        >
+          <Text style={[styles.toolbarChipText, { color: palette.text }]}>Seções BNCC</Text>
+        </Pressable>
       </View>
 
-      {archiveToday && (
+      {filtersOpen && (
+        <View accessibilityRole="radiogroup" accessibilityLabel="Foco de prova" style={styles.filterRow}>
+          {EXAM_FILTERS.map((f) => {
+            const active = examFocus === f.id;
+            return (
+              <Pressable
+                key={f.id}
+                onPress={() => setExamFocus(f.id)}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: active }}
+                style={[
+                  styles.filterChip,
+                  {
+                    backgroundColor: active ? palette.primary : palette.surface,
+                    borderColor: active ? palette.primaryDark : palette.border,
+                  },
+                ]}
+              >
+                <Text
+                  style={{
+                    fontSize: 12,
+                    fontWeight: '800',
+                    color: active ? palette.primaryContrast : palette.text,
+                  }}
+                >
+                  {f.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      )}
+
+      {/* UX-01: Daily Archive collapsed to 1 concise row by default */}
+      {archiveToday && !archiveExpanded && (
+        <Pressable
+          onPress={() => setArchiveExpanded(true)}
+          accessibilityRole="button"
+          accessibilityLabel={`Abrir Arquivo do Dia: ${archiveToday.card.title}`}
+          style={[
+            styles.archiveCompact,
+            { backgroundColor: palette.surface, borderColor: palette.researchBorder },
+          ]}
+        >
+          <Text numberOfLines={1} style={[styles.archiveCompactText, { color: palette.text }]}>
+            <Text style={{ color: palette.researchAccent, fontWeight: '900' }}>Arquivo do Dia</Text>
+            {' • '}
+            {archiveToday.answered ? 'Respondido ✓' : '+5 XP'}
+            {' • '}
+            {archiveToday.card.title}
+          </Text>
+          <Text style={{ fontSize: 12, fontWeight: '800', color: palette.researchAccent }}>
+            {archiveToday.answered ? 'Rever →' : 'Responder →'}
+          </Text>
+        </Pressable>
+      )}
+
+      {archiveToday && archiveExpanded && (
         <View
           style={[
             styles.archiveCard,
@@ -239,12 +329,22 @@ export default function LearnScreen() {
             <Text style={[styles.archiveEyebrow, { color: palette.researchAccent }]}>
               ARQUIVO DO DIA • {archiveToday.card.dateLabel}
             </Text>
-            <Text style={[styles.archiveBadge, { color: palette.textMuted }]}>
-              {archiveToday.card.sourceRefId}
-              {archiveToday.card.abstractOnly ? ' • Síntese editorial' : ''}
-            </Text>
+            <Pressable
+              onPress={() => setArchiveExpanded(false)}
+              accessibilityRole="button"
+              accessibilityLabel="Recolher Arquivo do Dia"
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
+              <Text style={{ fontSize: 12, fontWeight: '800', color: palette.textMuted }}>
+                Recolher ✕
+              </Text>
+            </Pressable>
           </View>
           <Text style={[styles.archiveTitle, { color: palette.text }]}>{archiveToday.card.title}</Text>
+          <Text style={[styles.archiveBadge, { color: palette.textMuted }]}>
+            {archiveToday.card.sourceRefId}
+            {archiveToday.card.abstractOnly ? ' • Síntese editorial' : ''}
+          </Text>
           <Text style={[styles.archiveText, { color: palette.textSecondary }]}>
             {archiveToday.card.summary}
           </Text>
@@ -293,83 +393,11 @@ export default function LearnScreen() {
         </View>
       )}
 
-      <View style={styles.quickLinks}>
-        <Pressable
-          onPress={() => router.push('/(tabs)/research')}
-          accessibilityRole="button"
-          accessibilityLabel="Abrir ambiente Pesquisa"
-          style={[
-            styles.quickChip,
-            { backgroundColor: palette.researchAccentSoft, borderColor: palette.researchAccent },
-          ]}
-        >
-          <Text style={[styles.quickChipText, { color: palette.researchAccent }]}>
-            Ambiente Pesquisa
-          </Text>
-        </Pressable>
-
-        <Pressable
-          onPress={() => router.push('/(tabs)/quests')}
-          accessibilityRole="button"
-          accessibilityLabel="Abrir missões"
-          style={[styles.quickChip, { backgroundColor: palette.surface, borderColor: palette.border }]}
-        >
-          <Text style={[styles.quickChipText, { color: palette.text }]}>Missões</Text>
-        </Pressable>
-
-        <Pressable
-          onPress={() => router.push('/sections')}
-          accessibilityRole="button"
-          accessibilityLabel="Abrir mapa de seções"
-          style={[styles.quickChip, { backgroundColor: palette.surface, borderColor: palette.border }]}
-        >
-          <Text style={[styles.quickChipText, { color: palette.text }]}>Seções e BNCC</Text>
-        </Pressable>
-
-        <Pressable
-          onPress={() => router.push('/glossary')}
-          accessibilityRole="button"
-          accessibilityLabel="Abrir dossiê e glossário histórico"
-          style={[styles.quickChip, { backgroundColor: palette.surface, borderColor: palette.border }]}
-        >
-          <Text style={[styles.quickChipText, { color: palette.text }]}>Dossiê & Glossário</Text>
-        </Pressable>
-
-        <Pressable
-          onPress={() => router.push('/placement')}
-          accessibilityRole="button"
-          accessibilityLabel="Fazer teste de nivelamento"
-          style={[styles.quickChip, { backgroundColor: palette.surface, borderColor: palette.border }]}
-        >
-          <Text style={[styles.quickChipText, { color: palette.text }]}>Nivelamento</Text>
-        </Pressable>
-
-        <Pressable
-          onPress={() => router.push('/social')}
-          accessibilityRole="button"
-          accessibilityLabel="Ver amigos e comunidade"
-          style={[styles.quickChip, { backgroundColor: palette.surface, borderColor: palette.border }]}
-        >
-          <Text style={[styles.quickChipText, { color: palette.text }]}>Amigos</Text>
-        </Pressable>
-
-        <Pressable
-          onPress={() => router.push('/shop')}
-          accessibilityRole="button"
-          accessibilityLabel="Abrir loja de Sementes"
-          style={[styles.quickChip, { backgroundColor: palette.goldSoft, borderColor: palette.gold }]}
-        >
-          <Text style={[styles.quickChipText, { color: palette.gold }]}>Loja SMT</Text>
-        </Pressable>
-      </View>
-
       {feedbackMsg ? (
         <View style={[styles.feedbackBox, { backgroundColor: palette.warningSoft, borderColor: palette.warning }]}>
           <Text style={[styles.feedbackText, { color: palette.warning }]}>{feedbackMsg}</Text>
         </View>
       ) : null}
-
-      <SimulatedAdBanner slot="TREE" />
 
       <PathTree
         sections={sections}
@@ -379,6 +407,8 @@ export default function LearnScreen() {
         onOpenPortal={(dossierId) => router.push(`/research/${dossierId}` as never)}
         onJumpToUnit={handleJumpToUnit}
       />
+
+      <SimulatedAdBanner slot="TREE" />
 
       <EmptyHeartsModal
         visible={emptyHeartsVisible}
@@ -394,29 +424,69 @@ export default function LearnScreen() {
 const styles = StyleSheet.create({
   ctaBtn: { borderRadius: 14, paddingVertical: 14, alignItems: 'center' },
   ctaBtnText: { fontSize: 15, fontWeight: '800' },
-  quickLinks: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  quickChip: {
+  continueCard: {
+    borderWidth: 1.5,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  continueInfo: { flex: 1, gap: 2, minWidth: 0 },
+  continueEyebrow: { fontSize: 10, fontWeight: '900', letterSpacing: 0.6 },
+  continueTitle: { fontSize: 15, fontWeight: '800' },
+  continueBtn: {
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    minHeight: 40,
+    justifyContent: 'center',
+  },
+  continueBtnText: { fontSize: 13, fontWeight: '800' },
+  compactToolbar: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' },
+  toolbarChip: {
     borderWidth: 1.5,
     borderRadius: 999,
     paddingHorizontal: 12,
-    paddingVertical: 7,
+    paddingVertical: 8,
+    minHeight: 38,
+    justifyContent: 'center',
   },
-  quickChipText: { fontSize: 12, fontWeight: '700' },
+  toolbarChipText: { fontSize: 12, fontWeight: '700' },
   filterRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
-  filterLabel: { fontSize: 12, fontWeight: '700', marginRight: 2 },
-  filterChip: { borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
-  filterCount: { fontSize: 11, fontWeight: '700', marginLeft: 4 },
+  filterChip: {
+    borderWidth: 1.5,
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    minHeight: 38,
+    justifyContent: 'center',
+  },
+  archiveCompact: {
+    borderWidth: 1.5,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    minHeight: 42,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  archiveCompactText: { flex: 1, fontSize: 12, fontWeight: '700' },
   archiveCard: { borderWidth: 1.5, borderRadius: 14, padding: 14, gap: 6 },
-  archiveHead: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 },
+  archiveHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   archiveEyebrow: { fontSize: 11, fontWeight: '900', letterSpacing: 0.5 },
   archiveBadge: { fontSize: 11, fontWeight: '600' },
   archiveTitle: { fontSize: 15, fontWeight: '800' },
   archiveText: { fontSize: 13, lineHeight: 18 },
   archiveQ: { fontSize: 13, fontWeight: '700', marginTop: 2 },
   archiveOpts: { gap: 6, marginTop: 2 },
-  archiveOptBtn: { borderWidth: 1.5, borderRadius: 10, padding: 10 },
+  archiveOptBtn: { borderWidth: 1.5, borderRadius: 10, padding: 10, minHeight: 42, justifyContent: 'center' },
   archiveOptText: { fontSize: 12, fontWeight: '600', lineHeight: 17 },
   archiveFeedback: { fontSize: 12, fontWeight: '700', lineHeight: 17 },
   feedbackBox: { borderWidth: 1, borderRadius: 12, padding: 12 },
-  feedbackText: { fontSize: 13, fontWeight: '700', lineHeight: 18 },
+  feedbackText: { fontSize: 13, fontWeight: '700' },
 });

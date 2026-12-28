@@ -95,6 +95,7 @@ export interface DossierRubricCriterion {
   id: 'contexto' | 'evidencia' | 'critica_intencionalidade' | 'anti_anacronismo';
   label: string;
   description: string;
+  missingHint?: string;
   maxPoints: number;
   keywords: string[];
 }
@@ -171,6 +172,7 @@ export interface DossierCriterionResult {
   points: number;
   maxPoints: number;
   met: boolean;
+  missingHint?: string;
 }
 
 export interface DossierEvaluationResult {
@@ -189,6 +191,7 @@ export interface DossierEvaluationResult {
   step3Correct: boolean;
   step3Feedback: string;
   step4Score: number;
+  textualityWarning?: string;
   rubricBreakdown: DossierCriterionResult[];
   socraticQuestion: string;
   modelSynthesis: string;

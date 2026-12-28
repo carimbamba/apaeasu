@@ -24,6 +24,12 @@ services:
         value: "false"
       - key: TRUST_PROXY
         value: "1"
+      # SEO-01: Ao registrar domínio próprio (ex.: https://apeacu.com.br), atualize PUBLIC_BASE_URL
+      # e defina CANONICAL_REDIRECT como "1" para redirecionar 301 do subdomínio onrender.com.
+      - key: PUBLIC_BASE_URL
+        value: https://ape-acu.onrender.com
+      - key: CANONICAL_REDIRECT
+        value: "0"
       - key: APE_ACU_WEBHOOK_SECRET
         generateValue: true
       - key: APE_ACU_CERT_SECRET
