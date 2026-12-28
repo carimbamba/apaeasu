@@ -104,6 +104,7 @@ export function createTrialUser(
 export function registerUser(
   db: DatabaseSync,
   req: RegisterAuthRequest,
+  authHeader?: string,
   nowMs: number = Date.now(),
 ): AuthResponse {
   const username = req.username?.trim();
@@ -117,6 +118,25 @@ export function registerUser(
       'VALIDATION_ERROR',
       'Informe username (>=3), displayName, email válido e senha (>=8 caracteres).',
     );
+  }
+
+  // SEC-04: Converting a trial account requires proof of ownership via Bearer token.
+  if (req.trialUserId) {
+    const auth = authenticateBearer(db, authHeader, nowMs);
+    if (!auth) {
+      throw new HttpError(
+        401,
+        'TRIAL_AUTH_REQUIRED',
+        'Autenticação Bearer da conta experimental é obrigatória para convertê-la.',
+      );
+    }
+    if (auth.userId !== req.trialUserId) {
+      throw new HttpError(
+        403,
+        'FORBIDDEN_TRIAL_CONVERSION',
+        'Token fornecido não pertence à conta experimental informada.',
+      );
+    }
   }
 
   const ageGroup: AgeGroup = req.ageGroup && VALID_AGE_GROUPS.has(req.ageGroup) ? req.ageGroup : 'adult_18_plus';
@@ -147,6 +167,8 @@ export function registerUser(
              age_group = ?, age_restricted = ?, ads_personalized_opt_out = CASE WHEN ? = 1 THEN 1 ELSE ads_personalized_opt_out END
          WHERE id = ?`,
       ).run(username, displayName, email, passHash, ageGroup, isMinor ? 1 : 0, isMinor ? 1 : 0, userId);
+      // Rotate away previous trial session tokens on account upgrade
+      db.prepare(`DELETE FROM auth_sessions WHERE user_id = ?`).run(userId);
     } else {
       userId = `usr_${crypto.randomUUID()}`;
       const nowIso = new Date(nowMs).toISOString();
@@ -193,6 +215,25 @@ export function loginUser(
 export function logoutSession(db: DatabaseSync, token: string): { ok: true } {
   db.prepare(`DELETE FROM auth_sessions WHERE token = ?`).run(hashSessionToken(token));
   return { ok: true };
+}
+
+/**
+ * SEC-09: Revokes all active sessions for a user (useful on shared school devices).
+ * Note: authentication uses Authorization: Bearer (not ambient cookies); csrf_token is
+ * reserved for future HttpOnly cookie deployments.
+ */
+export function logoutAllSessions(db: DatabaseSync, userId: string): { ok: true; revokedCount: number } {
+  const result = db.prepare(`DELETE FROM auth_sessions WHERE user_id = ?`).run(userId);
+  return { ok: true, revokedCount: Number(result.changes ?? 0) };
+}
+
+/**
+ * SEC-08: Periodically removes expired sessions from auth_sessions.
+ */
+export function purgeExpiredSessions(db: DatabaseSync, nowMs: number = Date.now()): number {
+  const nowIso = new Date(nowMs).toISOString();
+  const result = db.prepare(`DELETE FROM auth_sessions WHERE expires_at <= ?`).run(nowIso);
+  return Number(result.changes ?? 0);
 }
 
 export function authenticateBearer(
@@ -327,32 +368,155 @@ export function exportUserData(
   nowMs: number = Date.now(),
 ): UserDataExportResponse {
   const user = mapUserRow(getUserRowOrThrow(db, userId));
-  const nodeProgressCount = (
-    db.prepare(`SELECT COUNT(*) AS cnt FROM user_node_progress WHERE user_id = ?`).get(userId) as { cnt: number }
-  ).cnt;
+  const nodeProgressRows = db
+    .prepare(
+      `SELECT node_id, state, finished_sessions, crowns, strength, last_practiced_at
+       FROM user_node_progress WHERE user_id = ?`,
+    )
+    .all(userId) as Array<{
+    node_id: string;
+    state: string;
+    finished_sessions: number;
+    crowns: number;
+    strength: number;
+    last_practiced_at: string | null;
+  }>;
   const sessionsCount = (
     db.prepare(`SELECT COUNT(*) AS cnt FROM lesson_sessions WHERE user_id = ?`).get(userId) as { cnt: number }
   ).cnt;
-  const researchSubmissionsCount = (
-    db.prepare(`SELECT COUNT(*) AS cnt FROM research_dossier_submissions WHERE user_id = ?`).get(userId) as {
-      cnt: number;
-    }
-  ).cnt;
   const foundationRows = db
-    .prepare(`SELECT module_id FROM research_foundation_progress WHERE user_id = ? AND completed = 1`)
-    .all(userId) as Array<{ module_id: string }>;
-  const dailyArchiveAnsweredCount = (
-    db.prepare(`SELECT COUNT(*) AS cnt FROM daily_archive_progress WHERE user_id = ?`).get(userId) as { cnt: number }
-  ).cnt;
+    .prepare(
+      `SELECT module_id, completed, selected_option_id, completed_at
+       FROM research_foundation_progress WHERE user_id = ?`,
+    )
+    .all(userId) as Array<{
+    module_id: string;
+    completed: number;
+    selected_option_id: string | null;
+    completed_at: string | null;
+  }>;
+  const submissionRows = db
+    .prepare(
+      `SELECT id, dossier_id, area_id, score, passed, voice_mode, submission_json, evaluation_json, created_at
+       FROM research_dossier_submissions WHERE user_id = ? ORDER BY created_at DESC`,
+    )
+    .all(userId) as Array<{
+    id: string;
+    dossier_id: string;
+    area_id: string;
+    score: number;
+    passed: number;
+    voice_mode: string;
+    submission_json: string;
+    evaluation_json: string;
+    created_at: string;
+  }>;
+  const certRows = db
+    .prepare(
+      `SELECT verification_code, scope, target_id, title, issued_at
+       FROM verifiable_certificates WHERE user_id = ? ORDER BY issued_at DESC`,
+    )
+    .all(userId) as Array<{
+    verification_code: string;
+    scope: string;
+    target_id: string;
+    title: string;
+    issued_at: string;
+  }>;
+  const schoolRows = db
+    .prepare(
+      `SELECT school_code, role, verified, created_at
+       FROM school_memberships WHERE user_id = ? ORDER BY created_at DESC`,
+    )
+    .all(userId) as Array<{
+    school_code: string;
+    role: string;
+    verified: number;
+    created_at: string;
+  }>;
+  const teamRows = db
+    .prepare(
+      `SELECT m.team_id, t.name, m.role, m.joined_at
+       FROM onhb_team_members m
+       JOIN onhb_teams t ON t.id = m.team_id
+       WHERE m.user_id = ? ORDER BY m.joined_at DESC`,
+    )
+    .all(userId) as Array<{
+    team_id: string;
+    name: string;
+    role: string;
+    joined_at: string;
+  }>;
+  const archiveRows = db
+    .prepare(
+      `SELECT card_date, card_id, correct, answered_at
+       FROM daily_archive_progress WHERE user_id = ? ORDER BY card_date DESC`,
+    )
+    .all(userId) as Array<{
+    card_date: string;
+    card_id: string;
+    correct: number;
+    answered_at: string;
+  }>;
 
   return {
     exportedAt: new Date(nowMs).toISOString(),
     user,
-    nodeProgressCount,
+    nodeProgressCount: nodeProgressRows.length,
     sessionsCount,
-    researchSubmissionsCount,
-    foundationCompletedIds: foundationRows.map((r) => r.module_id),
-    dailyArchiveAnsweredCount,
+    researchSubmissionsCount: submissionRows.length,
+    foundationCompletedIds: foundationRows.filter((r) => r.completed === 1).map((r) => r.module_id),
+    dailyArchiveAnsweredCount: archiveRows.length,
+    nodeProgress: nodeProgressRows.map((r) => ({
+      nodeId: r.node_id,
+      state: r.state,
+      finishedSessions: r.finished_sessions,
+      crowns: r.crowns,
+      strength: r.strength,
+      lastPracticedAt: r.last_practiced_at,
+    })),
+    researchFoundations: foundationRows.map((r) => ({
+      moduleId: r.module_id,
+      completed: r.completed === 1,
+      selectedOptionId: r.selected_option_id,
+      completedAt: r.completed_at,
+    })),
+    researchSubmissions: submissionRows.map((r) => ({
+      id: r.id,
+      dossierId: r.dossier_id,
+      areaId: r.area_id,
+      score: r.score,
+      passed: r.passed === 1,
+      voiceMode: r.voice_mode,
+      submission: JSON.parse(r.submission_json) as Record<string, unknown>,
+      evaluation: JSON.parse(r.evaluation_json) as Record<string, unknown>,
+      createdAt: r.created_at,
+    })),
+    certificates: certRows.map((r) => ({
+      verificationCode: r.verification_code,
+      scope: r.scope,
+      targetId: r.target_id,
+      title: r.title,
+      issuedAt: r.issued_at,
+    })),
+    schoolMemberships: schoolRows.map((r) => ({
+      schoolCode: r.school_code,
+      role: r.role,
+      verified: r.verified === 1,
+      createdAt: r.created_at,
+    })),
+    teams: teamRows.map((r) => ({
+      teamId: r.team_id,
+      name: r.name,
+      role: r.role,
+      joinedAt: r.joined_at,
+    })),
+    dailyArchiveHistory: archiveRows.map((r) => ({
+      cardDate: r.card_date,
+      cardId: r.card_id,
+      correct: r.correct === 1,
+      answeredAt: r.answered_at,
+    })),
   };
 }
 

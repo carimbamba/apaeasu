@@ -271,10 +271,23 @@ export const apiClient = {
     });
   },
 
-  register(body: RegisterAuthRequest, simulatedOffline = false): Promise<AuthResponse> {
+  register(
+    body: RegisterAuthRequest,
+    simulatedOffline = false,
+    token?: string | null,
+  ): Promise<AuthResponse> {
     return requestJson<AuthResponse>('/api/v1/auth/register', {
       method: 'POST',
       body,
+      token,
+      simulatedOffline,
+    });
+  },
+
+  logoutAll(token: string, simulatedOffline = false): Promise<{ ok: true; revokedCount: number }> {
+    return requestJson<{ ok: true; revokedCount: number }>('/api/v1/auth/logout-all', {
+      method: 'POST',
+      token,
       simulatedOffline,
     });
   },

@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { DatabaseSync } from 'node:sqlite';
 import { handleAuthRoutes } from './routes/auth-routes.ts';
@@ -13,12 +14,37 @@ import { HttpError } from './services/errors.ts';
 import { createRateLimiter, type RateLimitGroup } from './services/rate-limit.ts';
 import { hasStaticWebBuild, tryServeStaticWeb } from './static-web.ts';
 
+const DEFAULT_MAX_BODY_BYTES = 64 * 1024;
+const LARGE_MAX_BODY_BYTES = 256 * 1024;
+
+function resolveMaxBodyBytes(path: string): number {
+  if (
+    path === '/api/v1/sync/batch' ||
+    path === '/api/v1/telemetry/batch' ||
+    (path.startsWith('/api/v1/research/dossiers/') && path.endsWith('/submit'))
+  ) {
+    return LARGE_MAX_BODY_BYTES;
+  }
+  return DEFAULT_MAX_BODY_BYTES;
+}
+
 async function parseJsonBodyWithRaw(
   req: IncomingMessage,
+  maxBytes: number = DEFAULT_MAX_BODY_BYTES,
 ): Promise<{ body: Record<string, unknown>; rawBody: string }> {
   const chunks: Buffer[] = [];
+  let totalBytes = 0;
   for await (const chunk of req) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    totalBytes += buf.length;
+    if (totalBytes > maxBytes) {
+      throw new HttpError(
+        413,
+        'PAYLOAD_TOO_LARGE',
+        'Corpo da requisição excede o limite permitido.',
+      );
+    }
+    chunks.push(buf);
   }
   const rawBody = Buffer.concat(chunks).toString('utf8');
   const trimmed = rawBody.trim();
@@ -40,11 +66,16 @@ export function createRequestHandler(
     staticDir?: string | false;
     rateLimits?: Partial<Record<RateLimitGroup, { max: number; windowMs: number }>>;
     disableRateLimit?: boolean;
+    trustProxy?: boolean;
+    maxRateLimitBuckets?: number;
   },
 ) {
   const staticDir =
     options?.staticDir && hasStaticWebBuild(options.staticDir) ? options.staticDir : undefined;
-  const checkRateLimit = createRateLimiter(options?.rateLimits);
+  const checkRateLimit = createRateLimiter(options?.rateLimits, {
+    trustProxy: options?.trustProxy,
+    maxBuckets: options?.maxRateLimitBuckets,
+  });
 
   return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     const method = (req.method ?? 'GET').toUpperCase();
@@ -79,8 +110,28 @@ export function createRequestHandler(
 
       const { body, rawBody } =
         method === 'POST' || method === 'PUT' || method === 'PATCH'
-          ? await parseJsonBodyWithRaw(req)
+          ? await parseJsonBodyWithRaw(req, resolveMaxBodyBytes(path))
           : { body: {}, rawBody: '' };
+
+      if (!options?.disableRateLimit && method === 'POST' && path === '/api/v1/auth/login') {
+        const idVal = typeof body.identifier === 'string' ? body.identifier : '';
+        if (idVal) {
+          const idRl = checkRateLimit.checkIdentifier(idVal, nowMs);
+          if (!idRl.allowed) {
+            res.setHeader('Retry-After', String(idRl.retryAfterSeconds));
+            sendJson(
+              res,
+              429,
+              {
+                error: 'RATE_LIMITED',
+                message: `Muitas tentativas para esta conta. Tente novamente em ${idRl.retryAfterSeconds}s.`,
+              },
+              req,
+            );
+            return;
+          }
+        }
+      }
 
       const headerKey = req.headers['idempotency-key'];
       const idempotencyKey = Array.isArray(headerKey) ? headerKey[0] : headerKey;
@@ -140,13 +191,18 @@ export function createRequestHandler(
         );
         return;
       }
-      const message = err instanceof Error ? err.message : 'Erro interno do servidor.';
+      const requestId = crypto.randomUUID().slice(0, 8);
+      console.error(`[ape-acu/api] [${requestId}] Erro interno não tratado:`, err);
+      const isProd = process.env.NODE_ENV === 'production';
+      const message =
+        isProd ? 'Erro interno do servidor.' : err instanceof Error ? err.message : 'Erro interno do servidor.';
       sendJson(
         res,
         500,
         {
           error: 'INTERNAL_SERVER_ERROR',
           message,
+          requestId,
         },
         req,
       );

@@ -84,11 +84,14 @@ describe('SEO technical routes, real 404, noindex & HTTP compression', () => {
     assert.match(xml, /\/professores/);
   });
 
-  it('renders semantic SSR HTML public pages with pt-BR, h1, meta description and JSON-LD', async () => {
+  it('renders semantic SSR HTML public pages with pt-BR, h1, meta description, JSON-LD and security headers', async () => {
     for (const route of ['/historia-do-ceara', '/glossario-publico', '/professores']) {
       const res = await fetch(`${baseUrl}${route}`);
       assert.equal(res.status, 200, route);
       assert.match(res.headers.get('content-type') ?? '', /text\/html/);
+      assert.equal(res.headers.get('x-frame-options'), 'DENY', route);
+      assert.equal(res.headers.get('x-content-type-options'), 'nosniff', route);
+      assert.match(res.headers.get('content-security-policy') ?? '', /frame-ancestors 'none'/, route);
       const html = await res.text();
       assert.match(html, /<html lang="pt-BR">/);
       assert.match(html, /<h1[^>]*>/);
@@ -109,6 +112,9 @@ describe('SEO technical routes, real 404, noindex & HTTP compression', () => {
 
     const root = await fetch(`${baseUrl}/`);
     assert.equal(root.status, 200);
+    assert.equal(root.headers.get('x-frame-options'), 'DENY');
+    assert.equal(root.headers.get('x-content-type-options'), 'nosniff');
+    assert.match(root.headers.get('content-security-policy') ?? '', /frame-ancestors 'none'/);
     assert.ok(!(await root.text()).includes('noindex'));
   });
 

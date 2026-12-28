@@ -62,11 +62,11 @@ describe('API Contract (32 endpoints), SQLite 22 tables and Idempotency-Key', ()
     await closeServer();
   });
 
-  it('has all 30 SQLite tables (22 core + 4 Iceberg/Security + 4 Fase E) and responds to all core HTTP endpoints', async () => {
+  it('has all 31 SQLite tables (22 core + 4 Iceberg/Security + 4 Fase E + 1 teacher_invites) and responds to all core HTTP endpoints', async () => {
     const tables = dbRef
       .prepare(`SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'`)
       .all();
-    assert.equal(tables.length, 30);
+    assert.equal(tables.length, 31);
 
     // 1. GET /api/v1/health
     const health = await api<{ ok: boolean; db: string; courseCount: number }>('GET', '/api/v1/health');
@@ -100,8 +100,9 @@ describe('API Contract (32 endpoints), SQLite 22 tables and Idempotency-Key', ()
     assert.equal(trial.status, 201);
     assert.equal(trial.data.user.isTrialUser, true);
 
-    // 3. POST /api/v1/auth/register (upgrade trial user)
+    // 3. POST /api/v1/auth/register (upgrade trial user — requires Bearer of trial account per SEC-04)
     const reg = await api<AuthResponse>('POST', '/api/v1/auth/register', {
+      token: trial.data.token,
       body: {
         username: 'maria_cariri',
         displayName: 'Maria do Cariri',

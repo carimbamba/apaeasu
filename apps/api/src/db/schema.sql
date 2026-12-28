@@ -414,6 +414,17 @@ CREATE TABLE IF NOT EXISTS billing_webhook_ledger (
   processed_at TEXT NOT NULL
 );
 
+-- 31. Convites nominais e de uso único para docentes (SEC-02)
+CREATE TABLE IF NOT EXISTS teacher_invites (
+  token_hash TEXT PRIMARY KEY,
+  school_code TEXT NOT NULL,
+  email TEXT,
+  created_by TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  used_by_user_id TEXT REFERENCES users(id) ON DELETE SET NULL,
+  used_at TEXT
+);
+
 CREATE INDEX IF NOT EXISTS idx_nodes_course_order ON curriculum_nodes(course_id, section_order, unit_index, level_index);
 CREATE INDEX IF NOT EXISTS idx_mistakes_user_open ON user_mistakes(user_id, resolved, expires_at);
 CREATE INDEX IF NOT EXISTS idx_xp_user_date ON xp_summaries(user_id, summary_date);

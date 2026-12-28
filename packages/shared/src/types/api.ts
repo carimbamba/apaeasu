@@ -195,6 +195,56 @@ export interface UserDataExportResponse {
   researchSubmissionsCount: number;
   foundationCompletedIds: string[];
   dailyArchiveAnsweredCount: number;
+  nodeProgress: Array<{
+    nodeId: string;
+    state: string;
+    finishedSessions: number;
+    crowns: number;
+    strength: number;
+    lastPracticedAt: string | null;
+  }>;
+  researchFoundations: Array<{
+    moduleId: string;
+    completed: boolean;
+    selectedOptionId: string | null;
+    completedAt: string | null;
+  }>;
+  researchSubmissions: Array<{
+    id: string;
+    dossierId: string;
+    areaId: string;
+    score: number;
+    passed: boolean;
+    voiceMode: string;
+    submission: Record<string, unknown>;
+    evaluation: Record<string, unknown>;
+    createdAt: string;
+  }>;
+  certificates: Array<{
+    verificationCode: string;
+    scope: string;
+    targetId: string;
+    title: string;
+    issuedAt: string;
+  }>;
+  schoolMemberships: Array<{
+    schoolCode: string;
+    role: string;
+    verified: boolean;
+    createdAt: string;
+  }>;
+  teams: Array<{
+    teamId: string;
+    name: string;
+    role: string;
+    joinedAt: string;
+  }>;
+  dailyArchiveHistory: Array<{
+    cardDate: string;
+    cardId: string;
+    correct: boolean;
+    answeredAt: string;
+  }>;
 }
 
 export interface RemoveHeartRequest {

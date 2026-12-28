@@ -12,3 +12,15 @@ services:
         value: 0.0.0.0
       - key: APE_ACU_DB_PATH
         value: /tmp/ape-acu.sqlite
+      - key: APE_ACU_ALLOW_MOCK_BILLING
+        value: "false"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: APE_ACU_WEBHOOK_SECRET
+        generateValue: true
+      - key: APE_ACU_CERT_SECRET
+        generateValue: true
+      - key: APE_ACU_SCHOOL_CODES
+        sync: false
+      - key: APE_ACU_TEACHER_CODES
+        sync: false

@@ -156,6 +156,49 @@ function getAuthorizedDossier(db: DatabaseSync, userId: string, dossierId: strin
   return dossier;
 }
 
+/**
+ * SEC-06: Strips answer keys, rubric keywords, segment relevance flags and modelSynthesis
+ * before returning a dossier to the client. All details remain returned in evaluation after submit.
+ */
+export function stripResearchDossierAnswerKey(dossier: ResearchDossier): ResearchDossier {
+  const cloned = structuredClone(dossier) as unknown as Record<string, unknown>;
+  const step1 = cloned.step1ExternalCritique as Record<string, unknown> | undefined;
+  if (step1) {
+    delete step1.correctOptionId;
+    delete step1.explanation;
+  }
+  const step3 = cloned.step3Comparison as Record<string, unknown> | undefined;
+  if (step3) {
+    delete step3.correctOptionId;
+    delete step3.explanation;
+  }
+  if (Array.isArray(cloned.documents)) {
+    cloned.documents = (cloned.documents as Array<Record<string, unknown>>).map((doc) => {
+      const docCopy = { ...doc };
+      if (Array.isArray(docCopy.highlightSegments)) {
+        docCopy.highlightSegments = (docCopy.highlightSegments as Array<Record<string, unknown>>).map(
+          (seg) => {
+            const segCopy = { ...seg };
+            delete segCopy.isRelevantEvidence;
+            delete segCopy.note;
+            return segCopy;
+          },
+        );
+      }
+      return docCopy;
+    });
+  }
+  if (Array.isArray(cloned.rubric)) {
+    cloned.rubric = (cloned.rubric as Array<Record<string, unknown>>).map((crit) => {
+      const critCopy = { ...crit };
+      delete critCopy.keywords;
+      return critCopy;
+    });
+  }
+  delete cloned.modelSynthesis;
+  return cloned as unknown as ResearchDossier;
+}
+
 export function getResearchDossier(
   db: DatabaseSync,
   userId: string,
@@ -175,7 +218,7 @@ export function getResearchDossier(
     .get(userId, dossierId) as { evaluation_json: string } | undefined;
 
   return {
-    dossier,
+    dossier: stripResearchDossierAnswerKey(dossier),
     lastEvaluation: latest ? (JSON.parse(latest.evaluation_json) as DossierEvaluationResult) : null,
   };
 }

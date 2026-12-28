@@ -9,6 +9,7 @@ import {
   deleteUserAccount,
   exportUserData,
   loginUser,
+  logoutAllSessions,
   logoutSession,
   patchUserProfile,
   registerUser,
@@ -29,7 +30,12 @@ export function handleAuthRoutes(ctx: RouteContext): boolean {
 
   // 3. POST /api/v1/auth/register
   if (method === 'POST' && path === '/api/v1/auth/register') {
-    const result = registerUser(db, body as unknown as RegisterAuthRequest, nowMs);
+    const result = registerUser(
+      db,
+      body as unknown as RegisterAuthRequest,
+      req.headers.authorization,
+      nowMs,
+    );
     sendJson(res, 201, result);
     return true;
   }
@@ -45,6 +51,14 @@ export function handleAuthRoutes(ctx: RouteContext): boolean {
   if (method === 'POST' && path === '/api/v1/auth/logout') {
     const auth = requireBearer(db, req.headers.authorization, nowMs);
     const result = logoutSession(db, auth.token);
+    sendJson(res, 200, result);
+    return true;
+  }
+
+  // SEC-09: POST /api/v1/auth/logout-all
+  if (method === 'POST' && path === '/api/v1/auth/logout-all') {
+    const auth = requireBearer(db, req.headers.authorization, nowMs);
+    const result = logoutAllSessions(db, auth.userId);
     sendJson(res, 200, result);
     return true;
   }

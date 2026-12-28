@@ -19,13 +19,42 @@ const MAX_STUDENTS_PER_TEAM = 3;
 const MAX_ADVISORS_PER_TEAM = 1;
 
 function getAllowedSchoolCodes(): Set<string> {
-  const raw = process.env.APE_ACU_SCHOOL_CODES?.trim() || 'CEARA-ESCOLA-2026,ONHB-CE-2026';
+  const configured = process.env.APE_ACU_SCHOOL_CODES?.trim();
+  if (!configured) {
+    if (process.env.NODE_ENV === 'production') {
+      return new Set<string>();
+    }
+    return new Set(['CEARA-ESCOLA-2026', 'ONHB-CE-2026']);
+  }
   return new Set(
-    raw
+    configured
       .split(',')
       .map((s) => s.trim().toUpperCase())
       .filter((s) => s.length > 0),
   );
+}
+
+function getAllowedTeacherCodeMap(): Map<string, string> {
+  const configured = process.env.APE_ACU_TEACHER_CODES?.trim();
+  const map = new Map<string, string>();
+  if (!configured) {
+    if (process.env.NODE_ENV !== 'production') {
+      map.set('DOCENTE-CEARA-2026', 'CEARA-ESCOLA-2026');
+      map.set('DOCENTE-ONHB-2026', 'ONHB-CE-2026');
+    }
+    return map;
+  }
+  for (const entry of configured.split(',')) {
+    const trimmed = entry.trim().toUpperCase();
+    if (!trimmed) continue;
+    const [schoolPart, codePart] = trimmed.includes(':')
+      ? trimmed.split(':', 2)
+      : ['CEARA-ESCOLA-2026', trimmed];
+    if (codePart && schoolPart) {
+      map.set(codePart.trim(), schoolPart.trim());
+    }
+  }
+  return map;
 }
 
 function hydrateTeam(db: DatabaseSync, teamId: string): OnhbTeam {
@@ -209,18 +238,116 @@ export function joinOnhbTeam(
   return hydrateTeam(db, teamRow.id);
 }
 
+export function createTeacherInvite(
+  db: DatabaseSync,
+  params: { schoolCode: string; email?: string; createdBy: string; expiresInHours?: number },
+  nowMs: number = Date.now(),
+): { inviteToken: string; schoolCode: string; expiresAt: string } {
+  const inviteToken = `TINV-${crypto.randomBytes(16).toString('hex').toUpperCase()}`;
+  const tokenHash = crypto.createHash('sha256').update(inviteToken).digest('hex');
+  const schoolCode = params.schoolCode.trim().toUpperCase();
+  const expiresAt = new Date(nowMs + (params.expiresInHours ?? 72) * 3600_000).toISOString();
+  db.prepare(
+    `INSERT INTO teacher_invites (token_hash, school_code, email, created_by, expires_at, used_by_user_id, used_at)
+     VALUES (?, ?, ?, ?, ?, NULL, NULL)`,
+  ).run(tokenHash, schoolCode, params.email?.trim().toLowerCase() ?? null, params.createdBy, expiresAt);
+  return { inviteToken, schoolCode, expiresAt };
+}
+
 export function activateSchoolMembership(
   db: DatabaseSync,
   userId: string,
   req: ActivateSchoolMembershipRequest,
   nowMs: number = Date.now(),
 ): { schoolCode: string; role: SchoolMembershipRole; verified: true; schoolsMode: true } {
-  getUserRowOrThrow(db, userId);
-  const schoolCode = String(req.schoolCode ?? '').trim().toUpperCase();
-  const role: SchoolMembershipRole =
-    req.role === 'teacher' || req.role === 'admin' ? req.role : 'student';
+  const userRow = getUserRowOrThrow(db, userId);
+  const inputCode = String(req.schoolCode ?? '').trim().toUpperCase();
+  const requestedRole = String(req.role ?? 'student');
 
-  if (!getAllowedSchoolCodes().has(schoolCode)) {
+  // SEC-02: Never allow self-assigning admin role via public endpoint.
+  if (requestedRole === 'admin') {
+    throw new HttpError(
+      403,
+      'ADMIN_ROLE_FORBIDDEN',
+      'Papel administrativo não pode ser autoatribuído via código.',
+    );
+  }
+
+  const nowIso = new Date(nowMs).toISOString();
+
+  if (requestedRole === 'teacher') {
+    if (userRow.is_trial_user === 1) {
+      throw new HttpError(
+        403,
+        'REGISTERED_ACCOUNT_REQUIRED',
+        'Crie uma conta definitiva antes de ativar o vínculo docente.',
+      );
+    }
+
+    // 1. Check single-use nominal invite token in teacher_invites (SHA-256)
+    const tokenHash = crypto.createHash('sha256').update(inputCode).digest('hex');
+    const inviteRow = db
+      .prepare(`SELECT * FROM teacher_invites WHERE token_hash = ?`)
+      .get(tokenHash) as
+      | {
+          token_hash: string;
+          school_code: string;
+          email: string | null;
+          expires_at: string;
+          used_by_user_id: string | null;
+        }
+      | undefined;
+
+    if (inviteRow) {
+      if (inviteRow.used_by_user_id) {
+        throw new HttpError(403, 'TEACHER_INVITE_USED', 'Este convite docente já foi utilizado.');
+      }
+      if (Date.parse(inviteRow.expires_at) <= nowMs) {
+        throw new HttpError(403, 'TEACHER_INVITE_EXPIRED', 'Este convite docente expirou.');
+      }
+      if (inviteRow.email && userRow.email?.toLowerCase() !== inviteRow.email.toLowerCase()) {
+        throw new HttpError(
+          403,
+          'TEACHER_INVITE_EMAIL_MISMATCH',
+          'Este convite docente está vinculado a outro endereço de e-mail.',
+        );
+      }
+
+      db.prepare(
+        `UPDATE teacher_invites SET used_by_user_id = ?, used_at = ? WHERE token_hash = ?`,
+      ).run(userId, nowIso, tokenHash);
+
+      db.prepare(
+        `INSERT INTO school_memberships (user_id, school_code, role, verified, created_at)
+         VALUES (?, ?, 'teacher', 1, ?)
+         ON CONFLICT(user_id, school_code) DO UPDATE SET role = 'teacher', verified = 1`,
+      ).run(userId, inviteRow.school_code, nowIso);
+
+      db.prepare(`UPDATE users SET schools_mode = 1 WHERE id = ?`).run(userId);
+      return { schoolCode: inviteRow.school_code, role: 'teacher', verified: true, schoolsMode: true };
+    }
+
+    // 2. Check dedicated teacher code map (never accepts student school codes)
+    const teacherCodeSchool = getAllowedTeacherCodeMap().get(inputCode);
+    if (!teacherCodeSchool) {
+      throw new HttpError(
+        403,
+        'TEACHER_INVITE_REQUIRED',
+        'Código de estudante não concede acesso docente. Use um convite docente válido.',
+      );
+    }
+
+    db.prepare(
+      `INSERT INTO school_memberships (user_id, school_code, role, verified, created_at)
+       VALUES (?, ?, 'teacher', 1, ?)
+       ON CONFLICT(user_id, school_code) DO UPDATE SET role = 'teacher', verified = 1`,
+    ).run(userId, teacherCodeSchool, nowIso);
+    db.prepare(`UPDATE users SET schools_mode = 1 WHERE id = ?`).run(userId);
+    return { schoolCode: teacherCodeSchool, role: 'teacher', verified: true, schoolsMode: true };
+  }
+
+  // Student path: validates strictly against student school codes and persists strictly 'student'
+  if (!getAllowedSchoolCodes().has(inputCode)) {
     throw new HttpError(
       403,
       'INVALID_SCHOOL_CODE',
@@ -228,16 +355,15 @@ export function activateSchoolMembership(
     );
   }
 
-  const nowIso = new Date(nowMs).toISOString();
   db.prepare(
     `INSERT INTO school_memberships (user_id, school_code, role, verified, created_at)
-     VALUES (?, ?, ?, 1, ?)
-     ON CONFLICT(user_id, school_code) DO UPDATE SET role = excluded.role, verified = 1`,
-  ).run(userId, schoolCode, role, nowIso);
+     VALUES (?, ?, 'student', 1, ?)
+     ON CONFLICT(user_id, school_code) DO UPDATE SET verified = 1`,
+  ).run(userId, inputCode, nowIso);
 
   db.prepare(`UPDATE users SET schools_mode = 1 WHERE id = ?`).run(userId);
 
-  return { schoolCode, role, verified: true, schoolsMode: true };
+  return { schoolCode: inputCode, role: 'student', verified: true, schoolsMode: true };
 }
 
 export function getTeacherDashboard(

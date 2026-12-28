@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-nati
 import { useRouter } from 'expo-router';
 import { DAILY_GOAL_PRESETS, type JandaiaVoiceMode, type XpGoal } from '@ape-acu/shared';
 import { ScreenShell } from '../src/components/ui/ScreenShell';
+import { apiClient } from '../src/services/api-client';
 import { useAppStore } from '../src/state/app-store';
 import { formatDatePtBr } from '../src/theme/tokens';
 
@@ -15,6 +16,7 @@ const TIMEZONES = [
 export default function SettingsScreen() {
   const router = useRouter();
   const {
+    authToken,
     user,
     notifications,
     experiments,
@@ -409,6 +411,24 @@ export default function SettingsScreen() {
           >
             <Text style={[styles.secondaryBtnText, { color: palette.danger }]}>
               {confirmDelete ? 'Confirmar exclusão' : 'Excluir conta'}
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={async () => {
+              if (!authToken) return;
+              try {
+                await apiClient.logoutAll(authToken);
+                await logout();
+                router.replace('/onboarding');
+              } catch (err) {
+                setFeedback(err instanceof Error ? err.message : 'Erro ao encerrar sessões.');
+              }
+            }}
+            accessibilityRole="button"
+            style={[styles.secondaryBtn, { borderColor: palette.warning }]}
+          >
+            <Text style={[styles.secondaryBtnText, { color: palette.warning }]}>
+              Sair de todos os aparelhos
             </Text>
           </Pressable>
         </View>

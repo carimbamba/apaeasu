@@ -415,14 +415,44 @@ export function completeSession(
         ? 'mixed'
         : 'offline_unverified';
 
+  // SEC-06: Recompute maxInLessonStreak server-side from authoritativeResults
+  let runningStreak = 0;
+  let authoritativeMaxStreak = 0;
+  for (const r of authoritativeResults) {
+    if (r.correct) {
+      runningStreak += 1;
+      if (runningStreak > authoritativeMaxStreak) {
+        authoritativeMaxStreak = runningStreak;
+      }
+    } else {
+      runningStreak = 0;
+    }
+  }
+
+  const finalXpCalc = calculateSessionXp({
+    sessionType: sessRow.session_type,
+    nodePreviousState,
+    isGlossaryRepeatToday:
+      sessRow.session_type === 'GLOSSARY_MATCH'
+        ? isGlossaryRepeatToday(db, userId, user.timezoneOffset, nowMs)
+        : false,
+    failed,
+    maxInLessonStreak: authoritativeMaxStreak,
+    challengeCount: Math.max(1, snapshot.length),
+    completedWithHeartsRemaining,
+    enableBonusPoints: true,
+    boostExpiresAtMs,
+    nowMs,
+  });
+
   db.prepare(
     `UPDATE lesson_sessions
      SET status = ?, xp_gain = ?, max_in_lesson_streak = ?, results_json = ?, completed_at = ?
      WHERE id = ?`,
   ).run(
     finalStatus,
-    xpCalc.totalXp,
-    req.maxInLessonStreak,
+    finalXpCalc.totalXp,
+    authoritativeMaxStreak,
     JSON.stringify(authoritativeResults),
     nowIso,
     sessionId,
@@ -527,9 +557,9 @@ export function completeSession(
          hearts = MIN(max_hearts, hearts + ?),
          next_heart_refill_at = CASE WHEN hearts + ? >= max_hearts THEN NULL ELSE next_heart_refill_at END
        WHERE id = ?`,
-    ).run(xpCalc.totalXp, pathAdvance.chestSmtGranted, earnbackHeartDelta, earnbackHeartDelta, userId);
+    ).run(finalXpCalc.totalXp, pathAdvance.chestSmtGranted, earnbackHeartDelta, earnbackHeartDelta, userId);
 
-    const streakRes = applySessionStreakAndXp(db, userId, xpCalc.totalXp, nowMs);
+    const streakRes = applySessionStreakAndXp(db, userId, finalXpCalc.totalXp, nowMs);
     rewardsSmt += streakRes.dailyGoalRewardSmt;
 
     // Update quests
@@ -538,7 +568,7 @@ export function completeSession(
       userId,
       {
         metricUpdates: [
-          { metricKey: 'xp_earned', delta: xpCalc.totalXp },
+          { metricKey: 'xp_earned', delta: finalXpCalc.totalXp },
           { metricKey: 'sessions_completed', delta: 1 },
           { metricKey: 'perfect_exercises', delta: perfectExercises },
         ],
@@ -547,8 +577,11 @@ export function completeSession(
     );
     rewardsSmt += questRes.rewardsGranted.smt;
 
-    // Update league XP
-    addUserLeagueXp(db, userId, xpCalc.totalXp, nowMs);
+    // Update league XP (SEC-06: when strict competitive mode is on, require server_graded)
+    const strictCompetitive = process.env.STRICT_COMPETITIVE_GRADING === '1';
+    if (!strictCompetitive || verificationMode === 'server_graded') {
+      addUserLeagueXp(db, userId, finalXpCalc.totalXp, nowMs);
+    }
 
     // Update 13 achievements
     const passedNodesCount = (
@@ -592,13 +625,13 @@ export function completeSession(
       session: {
         id: sessionId,
         status: finalStatus,
-        xpGain: xpCalc.totalXp,
+        xpGain: finalXpCalc.totalXp,
         completedAt: nowIso,
       },
-      xpGain: xpCalc.totalXp,
-      baseXp: xpCalc.baseXp,
-      bonusXp: xpCalc.bonusXp,
-      boostApplied: xpCalc.boostApplied,
+      xpGain: finalXpCalc.totalXp,
+      baseXp: finalXpCalc.baseXp,
+      bonusXp: finalXpCalc.bonusXp,
+      boostApplied: finalXpCalc.boostApplied,
       streakData: streakRes.streakData,
       heartsState: buildHeartsState(finalUser, nowMs),
       unlockedNodeIds,

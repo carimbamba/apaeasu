@@ -380,7 +380,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     async (req: RegisterAuthRequest) => {
       setLoading(true);
       try {
-        const res = await apiClient.register(req, simulatedOffline);
+        const res = await apiClient.register(req, simulatedOffline, authToken);
         await storage.setKV(KV_TOKEN, res.token);
         setAuthToken(res.token);
         await loadAuthenticatedState(res.token, simulatedOffline);
@@ -388,7 +388,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setLoading(false);
       }
     },
-    [loadAuthenticatedState, simulatedOffline, storage],
+    [authToken, loadAuthenticatedState, simulatedOffline, storage],
   );
 
   const login = useCallback(

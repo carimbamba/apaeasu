@@ -229,7 +229,16 @@ describe('Fase E: Certificados, Equipes ONHB, Painel Docente & Webhook Assinado'
   });
 
   it('protects teacher dashboard via verified school membership and aggregates BNCC/research stats', async () => {
-    const teacher = await createTrial();
+    const teacherReg = await api<AuthResponse>('POST', '/api/v1/auth/register', {
+      body: {
+        username: 'prof_ceara_e',
+        displayName: 'Prof. Ceará',
+        email: 'prof.ceara@escola.ce.gov.br',
+        password: 'SenhaDocente!2026',
+      },
+    });
+    assert.equal(teacherReg.status, 201);
+    const teacher = teacherReg.data;
     const student = await createTrial();
 
     const blocked = await api<{ error: string }>('GET', '/api/v1/teacher/dashboard', {
@@ -238,16 +247,16 @@ describe('Fase E: Certificados, Equipes ONHB, Painel Docente & Webhook Assinado'
     assert.equal(blocked.status, 403);
     assert.equal(blocked.data.error, 'TEACHER_ROLE_REQUIRED');
 
-    const badCode = await api<{ error: string }>('POST', '/api/v1/schools/membership', {
+    const studentCodeDenied = await api<{ error: string }>('POST', '/api/v1/schools/membership', {
       token: teacher.token,
-      body: { schoolCode: 'CODIGO-FALSO', role: 'teacher' },
+      body: { schoolCode: 'CEARA-ESCOLA-2026', role: 'teacher' },
     });
-    assert.equal(badCode.status, 403);
-    assert.equal(badCode.data.error, 'INVALID_SCHOOL_CODE');
+    assert.equal(studentCodeDenied.status, 403);
+    assert.equal(studentCodeDenied.data.error, 'TEACHER_INVITE_REQUIRED');
 
     const okTeacher = await api('POST', '/api/v1/schools/membership', {
       token: teacher.token,
-      body: { schoolCode: 'CEARA-ESCOLA-2026', role: 'teacher' },
+      body: { schoolCode: 'DOCENTE-CEARA-2026', role: 'teacher' },
     });
     assert.equal(okTeacher.status, 200);
 

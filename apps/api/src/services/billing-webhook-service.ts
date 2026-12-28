@@ -8,8 +8,25 @@ import type {
 import { HttpError } from './errors.ts';
 import { getUserRowOrThrow } from './user-mapper.ts';
 
+const DEV_WEBHOOK_SECRET = 'ape-acu-dev-webhook-secret';
+
 function getWebhookSecret(): string {
-  return process.env.APE_ACU_WEBHOOK_SECRET?.trim() || 'ape-acu-dev-webhook-secret';
+  const configured = process.env.APE_ACU_WEBHOOK_SECRET?.trim();
+  if (configured && configured.length > 0) {
+    if (
+      process.env.NODE_ENV === 'production' &&
+      (configured.length < 32 || configured === DEV_WEBHOOK_SECRET)
+    ) {
+      throw new Error(
+        '[SEC-01] APE_ACU_WEBHOOK_SECRET em produção deve ter ao menos 32 caracteres e não pode usar o valor padrão de desenvolvimento.',
+      );
+    }
+    return configured;
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('[SEC-01] APE_ACU_WEBHOOK_SECRET obrigatório em NODE_ENV=production.');
+  }
+  return DEV_WEBHOOK_SECRET;
 }
 
 export function signBillingPayload(rawBody: string, secret: string = getWebhookSecret()): string {

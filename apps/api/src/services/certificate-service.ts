@@ -11,8 +11,25 @@ import {
 import { HttpError } from './errors.ts';
 import { getUserRowOrThrow } from './user-mapper.ts';
 
+const DEV_CERT_SECRET = 'ape-acu-local-cert-secret';
+
 function getCertSecret(): string {
-  return process.env.APE_ACU_CERT_SECRET?.trim() || 'ape-acu-local-cert-secret';
+  const configured = process.env.APE_ACU_CERT_SECRET?.trim();
+  if (configured && configured.length > 0) {
+    if (
+      process.env.NODE_ENV === 'production' &&
+      (configured.length < 32 || configured === DEV_CERT_SECRET)
+    ) {
+      throw new Error(
+        '[SEC-01] APE_ACU_CERT_SECRET em produção deve ter ao menos 32 caracteres e não pode usar o valor padrão de desenvolvimento.',
+      );
+    }
+    return configured;
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('[SEC-01] APE_ACU_CERT_SECRET obrigatório em NODE_ENV=production.');
+  }
+  return DEV_CERT_SECRET;
 }
 
 export function computeCertificateHmac(fields: {

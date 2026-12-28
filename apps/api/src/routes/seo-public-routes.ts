@@ -40,14 +40,20 @@ function sendEncoded(
 ): void {
   const raw = Buffer.from(body, 'utf8');
   const accept = String(req.headers['accept-encoding'] ?? '').toLowerCase();
+  const proto = String(req.headers['x-forwarded-proto'] ?? '').toLowerCase();
   const headers: Record<string, string> = {
     'Content-Type': contentType,
     'Cache-Control': cacheControl,
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Content-Security-Policy':
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' http: https:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
     Vary: 'Accept-Encoding',
   };
+  if (proto.includes('https') || process.env.NODE_ENV === 'production') {
+    headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';
+  }
 
   let payload: Buffer = raw;
   if (raw.length >= 512) {

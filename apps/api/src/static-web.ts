@@ -84,6 +84,25 @@ function resolveCacheControl(relPath: string, ext: string): string {
   return 'public, max-age=3600';
 }
 
+const CSP_POLICY =
+  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' http: https:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'";
+
+function buildSecurityHeaders(req: IncomingMessage, isHtml: boolean): Record<string, string> {
+  const headers: Record<string, string> = {
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+  };
+  if (isHtml) {
+    headers['X-Frame-Options'] = 'DENY';
+    headers['Content-Security-Policy'] = CSP_POLICY;
+  }
+  const proto = String(req.headers['x-forwarded-proto'] ?? '').toLowerCase();
+  if (proto.includes('https') || process.env.NODE_ENV === 'production') {
+    headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';
+  }
+  return headers;
+}
+
 function sendBuffer(
   req: IncomingMessage,
   res: ServerResponse,
@@ -93,11 +112,11 @@ function sendBuffer(
   raw: Buffer,
   compressible: boolean,
 ): void {
+  const isHtml = contentType.startsWith('text/html');
   const headers: Record<string, string> = {
     'Content-Type': contentType,
     'Cache-Control': cacheControl,
-    'X-Content-Type-Options': 'nosniff',
-    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    ...buildSecurityHeaders(req, isHtml),
   };
 
   let payload = raw;

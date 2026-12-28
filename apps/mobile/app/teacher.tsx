@@ -66,13 +66,14 @@ export default function TeacherDashboardScreen() {
             Ativar Vínculo Institucional Docente
           </Text>
           <Text style={[styles.meta, { color: palette.textSecondary }]}>
-            O acesso ao painel docente requer código institucional validado no servidor (ambiente
-            local de demonstração: CEARA-ESCOLA-2026).
+            O acesso ao painel docente requer uma conta definitiva e um convite docente exclusivo
+            validado no servidor (código de estudante não concede acesso docente). Em ambiente local
+            de demonstração, use DOCENTE-CEARA-2026.
           </Text>
           <TextInput
             value={schoolCode}
             onChangeText={setSchoolCode}
-            placeholder="Código da escola (ex.: CEARA-ESCOLA-2026)"
+            placeholder="Convite docente (ex.: DOCENTE-CEARA-2026)"
             placeholderTextColor={palette.textMuted}
             autoCapitalize="characters"
             style={[styles.input, { borderColor: palette.borderStrong, color: palette.text }]}
