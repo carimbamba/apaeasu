@@ -406,6 +406,7 @@ function renderPublicLayout(params: {
         <a href="/historia-do-ceara">Curso de História do Ceará</a> ·
         <a href="/glossario">Glossário e Fontes</a> ·
         <a href="/professores">Para Professores</a> ·
+        <a href="/privacidade">Privacidade (LGPD)</a> ·
         <a href="/onboarding">Iniciar trilha interativa</a>
       </p>
     </footer>
@@ -993,6 +994,71 @@ function buildProfessoresHtml(origin: string): string {
   });
 }
 
+function buildPrivacidadeHtml(origin: string): string {
+  const dpoEmail = process.env.PUBLIC_DPO_EMAIL?.trim() || '';
+  const contactBlock = dpoEmail
+    ? `<p><strong>Canal oficial do Encarregado (DPO):</strong> <a href="mailto:${escapeHtml(dpoEmail)}">${escapeHtml(dpoEmail)}</a></p>`
+    : `<p><strong>Canal do Encarregado (DPO):</strong> configure a variável <code>PUBLIC_DPO_EMAIL</code> neste ambiente antes de iniciar pilotos escolares externos. Os direitos de exportação e exclusão já funcionam diretamente na área <em>Configurações</em>.</p>`;
+
+  return renderPublicLayout({
+    origin,
+    canonicalPath: '/privacidade',
+    title: 'Política de Privacidade, LGPD e Proteção de Menores — Ape-Açu',
+    description:
+      'Saiba como o Ape-Açu trata dados pessoais em conformidade com a LGPD (Art. 14 e Art. 18), sem rastreadores comerciais e com controles de exportação e exclusão.',
+    breadcrumbs: [
+      { name: 'Início', path: '/' },
+      { name: 'Privacidade (LGPD)', path: '/privacidade' },
+    ],
+    jsonLdNodes: [
+      {
+        '@type': 'WebPage',
+        name: 'Política de Privacidade e LGPD — Ape-Açu',
+        inLanguage: 'pt-BR',
+        description:
+          'Informações de privacidade, proteção de crianças e adolescentes (LGPD Art. 14) e direitos do titular (Art. 18).',
+      },
+    ],
+    bodyHtml: `
+      <h1>Política de Privacidade e Proteção de Dados (LGPD)</h1>
+      <p class="lead">
+        O Ape-Açu foi projetado para o ensino de História sem rastreadores publicitários (sem Meta Pixel ou anúncios
+        comportamentais) e com controles técnicos alinhados à <strong>LGPD (Lei nº 13.709/2018)</strong> e ao <strong>ECA</strong>.
+      </p>
+
+      <article class="card">
+        <h2>1. Finalidade e minimização de dados</h2>
+        <p>Você pode iniciar a trilha experimental sem informar nome completo ou e-mail. Ao criar conta definitiva, coletamos apenas identificador de acesso, nome de exibição, e-mail, faixa etária e registros pedagógicos de progresso.</p>
+      </article>
+
+      <article class="card">
+        <h2>2. Proteção de crianças e adolescentes (LGPD Art. 14)</h2>
+        <p>Contas declaradas nas faixas <strong>menor de 12 anos</strong> ou <strong>12 a 17 anos</strong> recebem automaticamente sinalização restritiva (<code>ageRestricted: true</code>) e bloqueio de personalização publicitária (<code>adsPersonalizedOptOut: true</code>).</p>
+      </article>
+
+      <article class="card">
+        <h2>3. Direitos do titular (LGPD Art. 18)</h2>
+        <p>Na tela <strong>Configurações</strong> do aplicativo, o titular pode:</p>
+        <ul>
+          <li><strong>Exportar seus dados em JSON</strong> (perfil, progresso na trilha, fundações, pareceres de dossiês, certificados, vínculos escolares, equipes ONHB e histórico do Arquivo do Dia).</li>
+          <li><strong>Encerrar todas as sessões ativas</strong> em dispositivos compartilhados (<code>POST /api/v1/auth/logout-all</code>).</li>
+          <li><strong>Excluir permanentemente a conta</strong> e os registros associados.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>4. Segurança da informação</h2>
+        <p>Senhas são armazenadas com <code>scrypt</code> e sal único por usuário; tokens de sessão são salvos apenas como hash SHA-256; certificados verificáveis e webhooks são assinados com HMAC-SHA256; respostas públicas aplicam <code>CSP</code>, <code>X-Frame-Options: DENY</code> e <code>nosniff</code>.</p>
+      </article>
+
+      <article class="card">
+        <h2>5. Contato do Encarregado pelo Tratamento de Dados</h2>
+        ${contactBlock}
+      </article>
+    `,
+  });
+}
+
 export function handleSeoPublicRoutes(ctx: RouteContext): boolean {
   const { req, res, method, path: pathname } = ctx;
   if (method !== 'GET' && method !== 'HEAD') {
@@ -1040,6 +1106,7 @@ export function handleSeoPublicRoutes(ctx: RouteContext): boolean {
         '/historia-do-ceara',
         '/glossario',
         '/professores',
+        '/privacidade',
         ...INDEXED_TERMS.map((t) => `/glossario/${t.slug}`),
         ...INDEXED_SOURCES.map((s) => `/fontes/${s.slug}`),
       ];
@@ -1109,6 +1176,14 @@ export function handleSeoPublicRoutes(ctx: RouteContext): boolean {
   if (pathname === '/professores') {
     sendCachedSeo(req, res, `${origin}|/professores`, 'text/html; charset=utf-8', () =>
       buildProfessoresHtml(origin),
+    );
+    return true;
+  }
+
+  if (pathname === '/privacidade') {
+    const dpoKey = process.env.PUBLIC_DPO_EMAIL?.trim() || 'none';
+    sendCachedSeo(req, res, `${origin}|/privacidade|${dpoKey}`, 'text/html; charset=utf-8', () =>
+      buildPrivacidadeHtml(origin),
     );
     return true;
   }

@@ -141,8 +141,9 @@ describe('SEO Técnico, SSR Programático, Canonical, Open Graph & Compressão (
     assert.match(rootHtml, /name="twitter:card" content="summary_large_image"/);
     assert.match(rootHtml, /"@type":"LearningResource"/);
     assert.match(rootHtml, /"educationalFramework":"BNCC"/);
+    assert.match(rootHtml, /href="\/privacidade"/);
 
-    for (const route of ['/historia-do-ceara', '/glossario', '/professores']) {
+    for (const route of ['/historia-do-ceara', '/glossario', '/professores', '/privacidade']) {
       const res = await fetch(`${baseUrl}${route}`);
       assert.equal(res.status, 200, route);
       assert.equal(res.headers.get('x-frame-options'), 'DENY', route);
@@ -159,7 +160,7 @@ describe('SEO Técnico, SSR Programático, Canonical, Open Graph & Compressão (
     }
   });
 
-  it('SEO-05: 301-redirects /glossario-publico to /glossario, publishes 33 sitemap URLs with lastmod, and renders term & source pages', async () => {
+  it('SEO-05: 301-redirects /glossario-publico to /glossario, publishes 34 sitemap URLs with lastmod, renders term/source pages and /privacidade', async () => {
     const legacy = await httpGetRaw(`${baseUrl}/glossario-publico`);
     assert.equal(legacy.status, 301);
     assert.match(String(legacy.headers.location), /\/glossario$/);
@@ -169,10 +170,26 @@ describe('SEO Técnico, SSR Programático, Canonical, Open Graph & Compressão (
     const xml = await sitemap.text();
     const locs = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]!);
     const lastmods = Array.from(xml.matchAll(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g));
-    assert.equal(locs.length, 33);
-    assert.equal(lastmods.length, 33);
+    assert.equal(locs.length, 34);
+    assert.equal(lastmods.length, 34);
     assert.ok(locs.some((u) => u.endsWith('/glossario')));
+    assert.ok(locs.some((u) => u.endsWith('/privacidade')));
     assert.ok(!locs.some((u) => u.endsWith('/glossario-publico')));
+
+    const prevDpo = process.env.PUBLIC_DPO_EMAIL;
+    try {
+      process.env.PUBLIC_DPO_EMAIL = 'dpo@apeacu.edu.br';
+      const privRes = await fetch(`${baseUrl}/privacidade`);
+      assert.equal(privRes.status, 200);
+      const privHtml = await privRes.text();
+      assert.match(privHtml, /LGPD/);
+      assert.match(privHtml, /Art\. 14/);
+      assert.match(privHtml, /Art\. 18/);
+      assert.match(privHtml, /mailto:dpo@apeacu\.edu\.br/);
+    } finally {
+      if (prevDpo === undefined) delete process.env.PUBLIC_DPO_EMAIL;
+      else process.env.PUBLIC_DPO_EMAIL = prevDpo;
+    }
 
     const termUrl = locs.find((u) => /\/glossario\/[^/]+$/.test(u));
     const sourceUrl = locs.find((u) => /\/fontes\/[^/]+$/.test(u));

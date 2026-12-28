@@ -463,6 +463,13 @@ export default function OnboardingScreen() {
           >
             <Text style={[styles.footerLink, { color: palette.textMuted }]}>Professores</Text>
           </Pressable>
+          <Text style={{ color: palette.borderStrong }}>·</Text>
+          <Pressable
+            onPress={() => navigateSameTab('/privacidade')}
+            accessibilityRole="link"
+          >
+            <Text style={[styles.footerLink, { color: palette.textMuted }]}>Privacidade</Text>
+          </Pressable>
         </View>
       )}
     </ScreenShell>
