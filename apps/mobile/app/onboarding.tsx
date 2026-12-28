@@ -1,67 +1,164 @@
-import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { CEARA_PILOT_COURSE, DAILY_GOAL_PRESETS, type StageId, type XpGoal } from '@ape-acu/shared';
+import {
+  CEARA_PILOT_COURSE,
+  DAILY_GOAL_PRESETS,
+  type AgeGroup,
+  type StageId,
+  type XpGoal,
+} from '@ape-acu/shared';
 import { MascotJandaia } from '../src/components/MascotJandaia';
 import { ScreenShell } from '../src/components/ui/ScreenShell';
 import { STAGE_OPTIONS, useAppStore } from '../src/state/app-store';
 
+const STORAGE_KEY = 'ape_acu_onboarding_draft_v1';
+
 const MOTIVATIONS = [
-  { id: 'escola', label: 'Aulas da escola (EF II / Ensino Médio)' },
-  { id: 'enem_vestibular', label: 'ENEM e vestibulares regionais' },
-  { id: 'curiosidade_ceara', label: 'Explorar fontes e memória do Ceará' },
-  { id: 'pesquisa_docente', label: 'Planejamento docente e BNCC' },
+  { id: 'escola', label: 'Aulas da escola (EF II / Ensino Médio)', hint: 'Reforça os temas vistos em sala.' },
+  { id: 'enem_vestibular', label: 'ENEM e vestibulares regionais', hint: 'Prioriza leitura crítica e interpretação.' },
+  { id: 'curiosidade_ceara', label: 'Explorar fontes e memória do Ceará', hint: 'Destaca documentos e pesquisa histórica.' },
+  { id: 'pesquisa_docente', label: 'Planejamento docente e BNCC', hint: 'Facilita mapear competências e turmas.' },
 ];
 
-const GOAL_LABELS: Record<XpGoal, string> = {
-  10: 'Casual (10 XP/dia)',
-  20: 'Regular (20 XP/dia)',
-  30: 'Séria (30 XP/dia)',
-  50: 'Intensa (50 XP/dia)',
+const AGE_GROUPS: Array<{ id: AgeGroup; label: string }> = [
+  { id: 'under_12', label: 'Menor de 12 anos' },
+  { id: 'teen_12_17', label: '12 a 17 anos' },
+  { id: 'adult_18_plus', label: '18 anos ou mais' },
+];
+
+const GOAL_META: Record<XpGoal, { title: string; subtitle: string }> = {
+  10: { title: 'Casual · ~3 min/dia', subtitle: '10 XP/dia · ritmo leve para criar hábito' },
+  20: { title: 'Regular · ~5 min/dia (Sugerida)', subtitle: '20 XP/dia · uma lição curta por dia' },
+  30: { title: 'Séria · ~10 min/dia', subtitle: '30 XP/dia · ideal para revisão de provas' },
+  50: { title: 'Intensa · ~15 min/dia', subtitle: '50 XP/dia · preparo focado para exames' },
 };
+
+interface OnboardingDraft {
+  step: 1 | 2 | 3 | 4;
+  stagePreference: StageId;
+  ageGroup: AgeGroup;
+  acquisitionReason: string;
+  xpGoal: XpGoal;
+}
+
+function readDraft(): Partial<OnboardingDraft> | null {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as Partial<OnboardingDraft>) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeDraft(draft: OnboardingDraft): void {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function clearDraft(): void {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export default function OnboardingScreen() {
   const router = useRouter();
-  const { courses, startTrial, palette, loading } = useAppStore();
+  const { courses, startTrial, startLessonSession, palette, loading } = useAppStore();
+
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [stagePreference, setStagePreference] = useState<StageId>('EM_1_3');
+  const [ageGroup, setAgeGroup] = useState<AgeGroup>('teen_12_17');
   const [courseId, setCourseId] = useState<string>(CEARA_PILOT_COURSE.course.id);
   const [acquisitionReason, setAcquisitionReason] = useState<string>('escola');
   const [xpGoal, setXpGoal] = useState<XpGoal>(20);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [startingFirstLesson, setStartingFirstLesson] = useState(false);
 
   const pilotCourse = courses.find((c) => c.isPilot) ?? CEARA_PILOT_COURSE.course;
 
-  const handleComplete = async (goToPlacement: boolean) => {
+  useEffect(() => {
+    const saved = readDraft();
+    if (!saved) return;
+    if (saved.step === 1 || saved.step === 2 || saved.step === 3 || saved.step === 4) {
+      setStep(saved.step);
+    }
+    if (saved.stagePreference) setStagePreference(saved.stagePreference);
+    if (saved.ageGroup) setAgeGroup(saved.ageGroup);
+    if (saved.acquisitionReason) setAcquisitionReason(saved.acquisitionReason);
+    if (saved.xpGoal && DAILY_GOAL_PRESETS.includes(saved.xpGoal)) setXpGoal(saved.xpGoal);
+  }, []);
+
+  useEffect(() => {
+    writeDraft({ step, stagePreference, ageGroup, acquisitionReason, xpGoal });
+  }, [step, stagePreference, ageGroup, acquisitionReason, xpGoal]);
+
+  const handleComplete = async (destination: 'first_lesson' | 'map' | 'placement') => {
     setErrorMsg(null);
+    setStartingFirstLesson(destination === 'first_lesson');
     try {
       await startTrial({
         stagePreference,
         courseId,
         xpGoal,
         acquisitionReason,
+        ageGroup,
         timezoneOffset: '-300',
       });
-      if (goToPlacement) {
+      clearDraft();
+
+      if (destination === 'placement') {
         router.replace('/placement');
-      } else {
-        router.replace('/(tabs)/learn');
+        return;
       }
+
+      if (destination === 'first_lesson') {
+        const firstNodeId = CEARA_PILOT_COURSE.nodes[0]?.id;
+        if (firstNodeId) {
+          try {
+            const draft = await startLessonSession({
+              courseId,
+              nodeId: firstNodeId,
+              sessionType: 'LESSON',
+              stageMode: stagePreference,
+            });
+            router.replace(`/lesson/${encodeURIComponent(draft.session.id)}`);
+            return;
+          } catch {
+            // Fallback safely to course map if first session cannot be launched right now
+          }
+        }
+      }
+      router.replace('/(tabs)/learn');
     } catch (err) {
       setErrorMsg(
         err instanceof Error
           ? err.message
-          : 'Não foi possível criar perfil experimental. Verifique se a API local está ativa.',
+          : 'Não foi possível preparar sua trilha agora. Tente novamente em instantes.',
       );
+    } finally {
+      setStartingFirstLesson(false);
     }
   };
 
+  const isBusy = loading || startingFirstLesson;
+
   return (
-    <ScreenShell showTopBar={false}>
+    <ScreenShell showTopBar={false} showEnvStrip={false} maxWidth={560}>
       <View style={styles.hero}>
-        <Text style={[styles.brand, { color: palette.primary }]}>APE-AÇU</Text>
+        <Text accessibilityRole="header" style={[styles.brand, { color: palette.primary }]}>
+          APE-AÇU
+        </Text>
         <Text style={[styles.tagline, { color: palette.textSecondary }]}>
-          Caminho grande da História do Brasil e do Ceará
+          Aprenda História do Ceará lendo fontes reais em lições curtas
         </Text>
       </View>
 
@@ -70,16 +167,22 @@ export default function OnboardingScreen() {
         speechTitle={`Etapa ${step} de 4 — Boas-vindas da Jandaia`}
         speechText={
           step === 1
-            ? 'Escolha sua etapa escolar na BNCC para ajustar a profundidade historiográfica e o glossário das fontes.'
+            ? 'Escolha sua etapa escolar para ajustarmos a linguagem e o glossário. Você pode mudar depois quando quiser.'
             : step === 2
-              ? 'Conte o seu principal objetivo de estudo para organizarmos seu ritmo na trilha.'
+              ? 'Qual é o seu principal objetivo agora? Usamos essa resposta apenas para destacar os atalhos certos.'
               : step === 3
-                ? 'Defina uma meta diária sustentável de XP para manter sua ofensiva saudável.'
-                : 'Tudo pronto! Você pode começar pela Unidade 1 ou fazer um Teste de Nivelamento de 10 questões.'
+                ? 'Escolha um ritmo confortável por dia para construir sua sequência diária de estudos sem pressão.'
+                : 'Tudo pronto! Entre direto na sua primeira questão sobre o Ceará ou faça um nivelamento opcional.'
         }
       />
 
-      <View style={[styles.progressTrack, { backgroundColor: palette.surfaceMuted }]}>
+      <View
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityLabel={`Progresso do onboarding: etapa ${step} de 4`}
+        accessibilityValue={{ min: 1, max: 4, now: step }}
+        style={[styles.progressTrack, { backgroundColor: palette.surfaceMuted }]}
+      >
         <View
           style={[
             styles.progressFill,
@@ -95,41 +198,102 @@ export default function OnboardingScreen() {
       ) : null}
 
       {step === 1 && (
-        <View style={styles.cardList}>
-          <Text style={[styles.sectionLabel, { color: palette.text }]}>
-            Curso piloto selecionado: {pilotCourse.title}
-          </Text>
-          {STAGE_OPTIONS.map((st) => {
-            const active = stagePreference === st.id;
-            return (
-              <Pressable
-                key={st.id}
-                onPress={() => {
-                  setStagePreference(st.id);
-                  setCourseId(pilotCourse.id);
-                }}
-                accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
-                style={[
-                  styles.choiceCard,
-                  {
-                    backgroundColor: active ? palette.primarySoft : palette.surface,
-                    borderColor: active ? palette.primary : palette.border,
-                  },
-                ]}
-              >
-                <Text style={[styles.choiceTitle, { color: palette.text }]}>{st.label}</Text>
-                <Text style={[styles.choiceSub, { color: palette.textSecondary }]}>
-                  {st.summary}
-                </Text>
-              </Pressable>
-            );
-          })}
+        <View style={styles.sectionGap}>
+          <View
+            accessibilityRole="radiogroup"
+            accessibilityLabel="Etapa escolar na BNCC"
+            style={styles.cardList}
+          >
+            <Text accessibilityRole="header" style={[styles.sectionLabel, { color: palette.text }]}>
+              Curso piloto: {pilotCourse.title}
+            </Text>
+            {STAGE_OPTIONS.map((st) => {
+              const active = stagePreference === st.id;
+              return (
+                <Pressable
+                  key={st.id}
+                  onPress={() => {
+                    setStagePreference(st.id);
+                    setCourseId(pilotCourse.id);
+                  }}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: active }}
+                  style={[
+                    styles.choiceCard,
+                    {
+                      backgroundColor: active ? palette.primarySoft : palette.surface,
+                      borderColor: active ? palette.primary : palette.border,
+                    },
+                  ]}
+                >
+                  <View style={styles.choiceHead}>
+                    <Text style={[styles.choiceTitle, { color: palette.text }]}>{st.label}</Text>
+                    {active ? (
+                      <Text style={[styles.selectedBadge, { color: palette.primaryDark }]}>
+                        Selecionado ✓
+                      </Text>
+                    ) : null}
+                  </View>
+                  <Text style={[styles.choiceSub, { color: palette.textSecondary }]}>
+                    {st.summary}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+
+          <View
+            accessibilityRole="radiogroup"
+            accessibilityLabel="Faixa etária para proteção de privacidade"
+            style={styles.ageBlock}
+          >
+            <Text style={[styles.ageLabel, { color: palette.textSecondary }]}>
+              Faixa etária (privacidade LGPD Art. 14):
+            </Text>
+            <View style={styles.ageRow}>
+              {AGE_GROUPS.map((ag) => {
+                const active = ageGroup === ag.id;
+                return (
+                  <Pressable
+                    key={ag.id}
+                    onPress={() => setAgeGroup(ag.id)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: active }}
+                    style={[
+                      styles.ageChip,
+                      {
+                        backgroundColor: active ? palette.infoSoft : palette.surface,
+                        borderColor: active ? palette.info : palette.border,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={{
+                        fontSize: 12,
+                        fontWeight: '700',
+                        color: active ? palette.info : palette.textSecondary,
+                      }}
+                    >
+                      {active ? `✓ ${ag.label}` : ag.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <Text style={[styles.privacyNote, { color: palette.textMuted }]}>
+              Sem anúncios invasivos nem coleta comercial. Menores de 18 anos recebem proteção
+              automática de privacidade.
+            </Text>
+          </View>
         </View>
       )}
 
       {step === 2 && (
-        <View style={styles.cardList}>
+        <View
+          accessibilityRole="radiogroup"
+          accessibilityLabel="Objetivo principal de estudo"
+          style={styles.cardList}
+        >
           {MOTIVATIONS.map((m) => {
             const active = acquisitionReason === m.id;
             return (
@@ -137,7 +301,7 @@ export default function OnboardingScreen() {
                 key={m.id}
                 onPress={() => setAcquisitionReason(m.id)}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                accessibilityState={{ checked: active }}
                 style={[
                   styles.choiceCard,
                   {
@@ -146,7 +310,15 @@ export default function OnboardingScreen() {
                   },
                 ]}
               >
-                <Text style={[styles.choiceTitle, { color: palette.text }]}>{m.label}</Text>
+                <View style={styles.choiceHead}>
+                  <Text style={[styles.choiceTitle, { color: palette.text }]}>{m.label}</Text>
+                  {active ? (
+                    <Text style={[styles.selectedBadge, { color: palette.primaryDark }]}>
+                      Selecionado ✓
+                    </Text>
+                  ) : null}
+                </View>
+                <Text style={[styles.choiceSub, { color: palette.textSecondary }]}>{m.hint}</Text>
               </Pressable>
             );
           })}
@@ -154,15 +326,20 @@ export default function OnboardingScreen() {
       )}
 
       {step === 3 && (
-        <View style={styles.cardList}>
+        <View
+          accessibilityRole="radiogroup"
+          accessibilityLabel="Ritmo diário de estudo"
+          style={styles.cardList}
+        >
           {DAILY_GOAL_PRESETS.map((goal) => {
             const active = xpGoal === goal;
+            const info = GOAL_META[goal];
             return (
               <Pressable
                 key={goal}
                 onPress={() => setXpGoal(goal)}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                accessibilityState={{ checked: active }}
                 style={[
                   styles.choiceCard,
                   {
@@ -171,8 +348,16 @@ export default function OnboardingScreen() {
                   },
                 ]}
               >
-                <Text style={[styles.choiceTitle, { color: palette.text }]}>
-                  {GOAL_LABELS[goal]}
+                <View style={styles.choiceHead}>
+                  <Text style={[styles.choiceTitle, { color: palette.text }]}>{info.title}</Text>
+                  {active ? (
+                    <Text style={[styles.selectedBadge, { color: palette.primaryDark }]}>
+                      Selecionado ✓
+                    </Text>
+                  ) : null}
+                </View>
+                <Text style={[styles.choiceSub, { color: palette.textSecondary }]}>
+                  {info.subtitle}
                 </Text>
               </Pressable>
             );
@@ -183,29 +368,38 @@ export default function OnboardingScreen() {
       {step === 4 && (
         <View style={styles.cardList}>
           <Pressable
-            disabled={loading}
-            onPress={() => handleComplete(false)}
+            disabled={isBusy}
+            onPress={() => void handleComplete('first_lesson')}
             accessibilityRole="button"
-            accessibilityLabel="Iniciar trilha pela Unidade 1"
             style={[styles.primaryBtn, { backgroundColor: palette.primary }]}
           >
             <Text style={[styles.primaryBtnText, { color: palette.primaryContrast }]}>
-              {loading ? 'Criando perfil local...' : 'Começar da Unidade 1 (Recomendado)'}
+              {isBusy ? 'Preparando sua trilha...' : 'Começar primeira lição (Recomendado)'}
             </Text>
           </Pressable>
 
           <Pressable
-            disabled={loading}
-            onPress={() => handleComplete(true)}
+            disabled={isBusy}
+            onPress={() => void handleComplete('placement')}
             accessibilityRole="button"
-            accessibilityLabel="Fazer Teste de Nivelamento"
             style={[
               styles.secondaryBtn,
               { backgroundColor: palette.accentSoft, borderColor: palette.accent },
             ]}
           >
             <Text style={[styles.secondaryBtnText, { color: palette.accent }]}>
-              Fazer Teste de Nivelamento (10 questões)
+              Fazer Teste de Nivelamento (10 questões · ~5 min)
+            </Text>
+          </Pressable>
+
+          <Pressable
+            disabled={isBusy}
+            onPress={() => void handleComplete('map')}
+            accessibilityRole="button"
+            style={styles.textLinkBtn}
+          >
+            <Text style={[styles.textLink, { color: palette.info }]}>
+              Explorar o mapa do curso primeiro
             </Text>
           </Pressable>
         </View>
@@ -216,7 +410,6 @@ export default function OnboardingScreen() {
           <Pressable
             onPress={() => setStep((s) => (s > 1 ? ((s - 1) as 1 | 2 | 3 | 4) : s))}
             accessibilityRole="button"
-            accessibilityLabel="Voltar etapa"
             style={[styles.navBtn, { borderColor: palette.borderStrong }]}
           >
             <Text style={[styles.navBtnText, { color: palette.text }]}>Anterior</Text>
@@ -225,10 +418,9 @@ export default function OnboardingScreen() {
           <Pressable
             onPress={() => router.push('/auth')}
             accessibilityRole="button"
-            accessibilityLabel="Já tenho conta local"
             style={[styles.navBtn, { borderColor: palette.info }]}
           >
-            <Text style={[styles.navBtnText, { color: palette.info }]}>Já tenho conta local</Text>
+            <Text style={[styles.navBtnText, { color: palette.info }]}>Já tenho conta</Text>
           </Pressable>
         )}
 
@@ -236,13 +428,43 @@ export default function OnboardingScreen() {
           <Pressable
             onPress={() => setStep((s) => (s < 4 ? ((s + 1) as 1 | 2 | 3 | 4) : s))}
             accessibilityRole="button"
-            accessibilityLabel="Avançar etapa"
             style={[styles.nextBtn, { backgroundColor: palette.primary }]}
           >
             <Text style={[styles.nextBtnText, { color: palette.primaryContrast }]}>Continuar</Text>
           </Pressable>
         )}
       </View>
+
+      {Platform.OS === 'web' && (
+        <View style={styles.publicFooter}>
+          <Pressable
+            onPress={() => void Linking.openURL('/historia-do-ceara')}
+            accessibilityRole="link"
+          >
+            <Text style={[styles.footerLink, { color: palette.textMuted }]}>
+              Sobre o curso
+            </Text>
+          </Pressable>
+          <Text style={{ color: palette.borderStrong }}>·</Text>
+          <Pressable
+            onPress={() => void Linking.openURL('/glossario-publico')}
+            accessibilityRole="link"
+          >
+            <Text style={[styles.footerLink, { color: palette.textMuted }]}>
+              Glossário e Fontes
+            </Text>
+          </Pressable>
+          <Text style={{ color: palette.borderStrong }}>·</Text>
+          <Pressable
+            onPress={() => void Linking.openURL('/professores')}
+            accessibilityRole="link"
+          >
+            <Text style={[styles.footerLink, { color: palette.textMuted }]}>
+              Professores
+            </Text>
+          </Pressable>
+        </View>
+      )}
     </ScreenShell>
   );
 }
@@ -250,23 +472,35 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   hero: { alignItems: 'center', paddingVertical: 8, gap: 4 },
   brand: { fontSize: 30, fontWeight: '900', letterSpacing: 1.5 },
-  tagline: { fontSize: 13, fontWeight: '600', textAlign: 'center' },
+  tagline: { fontSize: 14, fontWeight: '600', textAlign: 'center', lineHeight: 20 },
   progressTrack: { height: 8, borderRadius: 999, overflow: 'hidden' },
   progressFill: { height: '100%', borderRadius: 999 },
   errorBox: { borderRadius: 12, padding: 12 },
   errorText: { fontSize: 13, fontWeight: '700' },
-  sectionLabel: { fontSize: 14, fontWeight: '800', marginBottom: 4 },
+  sectionGap: { gap: 14 },
+  sectionLabel: { fontSize: 14, fontWeight: '800', marginBottom: 2 },
   cardList: { gap: 10 },
   choiceCard: { borderWidth: 2, borderRadius: 14, padding: 14, gap: 4 },
-  choiceTitle: { fontSize: 15, fontWeight: '800' },
-  choiceSub: { fontSize: 12 },
+  choiceHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
+  choiceTitle: { fontSize: 15, fontWeight: '800', flexShrink: 1 },
+  selectedBadge: { fontSize: 11, fontWeight: '800' },
+  choiceSub: { fontSize: 12, lineHeight: 17 },
+  ageBlock: { gap: 6, paddingTop: 2 },
+  ageLabel: { fontSize: 12, fontWeight: '700' },
+  ageRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  ageChip: { borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 6 },
+  privacyNote: { fontSize: 11, lineHeight: 16 },
   primaryBtn: { borderRadius: 14, paddingVertical: 15, alignItems: 'center' },
   primaryBtnText: { fontSize: 15, fontWeight: '800' },
   secondaryBtn: { borderWidth: 1.5, borderRadius: 14, paddingVertical: 14, alignItems: 'center' },
   secondaryBtnText: { fontSize: 14, fontWeight: '800' },
+  textLinkBtn: { paddingVertical: 8, alignItems: 'center' },
+  textLink: { fontSize: 13, fontWeight: '700', textDecorationLine: 'underline' },
   navRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 6 },
   navBtn: { borderWidth: 1.5, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12 },
   navBtnText: { fontSize: 14, fontWeight: '700' },
   nextBtn: { borderRadius: 12, paddingHorizontal: 22, paddingVertical: 12 },
   nextBtnText: { fontSize: 14, fontWeight: '800' },
+  publicFooter: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 10, paddingTop: 12 },
+  footerLink: { fontSize: 12, fontWeight: '600', textDecorationLine: 'underline' },
 });

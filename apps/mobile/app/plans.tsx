@@ -131,7 +131,7 @@ export default function PlansScreen() {
                 key={c}
                 onPress={() => setBillingCycle(c)}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                accessibilityState={{ checked: active }}
                 accessibilityLabel={`Ciclo de plano: ${label}`}
                 style={[
                   styles.cycleChip,

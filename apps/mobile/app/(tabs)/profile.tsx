@@ -180,7 +180,7 @@ export default function ProfileScreen() {
                 key={preset.id}
                 onPress={() => handleAvatarSelect(preset.id)}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                accessibilityState={{ checked: active }}
                 accessibilityLabel={preset.label}
                 style={[
                   styles.presetChip,

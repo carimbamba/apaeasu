@@ -38,7 +38,7 @@ export default function SectionsScreen() {
                   key={st.id}
                   onPress={() => void updateProfile({ stagePreference: st.id })}
                   accessibilityRole="radio"
-                  accessibilityState={{ selected: active }}
+                  accessibilityState={{ checked: active }}
                   style={[
                     styles.stageChip,
                     {

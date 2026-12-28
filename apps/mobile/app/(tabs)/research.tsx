@@ -167,7 +167,7 @@ export default function ResearchScreen() {
                 key={v.id}
                 onPress={() => handleVoiceChange(v.id)}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                accessibilityState={{ checked: active }}
                 style={[
                   styles.voiceChip,
                   {
@@ -388,7 +388,7 @@ export default function ResearchScreen() {
           <Pressable
             onPress={() => setSelectedArea('ALL')}
             accessibilityRole="radio"
-            accessibilityState={{ selected: selectedArea === 'ALL' }}
+            accessibilityState={{ checked: selectedArea === 'ALL' }}
             style={[
               styles.voiceChip,
               {
@@ -408,7 +408,7 @@ export default function ResearchScreen() {
                 key={area.id}
                 onPress={() => setSelectedArea(area.id)}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                accessibilityState={{ checked: active }}
                 style={[
                   styles.voiceChip,
                   {

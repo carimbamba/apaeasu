@@ -75,7 +75,7 @@ export default function GlossaryScreen() {
               key={String(u)}
               onPress={() => setUnitFilter(u)}
               accessibilityRole="radio"
-              accessibilityState={{ selected: active }}
+              accessibilityState={{ checked: active }}
               accessibilityLabel={`Filtrar por ${label}`}
               style={[
                 styles.filterChip,

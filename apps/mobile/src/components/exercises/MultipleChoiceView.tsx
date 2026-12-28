@@ -37,7 +37,7 @@ export const MultipleChoiceView: React.FC<Props> = ({ challenge, disabled, onSub
               disabled={disabled}
               onPress={() => setSelectedId(opt.id)}
               accessibilityRole="radio"
-              accessibilityState={{ selected: isSelected, disabled }}
+              accessibilityState={{ checked: isSelected, disabled }}
               accessibilityLabel={`Alternativa ${OPTION_LETTERS[idx] ?? idx + 1}: ${opt.text}`}
               style={[
                 styles.optionCard,

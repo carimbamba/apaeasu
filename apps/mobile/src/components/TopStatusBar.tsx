@@ -82,11 +82,11 @@ export const TopStatusBar: React.FC = () => {
         <Pressable
           onPress={() => router.push('/shop')}
           accessibilityRole="button"
-          accessibilityLabel={`Saldo: ${user.gemsSmt} Sementes SMT. Abrir loja`}
+          accessibilityLabel={`Saldo: ${user.gemsSmt} Sementes. Abrir loja`}
           style={[styles.statPill, { backgroundColor: palette.goldSoft }]}
         >
           <AppIcon name="seed" size={16} color={palette.gold} />
-          <Text style={[styles.statText, { color: palette.gold }]}>{user.gemsSmt} SMT</Text>
+          <Text style={[styles.statText, { color: palette.gold }]}>{user.gemsSmt}</Text>
         </Pressable>
 
         <Pressable

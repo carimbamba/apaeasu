@@ -6,6 +6,7 @@ import { handleEngagementRoutes } from './routes/engagement-routes.ts';
 import { handleLearningRoutes } from './routes/learning-routes.ts';
 import { handlePhaseERoutes } from './routes/phase-e-routes.ts';
 import { handleResearchRoutes } from './routes/research-routes.ts';
+import { handleSeoPublicRoutes } from './routes/seo-public-routes.ts';
 import { getCorsHeaders, sendJson, type RouteContext } from './routes/route-utils.ts';
 import { handleSystemRoutes } from './routes/system-routes.ts';
 import { HttpError } from './services/errors.ts';
@@ -98,6 +99,7 @@ export function createRequestHandler(
       };
 
       const handled =
+        handleSeoPublicRoutes(ctx) ||
         handleSystemRoutes(ctx) ||
         handleAuthRoutes(ctx) ||
         handleLearningRoutes(ctx) ||

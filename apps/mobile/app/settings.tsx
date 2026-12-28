@@ -114,7 +114,7 @@ export default function SettingsScreen() {
                 key={goal}
                 onPress={() => void updateProfile({ xpGoal: goal })}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                accessibilityState={{ checked: active }}
                 accessibilityLabel={`Meta diária ${goal} XP`}
                 style={[
                   styles.chip,
@@ -141,7 +141,7 @@ export default function SettingsScreen() {
                 key={tz.offset}
                 onPress={() => void updateProfile({ timezoneOffset: tz.offset })}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                accessibilityState={{ checked: active }}
                 accessibilityLabel={`Fuso horário ${tz.label}`}
                 style={[
                   styles.chip,
@@ -196,7 +196,7 @@ export default function SettingsScreen() {
                 key={voice.id}
                 onPress={() => void updateProfile({ jandaiaVoiceMode: voice.id })}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                accessibilityState={{ checked: active }}
                 style={[
                   styles.chip,
                   {

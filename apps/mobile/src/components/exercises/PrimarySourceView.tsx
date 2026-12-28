@@ -118,7 +118,7 @@ export const PrimarySourceView: React.FC<Props> = ({ challenge, disabled, onSubm
               disabled={disabled}
               onPress={() => setSelectedId(opt.id)}
               accessibilityRole="radio"
-              accessibilityState={{ selected: isSelected, disabled }}
+              accessibilityState={{ checked: isSelected, disabled }}
               accessibilityLabel={opt.text}
               style={[
                 styles.optionCard,

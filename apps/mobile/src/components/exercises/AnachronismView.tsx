@@ -47,7 +47,7 @@ export const AnachronismView: React.FC<Props> = ({ challenge, disabled, onSubmit
               disabled={disabled}
               onPress={() => setSelectedSegmentId(seg.id)}
               accessibilityRole="radio"
-              accessibilityState={{ selected: active, disabled }}
+              accessibilityState={{ checked: active, disabled }}
               accessibilityLabel={`Segmento: ${seg.text}`}
               style={[
                 styles.optionCard,
@@ -75,7 +75,7 @@ export const AnachronismView: React.FC<Props> = ({ challenge, disabled, onSubmit
               disabled={disabled}
               onPress={() => setSelectedRefutationId(ref.id)}
               accessibilityRole="radio"
-              accessibilityState={{ selected: active, disabled }}
+              accessibilityState={{ checked: active, disabled }}
               accessibilityLabel={`Refutação: ${ref.text}`}
               style={[
                 styles.optionCard,

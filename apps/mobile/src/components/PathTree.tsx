@@ -217,12 +217,11 @@ export const PathTree: React.FC<PathTreeProps> = ({
                         </Text>
                       </View>
                       <Text style={[styles.nodeTitle, { color: palette.text }]}>{node.title}</Text>
-                      {node.bnccCodes.length > 0 && (
+                      {node.examTags?.length ? (
                         <Text style={[styles.nodeBncc, { color: palette.textMuted }]}>
-                          BNCC: {node.bnccCodes.slice(0, 3).join(', ')}
-                          {node.examTags?.length ? ` • ${node.examTags.join('/')}` : ''}
+                          Foco: {node.examTags.join(' · ')}
                         </Text>
-                      )}
+                      ) : null}
 
                       {node.icebergPortal && onOpenPortal && (
                         <Pressable

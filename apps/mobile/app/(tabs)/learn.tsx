@@ -184,8 +184,6 @@ export default function LearnScreen() {
     <ScreenShell environment="content">
       <MascotJandaia
         expression="neutral"
-        claimBadge={activeNode?.claimIds?.[0]}
-        bnccBadge={activeNode?.bnccCodes?.[0]}
         speechTitle={activeNode ? `Próximo passo: ${activeNode.title}` : 'Trilha Ape-Açu'}
         speechText={
           activeNode?.jandaiaIntro ??
@@ -202,7 +200,7 @@ export default function LearnScreen() {
               key={f.id}
               onPress={() => setExamFocus(f.id)}
               accessibilityRole="radio"
-              accessibilityState={{ selected: active }}
+              accessibilityState={{ checked: active }}
               style={[
                 styles.filterChip,
                 {

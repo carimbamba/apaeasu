@@ -221,7 +221,7 @@ export const DocumentAnalysisDesk: React.FC<DocumentAnalysisDeskProps> = ({
                 key={opt.id}
                 onPress={() => setSelectedOptionStep1(opt.id)}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                accessibilityState={{ checked: active }}
                 style={[
                   styles.optBtn,
                   {
@@ -273,7 +273,7 @@ export const DocumentAnalysisDesk: React.FC<DocumentAnalysisDeskProps> = ({
                 key={opt.id}
                 onPress={() => setSelectedOptionStep3(opt.id)}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
+                accessibilityState={{ checked: active }}
                 style={[
                   styles.optBtn,
                   {

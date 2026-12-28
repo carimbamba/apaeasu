@@ -104,7 +104,7 @@ export default function ShopScreen() {
                           key={b.botId}
                           onPress={() => setSelectedBotId(b.botId)}
                           accessibilityRole="radio"
-                          accessibilityState={{ selected: active }}
+                          accessibilityState={{ checked: active }}
                           accessibilityLabel={`Selecionar parceiro ${b.displayName}`}
                           style={[
                             styles.botChip,

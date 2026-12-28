@@ -12,6 +12,7 @@ interface ScreenShellProps {
   subtitle?: string;
   showBack?: boolean;
   showTopBar?: boolean;
+  showEnvStrip?: boolean;
   scrollable?: boolean;
   environment?: PlatformEnvironment;
   maxWidth?: number;
@@ -23,6 +24,7 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
   subtitle,
   showBack = false,
   showTopBar = true,
+  showEnvStrip,
   scrollable = true,
   environment = 'content',
   maxWidth,
@@ -30,6 +32,7 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
 }) => {
   const router = useRouter();
   const { width } = useWindowDimensions();
+  const shouldShowEnvStrip = showEnvStrip ?? showTopBar;
   const {
     palette,
     simulatedOffline,
@@ -89,12 +92,13 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
         </View>
       ) : null}
 
+      {shouldShowEnvStrip && (
       <View style={styles.envStrip}>
         <View style={styles.envPills}>
           <Pressable
             onPress={() => router.replace('/(tabs)/learn')}
             accessibilityRole="button"
-            accessibilityLabel="Ir para ambiente Conteúdo"
+            accessibilityLabel="Superfície: Conteúdo"
             style={[
               styles.envPill,
               {
@@ -115,7 +119,7 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
           <Pressable
             onPress={() => router.replace('/(tabs)/research')}
             accessibilityRole="button"
-            accessibilityLabel="Ir para ambiente Pesquisa"
+            accessibilityLabel="Submerso: Pesquisa"
             style={[
               styles.envPill,
               {
@@ -138,7 +142,7 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
         <Pressable
           onPress={() => setQuickRefVisible(true)}
           accessibilityRole="button"
-          accessibilityLabel="Abrir caderno de consulta rápida"
+          accessibilityLabel="Consulta Rápida"
           style={[
             styles.quickRefBtn,
             {
@@ -153,10 +157,11 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
               { color: isResearch ? palette.researchAccent : palette.text },
             ]}
           >
-            Consulta Rápida {Platform.OS === 'web' ? '(Ctrl+K)' : ''}
+            Consulta Rápida{Platform.OS === 'web' && width >= 768 ? ' (Ctrl+K)' : ''}
           </Text>
         </Pressable>
       </View>
+      )}
 
       {(showBack || title) && (
         <View style={styles.header}>
@@ -177,7 +182,11 @@ export const ScreenShell: React.FC<ScreenShellProps> = ({
             </Pressable>
           )}
           <View style={styles.headerTitles}>
-            {title ? <Text style={[styles.title, { color: palette.text }]}>{title}</Text> : null}
+            {title ? (
+              <Text accessibilityRole="header" style={[styles.title, { color: palette.text }]}>
+                {title}
+              </Text>
+            ) : null}
             {subtitle ? (
               <Text style={[styles.subtitle, { color: palette.textSecondary }]}>{subtitle}</Text>
             ) : null}
