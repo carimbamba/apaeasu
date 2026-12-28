@@ -12,6 +12,7 @@ import {
   type TeacherBnccMetric,
   type TeacherDashboardResponse,
 } from '@ape-acu/shared';
+import { runInTransaction } from '../db/client.ts';
 import { HttpError } from './errors.ts';
 import { getUserRowOrThrow } from './user-mapper.ts';
 
@@ -101,18 +102,15 @@ function hydrateTeam(db: DatabaseSync, teamId: string): OnhbTeam {
   const studentCount = members.filter((m) => m.role === 'student').length;
   const advisorCount = members.filter((m) => m.role === 'advisor').length;
 
-  let collectiveDossiersCompleted = 0;
-  if (members.length > 0) {
-    const placeholders = members.map(() => '?').join(',');
-    const agg = db
-      .prepare(
-        `SELECT COUNT(DISTINCT dossier_id || ':' || user_id) AS cnt
-         FROM research_dossier_submissions
-         WHERE passed = 1 AND user_id IN (${placeholders})`,
-      )
-      .get(...members.map((m) => m.userId)) as { cnt: number };
-    collectiveDossiersCompleted = agg.cnt;
-  }
+  const agg = db
+    .prepare(
+      `SELECT COUNT(DISTINCT rds.dossier_id || ':' || rds.user_id) AS cnt
+       FROM research_dossier_submissions rds
+       JOIN onhb_team_members m ON m.user_id = rds.user_id
+       WHERE m.team_id = ? AND rds.passed = 1`,
+    )
+    .get(teamId) as { cnt: number };
+  const collectiveDossiersCompleted = agg.cnt;
 
   return {
     id: teamRow.id,
@@ -150,6 +148,7 @@ export function createOnhbTeam(
   req: CreateTeamRequest,
   nowMs: number = Date.now(),
 ): OnhbTeam {
+  return runInTransaction(db, () => {
   getUserRowOrThrow(db, userId);
   const name = String(req.name ?? '').trim();
   if (name.length < 3) {
@@ -174,6 +173,7 @@ export function createOnhbTeam(
   ).run(id, userId, role, nowIso);
 
   return hydrateTeam(db, id);
+  });
 }
 
 export function joinOnhbTeam(
@@ -182,6 +182,7 @@ export function joinOnhbTeam(
   req: JoinTeamRequest,
   nowMs: number = Date.now(),
 ): OnhbTeam {
+  return runInTransaction(db, () => {
   getUserRowOrThrow(db, userId);
   const code = String(req.inviteCode ?? '').trim().toUpperCase();
   const role: OnhbTeamRole = req.role === 'advisor' ? 'advisor' : 'student';
@@ -236,6 +237,7 @@ export function joinOnhbTeam(
   ).run(teamRow.id, userId, role, new Date(nowMs).toISOString());
 
   return hydrateTeam(db, teamRow.id);
+  });
 }
 
 export function createTeacherInvite(
@@ -260,6 +262,7 @@ export function activateSchoolMembership(
   req: ActivateSchoolMembershipRequest,
   nowMs: number = Date.now(),
 ): { schoolCode: string; role: SchoolMembershipRole; verified: true; schoolsMode: true } {
+  return runInTransaction(db, () => {
   const userRow = getUserRowOrThrow(db, userId);
   const inputCode = String(req.schoolCode ?? '').trim().toUpperCase();
   const requestedRole = String(req.role ?? 'student');
@@ -364,6 +367,7 @@ export function activateSchoolMembership(
   db.prepare(`UPDATE users SET schools_mode = 1 WHERE id = ?`).run(userId);
 
   return { schoolCode: inputCode, role: 'student', verified: true, schoolsMode: true };
+  });
 }
 
 export function getTeacherDashboard(
@@ -389,19 +393,19 @@ export function getTeacherDashboard(
     );
   }
 
-  const studentRows = db
-    .prepare(
-      `SELECT user_id FROM school_memberships
-       WHERE school_code = ? AND verified = 1 AND role = 'student'`,
-    )
-    .all(membership.school_code) as Array<{ user_id: string }>;
-
-  const studentIds = studentRows.map((r) => r.user_id);
-  const totalStudents = studentIds.length;
+  const schoolCode = membership.school_code;
+  const totalStudents = (
+    db
+      .prepare(
+        `SELECT COUNT(*) AS cnt FROM school_memberships
+         WHERE school_code = ? AND verified = 1 AND role = 'student'`,
+      )
+      .get(schoolCode) as { cnt: number }
+  ).cnt;
 
   if (totalStudents === 0) {
     return {
-      schoolCode: membership.school_code,
+      schoolCode,
       totalStudents: 0,
       activeLast7d: 0,
       bnccCoverage: [],
@@ -416,28 +420,31 @@ export function getTeacherDashboard(
     };
   }
 
-  const placeholders = studentIds.map(() => '?').join(',');
   const sevenDaysAgoIso = new Date(nowMs - 7 * 86_400_000).toISOString();
 
   const activeLast7d = (
     db
       .prepare(
-        `SELECT COUNT(DISTINCT user_id) AS cnt
-         FROM lesson_sessions
-         WHERE user_id IN (${placeholders}) AND started_at >= ?`,
+        `SELECT COUNT(DISTINCT ls.user_id) AS cnt
+         FROM lesson_sessions ls
+         JOIN school_memberships sm ON sm.user_id = ls.user_id
+         WHERE sm.school_code = ? AND sm.verified = 1 AND sm.role = 'student'
+           AND ls.started_at >= ?`,
       )
-      .get(...studentIds, sevenDaysAgoIso) as { cnt: number }
+      .get(schoolCode, sevenDaysAgoIso) as { cnt: number }
   ).cnt;
 
-  // BNCC aggregation
+  // BNCC aggregation via JOIN (no IN (...) parameter limit)
   const progressRows = db
     .prepare(
       `SELECT unp.user_id, cn.bncc_codes_json
        FROM user_node_progress unp
+       JOIN school_memberships sm ON sm.user_id = unp.user_id
        JOIN curriculum_nodes cn ON cn.id = unp.node_id
-       WHERE unp.user_id IN (${placeholders}) AND unp.state IN ('passed','legendary')`,
+       WHERE sm.school_code = ? AND sm.verified = 1 AND sm.role = 'student'
+         AND unp.state IN ('passed','legendary')`,
     )
-    .all(...studentIds) as Array<{ user_id: string; bncc_codes_json: string }>;
+    .all(schoolCode) as Array<{ user_id: string; bncc_codes_json: string }>;
 
   const studentsByBncc = new Map<string, Set<string>>();
   for (const row of progressRows) {
@@ -471,40 +478,51 @@ export function getTeacherDashboard(
   const foundationCompletions = (
     db
       .prepare(
-        `SELECT COUNT(*) AS cnt FROM research_foundation_progress
-         WHERE user_id IN (${placeholders}) AND completed = 1`,
+        `SELECT COUNT(*) AS cnt
+         FROM research_foundation_progress rfp
+         JOIN school_memberships sm ON sm.user_id = rfp.user_id
+         WHERE sm.school_code = ? AND sm.verified = 1 AND sm.role = 'student'
+           AND rfp.completed = 1`,
       )
-      .get(...studentIds) as { cnt: number }
+      .get(schoolCode) as { cnt: number }
   ).cnt;
 
   const dosStats = db
     .prepare(
-      `SELECT COUNT(*) AS total, SUM(CASE WHEN passed = 1 THEN 1 ELSE 0 END) AS passed_cnt, AVG(score) AS avg_score
-       FROM research_dossier_submissions
-       WHERE user_id IN (${placeholders})`,
+      `SELECT COUNT(*) AS total,
+              SUM(CASE WHEN rds.passed = 1 THEN 1 ELSE 0 END) AS passed_cnt,
+              AVG(rds.score) AS avg_score
+       FROM research_dossier_submissions rds
+       JOIN school_memberships sm ON sm.user_id = rds.user_id
+       WHERE sm.school_code = ? AND sm.verified = 1 AND sm.role = 'student'`,
     )
-    .get(...studentIds) as { total: number; passed_cnt: number | null; avg_score: number | null };
+    .get(schoolCode) as { total: number; passed_cnt: number | null; avg_score: number | null };
 
   const teamsCount = (
     db
       .prepare(
-        `SELECT COUNT(DISTINCT team_id) AS cnt FROM onhb_team_members
-         WHERE user_id IN (${placeholders}) OR user_id = ?`,
+        `SELECT COUNT(DISTINCT m.team_id) AS cnt
+         FROM onhb_team_members m
+         LEFT JOIN school_memberships sm
+           ON sm.user_id = m.user_id AND sm.school_code = ? AND sm.verified = 1 AND sm.role = 'student'
+         WHERE sm.user_id IS NOT NULL OR m.user_id = ?`,
       )
-      .get(...studentIds, userId) as { cnt: number }
+      .get(schoolCode, userId) as { cnt: number }
   ).cnt;
 
   const certificatesIssued = (
     db
       .prepare(
-        `SELECT COUNT(*) AS cnt FROM verifiable_certificates
-         WHERE user_id IN (${placeholders})`,
+        `SELECT COUNT(*) AS cnt
+         FROM verifiable_certificates vc
+         JOIN school_memberships sm ON sm.user_id = vc.user_id
+         WHERE sm.school_code = ? AND sm.verified = 1 AND sm.role = 'student'`,
       )
-      .get(...studentIds) as { cnt: number }
+      .get(schoolCode) as { cnt: number }
   ).cnt;
 
   return {
-    schoolCode: membership.school_code,
+    schoolCode,
     totalStudents,
     activeLast7d,
     bnccCoverage,

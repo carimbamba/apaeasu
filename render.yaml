@@ -10,8 +10,16 @@ services:
         value: production
       - key: HOST
         value: 0.0.0.0
+      # AVISO (ARC-01): No plano Free o disco do container é efêmero (/tmp perde dados em deploys/hibernação).
+      # Para operação real com escolas e certificados verificáveis, migre para plano pago com Persistent Disk
+      # montado em /var/data (descomentando `disk` abaixo e apontando APE_ACU_DB_PATH para /var/data/ape-acu.sqlite)
+      # ou conecte um banco gerenciado externo (Postgres / Turso/LibSQL).
       - key: APE_ACU_DB_PATH
         value: /tmp/ape-acu.sqlite
+      # disk:
+      #   name: ape-acu-data
+      #   mountPath: /var/data
+      #   sizeGB: 1
       - key: APE_ACU_ALLOW_MOCK_BILLING
         value: "false"
       - key: TRUST_PROXY

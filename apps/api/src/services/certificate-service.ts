@@ -8,6 +8,7 @@ import {
   type IssueCertificateRequest,
   type VerifiableCertificate,
 } from '@ape-acu/shared';
+import { runInTransaction } from '../db/client.ts';
 import { HttpError } from './errors.ts';
 import { getUserRowOrThrow } from './user-mapper.ts';
 
@@ -112,6 +113,7 @@ export function issueCertificate(
   req: IssueCertificateRequest,
   nowMs: number = Date.now(),
 ): { certificate: VerifiableCertificate; created: boolean } {
+  return runInTransaction(db, () => {
   const user = getUserRowOrThrow(db, userId);
   const scope = req.scope;
   const targetId = String(req.targetId ?? '').trim();
@@ -287,6 +289,7 @@ export function issueCertificate(
     .get(id) as unknown as CertificateRow;
 
   return { certificate: mapCertificateRow(inserted), created: true };
+  });
 }
 
 export function verifyCertificatePublic(

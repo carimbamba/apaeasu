@@ -10,6 +10,7 @@ import {
   evaluatePaywallTriggers,
   evaluateSimulatedAds,
   evaluateStreakUpdate,
+  formatTimezoneOffsetFromMinutes,
   getBaseXpForSession,
   getEffectiveItemPriceSmt,
   getLeagueRuleset,
@@ -80,15 +81,24 @@ describe('XP formulas', () => {
 });
 
 describe('Streak, timezone rollover, freezes and repair', () => {
-  it('handles timezoneOffset parsing and 86400s day rollover', () => {
+  it('handles timezoneOffset parsing, HHMM formatting and 86400s day rollover', () => {
     assert.equal(parseOffsetHours('-300'), -3);
     assert.equal(parseOffsetHours('-500'), -5);
     assert.equal(parseOffsetHours('-0330'), -3.5);
     assert.equal(parseOffsetHours('invalid'), -5);
 
-    // 2026-12-03T02:30:00Z is 2026-12-02 23:30 in UTC-3 (-300)
+    assert.equal(formatTimezoneOffsetFromMinutes(180), '-300');
+    assert.equal(formatTimezoneOffsetFromMinutes(240), '-400');
+    assert.equal(formatTimezoneOffsetFromMinutes(120), '-200');
+    assert.equal(formatTimezoneOffsetFromMinutes(-330), '+530');
+    assert.equal(formatTimezoneOffsetFromMinutes(0), '+000');
+    assert.equal(parseOffsetHours(formatTimezoneOffsetFromMinutes(180)), -3);
+
+    // 2026-12-03T01:30:00Z is 2026-12-02 22:30 in Fortaleza/Brasília (UTC-3 = "-300")
+    const brtLateNight = Date.UTC(2026, 11, 3, 1, 30, 0);
     const beforeMidnightLocal = Date.UTC(2026, 11, 3, 2, 30, 0);
     const afterMidnightLocal = Date.UTC(2026, 11, 3, 3, 5, 0);
+    assert.equal(getLocalDateKey(brtLateNight, '-300'), '2026-12-02');
     assert.equal(getLocalDateKey(beforeMidnightLocal, '-300'), '2026-12-02');
     assert.equal(getLocalDateKey(afterMidnightLocal, '-300'), '2026-12-03');
   });

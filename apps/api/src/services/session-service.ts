@@ -24,6 +24,7 @@ import {
   type SessionType,
   type UserMistakeRecord,
 } from '@ape-acu/shared';
+import { runInTransaction } from '../db/client.ts';
 import { HttpError } from './errors.ts';
 import {
   advancePathOnSessionComplete,
@@ -104,12 +105,13 @@ function isGlossaryRepeatToday(
   nowMs: number,
 ): boolean {
   const todayKey = getLocalDateKey(nowMs, timezoneOffset);
+  const cutoffIso = new Date(nowMs - 48 * 3600_000).toISOString();
   const rows = db
     .prepare(
       `SELECT completed_at FROM lesson_sessions
-       WHERE user_id = ? AND session_type = 'GLOSSARY_MATCH' AND status = 'completed' AND completed_at IS NOT NULL`,
+       WHERE user_id = ? AND session_type = 'GLOSSARY_MATCH' AND status = 'completed' AND completed_at >= ?`,
     )
-    .all(userId) as Array<{ completed_at: string }>;
+    .all(userId, cutoffIso) as Array<{ completed_at: string }>;
 
   return rows.some((r) => getLocalDateKey(Date.parse(r.completed_at), timezoneOffset) === todayKey);
 }
@@ -327,6 +329,7 @@ export function completeSession(
   req: CompleteSessionRequest,
   nowMs: number = Date.now(),
 ): CompleteSessionResponse {
+  return runInTransaction(db, () => {
   const sessRow = db
     .prepare(`SELECT * FROM lesson_sessions WHERE id = ?`)
     .get(sessionId) as
@@ -370,22 +373,6 @@ export function completeSession(
   const completedWithHeartsRemaining = !req.endedEarly && !failed;
   const activeBoostIso = getActiveBoostExpiresAt(db, userId, nowMs);
   const boostExpiresAtMs = activeBoostIso ? Date.parse(activeBoostIso) : null;
-
-  const xpCalc = calculateSessionXp({
-    sessionType: sessRow.session_type,
-    nodePreviousState,
-    isGlossaryRepeatToday:
-      sessRow.session_type === 'GLOSSARY_MATCH'
-        ? isGlossaryRepeatToday(db, userId, user.timezoneOffset, nowMs)
-        : false,
-    failed,
-    maxInLessonStreak: req.maxInLessonStreak,
-    challengeCount: Math.max(1, snapshot.length),
-    completedWithHeartsRemaining,
-    enableBonusPoints: true,
-    boostExpiresAtMs,
-    nowMs,
-  });
 
   const finalStatus = failed ? 'failed' : req.endedEarly ? 'aborted' : 'completed';
 
@@ -664,6 +651,7 @@ export function completeSession(
     rewardsSmt: 0,
     verificationMode,
   };
+  });
 }
 
 export function getUserMistakes(
@@ -756,6 +744,7 @@ export function resolveUserMistakes(
   challengeIds: string[],
   nowMs: number = Date.now(),
 ): { resolvedCount: number; remainingCount: number } {
+  return runInTransaction(db, () => {
   getUserRowOrThrow(db, userId);
   const nowIso = new Date(nowMs).toISOString();
   let resolvedCount = 0;
@@ -790,4 +779,5 @@ export function resolveUserMistakes(
   ).cnt;
 
   return { resolvedCount, remainingCount };
+  });
 }

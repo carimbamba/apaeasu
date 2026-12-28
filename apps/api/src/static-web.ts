@@ -103,14 +103,35 @@ function buildSecurityHeaders(req: IncomingMessage, isHtml: boolean): Record<str
   return headers;
 }
 
-function sendBuffer(
+interface PrecompressedPayload {
+  raw: Buffer;
+  br: Buffer;
+  gz: Buffer;
+}
+
+const MAX_HTML_CACHE_ENTRIES = 16;
+const htmlCache = new Map<string, PrecompressedPayload>();
+
+function precompressPayload(raw: Buffer): PrecompressedPayload {
+  if (raw.length < 512) {
+    return { raw, br: raw, gz: raw };
+  }
+  return {
+    raw,
+    br: zlib.brotliCompressSync(raw, {
+      params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 6 },
+    }),
+    gz: zlib.gzipSync(raw, { level: 9 }),
+  };
+}
+
+function sendPrecompressedBuffer(
   req: IncomingMessage,
   res: ServerResponse,
   statusCode: number,
   contentType: string,
   cacheControl: string,
-  raw: Buffer,
-  compressible: boolean,
+  entry: PrecompressedPayload,
 ): void {
   const isHtml = contentType.startsWith('text/html');
   const headers: Record<string, string> = {
@@ -119,17 +140,15 @@ function sendBuffer(
     ...buildSecurityHeaders(req, isHtml),
   };
 
-  let payload = raw;
-  if (compressible && raw.length >= 512) {
+  let payload = entry.raw;
+  if (entry.raw.length >= 512) {
     headers['Vary'] = 'Accept-Encoding';
     const accept = String(req.headers['accept-encoding'] ?? '').toLowerCase();
     if (accept.includes('br')) {
-      payload = zlib.brotliCompressSync(raw, {
-        params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 },
-      });
+      payload = entry.br;
       headers['Content-Encoding'] = 'br';
     } else if (accept.includes('gzip')) {
-      payload = zlib.gzipSync(raw);
+      payload = entry.gz;
       headers['Content-Encoding'] = 'gzip';
     }
   }
@@ -209,48 +228,140 @@ function enhanceSpaHtml(html: string, injectNoIndex: boolean): string {
   return out;
 }
 
+function getCachedEnhancedHtml(
+  filePath: string,
+  mtimeMs: number,
+  injectNoIndex: boolean,
+): PrecompressedPayload {
+  const cacheKey = `${filePath}:${mtimeMs}:${injectNoIndex ? '1' : '0'}`;
+  const cached = htmlCache.get(cacheKey);
+  if (cached) return cached;
+
+  const rawHtml = fs.readFileSync(filePath, 'utf8');
+  const enhanced = enhanceSpaHtml(rawHtml, injectNoIndex);
+  const entry = precompressPayload(Buffer.from(enhanced, 'utf8'));
+
+  if (htmlCache.size >= MAX_HTML_CACHE_ENTRIES) {
+    const oldestKey = htmlCache.keys().next().value;
+    if (oldestKey) htmlCache.delete(oldestKey);
+  }
+  htmlCache.set(cacheKey, entry);
+  return entry;
+}
+
 function sendStaticFile(
   req: IncomingMessage,
   res: ServerResponse,
   filePath: string,
   relPath: string,
+  stat: fs.Stats,
   injectNoIndex: boolean = false,
 ): void {
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] ?? 'application/octet-stream';
   const cacheControl = resolveCacheControl(relPath, ext);
   const compressible = COMPRESSIBLE_EXTS.has(ext);
+  const isHead = (req.method ?? 'GET').toUpperCase() === 'HEAD';
 
   if (ext === '.html') {
-    const rawHtml = fs.readFileSync(filePath, 'utf8');
-    const enhanced = enhanceSpaHtml(rawHtml, injectNoIndex);
-    sendBuffer(req, res, 200, contentType, cacheControl, Buffer.from(enhanced, 'utf8'), true);
+    const entry = getCachedEnhancedHtml(filePath, stat.mtimeMs, injectNoIndex);
+    sendPrecompressedBuffer(req, res, 200, contentType, cacheControl, entry);
     return;
   }
 
-  const stat = fs.statSync(filePath);
+  const baseHeaders: Record<string, string> = {
+    'Content-Type': contentType,
+    'Cache-Control': cacheControl,
+    ...buildSecurityHeaders(req, false),
+  };
+
   if (compressible && stat.size >= 512) {
-    const raw = fs.readFileSync(filePath);
-    sendBuffer(req, res, 200, contentType, cacheControl, raw, true);
-    return;
+    const accept = String(req.headers['accept-encoding'] ?? '').toLowerCase();
+    baseHeaders['Vary'] = 'Accept-Encoding';
+
+    // Prefer build-time precompressed sidecar files (.br / .gz) — zero Event Loop blocking
+    if (accept.includes('br')) {
+      const brPath = `${filePath}.br`;
+      if (fs.existsSync(brPath)) {
+        const brStat = fs.statSync(brPath);
+        if (brStat.isFile()) {
+          res.writeHead(200, {
+            ...baseHeaders,
+            'Content-Encoding': 'br',
+            'Content-Length': String(brStat.size),
+          });
+          if (isHead) {
+            res.end();
+            return;
+          }
+          fs.createReadStream(brPath).pipe(res);
+          return;
+        }
+      }
+    }
+
+    if (accept.includes('gzip')) {
+      const gzPath = `${filePath}.gz`;
+      if (fs.existsSync(gzPath)) {
+        const gzStat = fs.statSync(gzPath);
+        if (gzStat.isFile()) {
+          res.writeHead(200, {
+            ...baseHeaders,
+            'Content-Encoding': 'gzip',
+            'Content-Length': String(gzStat.size),
+          });
+          if (isHead) {
+            res.end();
+            return;
+          }
+          fs.createReadStream(gzPath).pipe(res);
+          return;
+        }
+      }
+    }
+
+    // Async streaming fallback when sidecars are absent (e.g. ad-hoc test directories)
+    if (accept.includes('br')) {
+      res.writeHead(200, { ...baseHeaders, 'Content-Encoding': 'br' });
+      if (isHead) {
+        res.end();
+        return;
+      }
+      fs.createReadStream(filePath)
+        .pipe(
+          zlib.createBrotliCompress({
+            params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 },
+          }),
+        )
+        .pipe(res);
+      return;
+    }
+
+    if (accept.includes('gzip')) {
+      res.writeHead(200, { ...baseHeaders, 'Content-Encoding': 'gzip' });
+      if (isHead) {
+        res.end();
+        return;
+      }
+      fs.createReadStream(filePath).pipe(zlib.createGzip()).pipe(res);
+      return;
+    }
   }
 
   res.writeHead(200, {
-    'Content-Type': contentType,
+    ...baseHeaders,
     'Content-Length': String(stat.size),
-    'Cache-Control': cacheControl,
-    'X-Content-Type-Options': 'nosniff',
-    'Referrer-Policy': 'strict-origin-when-cross-origin',
   });
-  if ((req.method ?? 'GET').toUpperCase() === 'HEAD') {
+  if (isHead) {
     res.end();
     return;
   }
   fs.createReadStream(filePath).pipe(res);
 }
 
-function sendNotFoundHtml(req: IncomingMessage, res: ServerResponse): void {
-  const html = `<!DOCTYPE html>
+const NOT_FOUND_HTML_ENTRY = precompressPayload(
+  Buffer.from(
+    `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
@@ -273,8 +384,13 @@ function sendNotFoundHtml(req: IncomingMessage, res: ServerResponse): void {
     <a class="s" href="/historia-do-ceara">Curso de História do Ceará</a>
   </main>
 </body>
-</html>`;
-  sendBuffer(req, res, 404, 'text/html; charset=utf-8', 'no-cache', Buffer.from(html, 'utf8'), true);
+</html>`,
+    'utf8',
+  ),
+);
+
+function sendNotFoundHtml(req: IncomingMessage, res: ServerResponse): void {
+  sendPrecompressedBuffer(req, res, 404, 'text/html; charset=utf-8', 'no-cache', NOT_FOUND_HTML_ENTRY);
 }
 
 /**
@@ -322,9 +438,12 @@ export function tryServeStaticWeb(
 
   const normalizedRel = path.relative(root, target).replace(/\\/g, '/');
 
-  if (fs.existsSync(target) && fs.statSync(target).isFile()) {
-    sendStaticFile(req, res, target, normalizedRel, isNoIndexRoute(decoded));
-    return true;
+  if (fs.existsSync(target)) {
+    const targetStat = fs.statSync(target);
+    if (targetStat.isFile()) {
+      sendStaticFile(req, res, target, normalizedRel, targetStat, isNoIndexRoute(decoded));
+      return true;
+    }
   }
 
   if (path.extname(rel).length > 0) {
@@ -336,11 +455,13 @@ export function tryServeStaticWeb(
   const htmlFallback = `${target}.html`;
   if (
     (htmlFallback === root || htmlFallback.startsWith(root + path.sep)) &&
-    fs.existsSync(htmlFallback) &&
-    fs.statSync(htmlFallback).isFile()
+    fs.existsSync(htmlFallback)
   ) {
-    sendStaticFile(req, res, htmlFallback, `${normalizedRel}.html`, isNoIndexRoute(decoded));
-    return true;
+    const fallbackStat = fs.statSync(htmlFallback);
+    if (fallbackStat.isFile()) {
+      sendStaticFile(req, res, htmlFallback, `${normalizedRel}.html`, fallbackStat, isNoIndexRoute(decoded));
+      return true;
+    }
   }
 
   if (!isKnownSpaRoute(decoded)) {
@@ -352,6 +473,7 @@ export function tryServeStaticWeb(
   if (!fs.existsSync(indexPath)) {
     return false;
   }
-  sendStaticFile(req, res, indexPath, 'index.html', isNoIndexRoute(decoded));
+  const indexStat = fs.statSync(indexPath);
+  sendStaticFile(req, res, indexPath, 'index.html', indexStat, isNoIndexRoute(decoded));
   return true;
 }

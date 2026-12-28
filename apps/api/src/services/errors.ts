@@ -38,33 +38,34 @@ export function executeIdempotent<T>(
   }
 
   const key = idempotencyKey.trim();
-  const existing = db
-    .prepare(
-      `SELECT user_id, operation_type, status_code, response_json
-       FROM idempotency_records
-       WHERE idempotency_key = ?`,
-    )
-    .get(key) as
-    | {
-        user_id: string;
-        operation_type: string;
-        status_code: number;
-        response_json: string;
-      }
-    | undefined;
-
-  if (existing) {
-    if (existing.user_id !== userId) {
-      throw new HttpError(409, 'IDEMPOTENCY_CONFLICT', 'Idempotency-Key já utilizada por outro usuário.');
-    }
-    return {
-      statusCode: existing.status_code,
-      body: JSON.parse(existing.response_json) as T,
-      replayed: true,
-    };
-  }
 
   return runInTransaction(db, () => {
+    const existing = db
+      .prepare(
+        `SELECT user_id, operation_type, status_code, response_json
+         FROM idempotency_records
+         WHERE idempotency_key = ?`,
+      )
+      .get(key) as
+      | {
+          user_id: string;
+          operation_type: string;
+          status_code: number;
+          response_json: string;
+        }
+      | undefined;
+
+    if (existing) {
+      if (existing.user_id !== userId) {
+        throw new HttpError(409, 'IDEMPOTENCY_CONFLICT', 'Idempotency-Key já utilizada por outro usuário.');
+      }
+      return {
+        statusCode: existing.status_code,
+        body: JSON.parse(existing.response_json) as T,
+        replayed: true,
+      };
+    }
+
     const body = fn();
     const nowIso = new Date().toISOString();
     db.prepare(

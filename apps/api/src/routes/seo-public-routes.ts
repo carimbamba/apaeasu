@@ -30,20 +30,60 @@ export function resolvePublicOrigin(req: IncomingMessage): string {
   return `${proto}://${host}`;
 }
 
-function sendEncoded(
-  req: IncomingMessage,
-  res: ServerResponse,
-  statusCode: number,
+interface CachedSeoEntry {
+  raw: Buffer;
+  br: Buffer;
+  gz: Buffer;
+  contentType: string;
+  cacheControl: string;
+}
+
+const MAX_SEO_CACHE_ENTRIES = 32;
+const seoResponseCache = new Map<string, CachedSeoEntry>();
+
+function buildCachedSeoEntry(
   contentType: string,
   body: string,
+  cacheControl: string,
+): CachedSeoEntry {
+  const raw = Buffer.from(body, 'utf8');
+  if (raw.length < 512) {
+    return { raw, br: raw, gz: raw, contentType, cacheControl };
+  }
+  return {
+    raw,
+    br: zlib.brotliCompressSync(raw, {
+      params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 6 },
+    }),
+    gz: zlib.gzipSync(raw, { level: 9 }),
+    contentType,
+    cacheControl,
+  };
+}
+
+function sendCachedSeo(
+  req: IncomingMessage,
+  res: ServerResponse,
+  cacheKey: string,
+  contentType: string,
+  buildBody: () => string,
   cacheControl: string = 'public, max-age=3600',
 ): void {
-  const raw = Buffer.from(body, 'utf8');
+  let entry = seoResponseCache.get(cacheKey);
+  if (!entry) {
+    entry = buildCachedSeoEntry(contentType, buildBody(), cacheControl);
+    if (seoResponseCache.size >= MAX_SEO_CACHE_ENTRIES) {
+      const oldestKey = seoResponseCache.keys().next().value;
+      if (oldestKey) seoResponseCache.delete(oldestKey);
+    }
+    seoResponseCache.set(cacheKey, entry);
+  }
+
   const accept = String(req.headers['accept-encoding'] ?? '').toLowerCase();
   const proto = String(req.headers['x-forwarded-proto'] ?? '').toLowerCase();
   const headers: Record<string, string> = {
-    'Content-Type': contentType,
-    'Cache-Control': cacheControl,
+    'Content-Type': entry.contentType,
+    'Cache-Control': entry.cacheControl,
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -55,21 +95,19 @@ function sendEncoded(
     headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';
   }
 
-  let payload: Buffer = raw;
-  if (raw.length >= 512) {
+  let payload: Buffer = entry.raw;
+  if (entry.raw.length >= 512) {
     if (accept.includes('br')) {
-      payload = zlib.brotliCompressSync(raw, {
-        params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 },
-      });
+      payload = entry.br;
       headers['Content-Encoding'] = 'br';
     } else if (accept.includes('gzip')) {
-      payload = zlib.gzipSync(raw);
+      payload = entry.gz;
       headers['Content-Encoding'] = 'gzip';
     }
   }
   headers['Content-Length'] = String(payload.length);
 
-  res.writeHead(statusCode, headers);
+  res.writeHead(200, headers);
   if ((req.method ?? 'GET').toUpperCase() === 'HEAD') {
     res.end();
     return;
@@ -401,42 +439,48 @@ export function handleSeoPublicRoutes(ctx: RouteContext): boolean {
   const origin = resolvePublicOrigin(req);
 
   if (path === '/robots.txt') {
-    const robots = [
-      'User-agent: *',
-      'Allow: /',
-      'Disallow: /api/',
-      'Disallow: /lesson/',
-      'Disallow: /settings',
-      'Disallow: /onboarding',
-      `Sitemap: ${origin}/sitemap.xml`,
-      '',
-    ].join('\n');
-    sendEncoded(req, res, 200, 'text/plain; charset=utf-8', robots, 'public, max-age=3600');
+    sendCachedSeo(req, res, `${origin}|/robots.txt`, 'text/plain; charset=utf-8', () =>
+      [
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /api/',
+        'Disallow: /lesson/',
+        'Disallow: /settings',
+        'Disallow: /onboarding',
+        `Sitemap: ${origin}/sitemap.xml`,
+        '',
+      ].join('\n'),
+    );
     return true;
   }
 
   if (path === '/sitemap.xml') {
-    const urls = ['/', '/historia-do-ceara', '/glossario-publico', '/professores'];
-    const entries = urls
-      .map((u) => `  <url><loc>${escapeHtml(origin + u)}</loc></url>`)
-      .join('\n');
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
-    sendEncoded(req, res, 200, 'application/xml; charset=utf-8', xml, 'public, max-age=3600');
+    sendCachedSeo(req, res, `${origin}|/sitemap.xml`, 'application/xml; charset=utf-8', () => {
+      const urls = ['/', '/historia-do-ceara', '/glossario-publico', '/professores'];
+      const entries = urls.map((u) => `  <url><loc>${escapeHtml(origin + u)}</loc></url>`).join('\n');
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+    });
     return true;
   }
 
   if (path === '/historia-do-ceara') {
-    sendEncoded(req, res, 200, 'text/html; charset=utf-8', buildHistoriaDoCearaHtml(origin));
+    sendCachedSeo(req, res, `${origin}|/historia-do-ceara`, 'text/html; charset=utf-8', () =>
+      buildHistoriaDoCearaHtml(origin),
+    );
     return true;
   }
 
   if (path === '/glossario-publico') {
-    sendEncoded(req, res, 200, 'text/html; charset=utf-8', buildGlossarioPublicoHtml(origin));
+    sendCachedSeo(req, res, `${origin}|/glossario-publico`, 'text/html; charset=utf-8', () =>
+      buildGlossarioPublicoHtml(origin),
+    );
     return true;
   }
 
   if (path === '/professores') {
-    sendEncoded(req, res, 200, 'text/html; charset=utf-8', buildProfessoresHtml(origin));
+    sendCachedSeo(req, res, `${origin}|/professores`, 'text/html; charset=utf-8', () =>
+      buildProfessoresHtml(origin),
+    );
     return true;
   }
 

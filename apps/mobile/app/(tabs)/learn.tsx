@@ -3,8 +3,10 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
   CEARA_PILOT_COURSE,
+  DEFAULT_TIMEZONE_OFFSET,
   RESEARCH_BUNDLE,
   getDailyArchiveCardForDate,
+  getLocalDateKey,
   type DailyArchiveTodayResponse,
   type ExamFocus,
   type PathNodeWithProgress,
@@ -47,7 +49,7 @@ export default function LearnScreen() {
 
   useEffect(() => {
     if (!user) return;
-    const todayKey = new Date().toISOString().slice(0, 10);
+    const todayKey = getLocalDateKey(Date.now(), user.timezoneOffset || DEFAULT_TIMEZONE_OFFSET);
     const localFallback: DailyArchiveTodayResponse = {
       dateKey: todayKey,
       card: getDailyArchiveCardForDate(RESEARCH_BUNDLE, todayKey),

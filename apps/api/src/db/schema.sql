@@ -430,3 +430,8 @@ CREATE INDEX IF NOT EXISTS idx_mistakes_user_open ON user_mistakes(user_id, reso
 CREATE INDEX IF NOT EXISTS idx_xp_user_date ON xp_summaries(user_id, summary_date);
 CREATE INDEX IF NOT EXISTS idx_league_scores ON league_memberships(cohort_id, score_xp DESC);
 CREATE INDEX IF NOT EXISTS idx_research_submissions_user ON research_dossier_submissions(user_id, dossier_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_school_memberships_lookup ON school_memberships(school_code, verified, role, user_id);
+CREATE INDEX IF NOT EXISTS idx_lesson_sessions_user_type_completed ON lesson_sessions(user_id, session_type, status, completed_at);
+CREATE INDEX IF NOT EXISTS idx_lesson_sessions_user_started ON lesson_sessions(user_id, started_at);
+CREATE INDEX IF NOT EXISTS idx_user_node_progress_user_state ON user_node_progress(user_id, state);
+CREATE INDEX IF NOT EXISTS idx_certificates_user ON verifiable_certificates(user_id);

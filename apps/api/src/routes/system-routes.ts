@@ -15,15 +15,26 @@ export function handleSystemRoutes(ctx: RouteContext): boolean {
 
   // 1. GET /api/v1/health
   if (method === 'GET' && path === '/api/v1/health') {
-    const row = db.prepare(`SELECT COUNT(*) AS cnt FROM curriculum_courses`).get() as { cnt: number };
-    const storageInfo = getStorageBackendInfo();
-    sendJson(res, 200, {
-      ok: true,
-      db: storageInfo.db,
-      storageReadyFor: storageInfo.storageReadyFor,
-      version: '1.0.0',
-      courseCount: row.cnt,
-    });
+    const storageInfo = getStorageBackendInfo(db);
+    try {
+      db.prepare(`SELECT 1 AS ok`).get();
+      const row = db.prepare(`SELECT COUNT(*) AS cnt FROM curriculum_courses`).get() as { cnt: number };
+      sendJson(res, 200, {
+        ok: true,
+        db: storageInfo.db,
+        storageReadyFor: storageInfo.storageReadyFor,
+        storagePersistence: storageInfo.storagePersistence,
+        version: '1.0.0',
+        courseCount: row.cnt,
+      });
+    } catch {
+      sendJson(res, 503, {
+        ok: false,
+        error: 'DB_UNAVAILABLE',
+        db: storageInfo.db,
+        storagePersistence: storageInfo.storagePersistence,
+      });
+    }
     return true;
   }
 

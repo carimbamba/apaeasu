@@ -24,7 +24,7 @@ WORKDIR /app
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=3001 \
-    APE_ACU_DB_PATH=/tmp/ape-acu.sqlite
+    APE_ACU_DB_PATH=/var/data/ape-acu.sqlite
 
 COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/packages/shared/package.json ./packages/shared/package.json
@@ -32,7 +32,7 @@ COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder /app/apps/api ./apps/api
 COPY --from=builder /app/apps/mobile/dist ./apps/mobile/dist
 
-RUN mkdir -p /app/node_modules/@ape-acu && \
+RUN mkdir -p /var/data /app/node_modules/@ape-acu && \
     ln -s /app/packages/shared /app/node_modules/@ape-acu/shared
 
 EXPOSE 3001

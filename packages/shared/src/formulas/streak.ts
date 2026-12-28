@@ -7,6 +7,36 @@ export const DEFAULT_TIMEZONE_OFFSET = '-300';
 export const FALLBACK_TIMEZONE_OFFSET = '-500';
 
 /**
+ * Converts JS Date.getTimezoneOffset() minutes (positive west of UTC, e.g. 180 for Fortaleza/Brasília UTC-3)
+ * into the HHMM offset string expected by parseOffsetHours (e.g. "-300").
+ */
+export function formatTimezoneOffsetFromMinutes(offsetMinutesWest: number): string {
+  if (!Number.isFinite(offsetMinutesWest)) {
+    return DEFAULT_TIMEZONE_OFFSET;
+  }
+  const rounded = Math.round(offsetMinutesWest);
+  const sign = rounded > 0 ? '-' : '+';
+  const abs = Math.abs(rounded);
+  const hours = Math.trunc(abs / 60);
+  const minutes = abs % 60;
+  if (hours > 14 || minutes >= 60) {
+    return DEFAULT_TIMEZONE_OFFSET;
+  }
+  return `${sign}${hours}${String(minutes).padStart(2, '0')}`;
+}
+
+/**
+ * Detects the device/browser local timezone offset in HHMM format, falling back to BRT ("-300").
+ */
+export function detectLocalTimezoneOffset(): string {
+  try {
+    return formatTimezoneOffsetFromMinutes(new Date().getTimezoneOffset());
+  } catch {
+    return DEFAULT_TIMEZONE_OFFSET;
+  }
+}
+
+/**
  * Parses an offset string like "-300", "-500", "+0200", "-0330" into decimal hours.
  * Falls back to -5 hours if invalid.
  */

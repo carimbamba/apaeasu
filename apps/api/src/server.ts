@@ -1,6 +1,6 @@
 import http from 'node:http';
 import type { DatabaseSync } from 'node:sqlite';
-import { openDatabase } from './db/client.ts';
+import { getStorageBackendInfo, openDatabase } from './db/client.ts';
 import { seedDatabase } from './db/seed.ts';
 import { createRequestHandler } from './router.ts';
 import { purgeExpiredSessions } from './services/auth-service.ts';
@@ -70,22 +70,82 @@ if (isMainModule) {
   const host = process.env.HOST ?? '0.0.0.0';
   const { server, db, staticDir } = createApiServer();
 
+  const storageInfo = getStorageBackendInfo(db);
+  if (process.env.NODE_ENV === 'production' && storageInfo.storagePersistence === 'ephemeral_tmp') {
+    console.warn(
+      JSON.stringify({
+        level: 'warn',
+        ts: new Date().toISOString(),
+        event: 'ephemeral_storage_warning',
+        storagePersistence: storageInfo.storagePersistence,
+        msg: 'SQLite em diretório temporário efêmero (/tmp). Dados e certificados serão perdidos em redeploys/hibernação.',
+      }),
+    );
+  }
+
   server.listen(port, host, () => {
     const webStatus =
       typeof staticDir === 'string' && hasStaticWebBuild(staticDir)
         ? `Web SPA ativo (${staticDir})`
         : 'Web SPA inativo (execute "npm run build:web" para servir a interface pela mesma origem)';
     console.log(
-      `[ape-acu/api] Servidor escutando em http://${host}:${port}/api/v1/health | ${webStatus}`,
+      JSON.stringify({
+        level: 'info',
+        ts: new Date().toISOString(),
+        event: 'server_started',
+        host,
+        port,
+        storagePersistence: storageInfo.storagePersistence,
+        webStatus,
+      }),
     );
   });
 
-  const shutdown = () => {
+  let shuttingDown = false;
+  const shutdown = (signal: NodeJS.Signals) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    console.log(
+      JSON.stringify({
+        level: 'info',
+        ts: new Date().toISOString(),
+        event: 'shutdown_started',
+        signal,
+      }),
+    );
+
+    const forceTimer = setTimeout(() => {
+      console.error(
+        JSON.stringify({
+          level: 'error',
+          ts: new Date().toISOString(),
+          event: 'shutdown_timeout',
+          signal,
+        }),
+      );
+      process.exit(1);
+    }, 10_000);
+    forceTimer.unref();
+
+    server.closeIdleConnections?.();
     server.close(() => {
-      db.close();
+      clearTimeout(forceTimer);
+      try {
+        db.close();
+      } catch {
+        // ignore if already closed
+      }
+      console.log(
+        JSON.stringify({
+          level: 'info',
+          ts: new Date().toISOString(),
+          event: 'shutdown_complete',
+          signal,
+        }),
+      );
       process.exit(0);
     });
   };
-  process.on('SIGINT', shutdown);
-  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', () => shutdown('SIGINT'));
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
 }

@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import {
   CEARA_PILOT_COURSE,
   DAILY_GOAL_PRESETS,
+  detectLocalTimezoneOffset,
   type AgeGroup,
   type StageId,
   type XpGoal,
@@ -111,7 +112,7 @@ export default function OnboardingScreen() {
         xpGoal,
         acquisitionReason,
         ageGroup,
-        timezoneOffset: '-300',
+        timezoneOffset: detectLocalTimezoneOffset(),
       });
       clearDraft();
 

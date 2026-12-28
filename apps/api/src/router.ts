@@ -68,6 +68,7 @@ export function createRequestHandler(
     disableRateLimit?: boolean;
     trustProxy?: boolean;
     maxRateLimitBuckets?: number;
+    logRequests?: boolean;
   },
 ) {
   const staticDir =
@@ -79,6 +80,34 @@ export function createRequestHandler(
 
   return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     const method = (req.method ?? 'GET').toUpperCase();
+    const requestId = crypto.randomUUID().slice(0, 8);
+    const startMs = Date.now();
+    res.setHeader('X-Request-Id', requestId);
+
+    const shouldLog =
+      options?.logRequests ?? (process.env.LOG_REQUESTS === '1' || process.env.NODE_ENV === 'production');
+    let logPath = '/';
+    try {
+      logPath = new URL(req.url ?? '/', 'http://localhost').pathname;
+    } catch {
+      logPath = '/';
+    }
+
+    if (shouldLog) {
+      res.on('finish', () => {
+        console.log(
+          JSON.stringify({
+            level: res.statusCode >= 500 ? 'error' : 'info',
+            ts: new Date().toISOString(),
+            requestId,
+            method,
+            path: logPath,
+            status: res.statusCode,
+            durationMs: Date.now() - startMs,
+          }),
+        );
+      });
+    }
 
     if (method === 'OPTIONS') {
       res.writeHead(204, getCorsHeaders(req));
@@ -191,8 +220,17 @@ export function createRequestHandler(
         );
         return;
       }
-      const requestId = crypto.randomUUID().slice(0, 8);
-      console.error(`[ape-acu/api] [${requestId}] Erro interno não tratado:`, err);
+      console.error(
+        JSON.stringify({
+          level: 'error',
+          ts: new Date().toISOString(),
+          requestId,
+          method,
+          path: logPath,
+          msg: 'Unhandled internal error',
+          error: err instanceof Error ? err.message : String(err),
+        }),
+      );
       const isProd = process.env.NODE_ENV === 'production';
       const message =
         isProd ? 'Erro interno do servidor.' : err instanceof Error ? err.message : 'Erro interno do servidor.';

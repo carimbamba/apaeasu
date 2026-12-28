@@ -5,6 +5,7 @@ import type {
   BillingWebhookResponse,
   SubscriptionTier,
 } from '@ape-acu/shared';
+import { runInTransaction } from '../db/client.ts';
 import { HttpError } from './errors.ts';
 import { getUserRowOrThrow } from './user-mapper.ts';
 
@@ -77,69 +78,71 @@ export function processBillingWebhook(
     throw new HttpError(400, 'INVALID_WEBHOOK_PAYLOAD', 'Payload de webhook incompleto.');
   }
 
-  // Idempotent ledger lookup
-  const existing = db
-    .prepare(`SELECT event_id, tier, processed_at FROM billing_webhook_ledger WHERE event_id = ?`)
-    .get(eventId) as { event_id: string; tier: SubscriptionTier | null; processed_at: string } | undefined;
+  // ARC-02: Atomic lookup + mutation + idempotency ledger write
+  return runInTransaction(db, () => {
+    const existing = db
+      .prepare(`SELECT event_id, tier, processed_at FROM billing_webhook_ledger WHERE event_id = ?`)
+      .get(eventId) as { event_id: string; tier: SubscriptionTier | null; processed_at: string } | undefined;
 
-  if (existing) {
-    return {
-      status: 'duplicate',
-      eventId: existing.event_id,
-      tier: existing.tier ?? 'free',
-      processedAt: existing.processed_at,
-    };
-  }
-
-  getUserRowOrThrow(db, userId);
-  const processedAt = new Date(nowMs).toISOString();
-  let nextTier: SubscriptionTier = 'free';
-
-  if (payload.eventType === 'subscription.activated') {
-    const rawTier = String(payload.tier ?? 'acervo');
-    if (!VALID_TIERS.has(rawTier as SubscriptionTier) || rawTier === 'free') {
-      throw new HttpError(400, 'INVALID_TIER', 'Tier inválido para ativação.');
+    if (existing) {
+      return {
+        status: 'duplicate',
+        eventId: existing.event_id,
+        tier: existing.tier ?? 'free',
+        processedAt: existing.processed_at,
+      };
     }
-    nextTier = rawTier as SubscriptionTier;
-    const expiresAt = payload.expiresAt ?? new Date(nowMs + 30 * 86_400_000).toISOString();
 
-    db.prepare(
-      `UPDATE users
-       SET subscription_tier = ?,
-           subscription_expires_at = ?,
-           schools_mode = CASE WHEN ? = 'schools' THEN 1 ELSE schools_mode END
-       WHERE id = ?`,
-    ).run(nextTier, expiresAt, nextTier, userId);
+    getUserRowOrThrow(db, userId);
+    const processedAt = new Date(nowMs).toISOString();
+    let nextTier: SubscriptionTier = 'free';
 
-    if (nextTier === 'schools' && payload.schoolCode?.trim()) {
+    if (payload.eventType === 'subscription.activated') {
+      const rawTier = String(payload.tier ?? 'acervo');
+      if (!VALID_TIERS.has(rawTier as SubscriptionTier) || rawTier === 'free') {
+        throw new HttpError(400, 'INVALID_TIER', 'Tier inválido para ativação.');
+      }
+      nextTier = rawTier as SubscriptionTier;
+      const expiresAt = payload.expiresAt ?? new Date(nowMs + 30 * 86_400_000).toISOString();
+
       db.prepare(
-        `INSERT INTO school_memberships (user_id, school_code, role, verified, created_at)
-         VALUES (?, ?, 'student', 1, ?)
-         ON CONFLICT(user_id, school_code) DO UPDATE SET verified = 1`,
-      ).run(userId, payload.schoolCode.trim().toUpperCase(), processedAt);
+        `UPDATE users
+         SET subscription_tier = ?,
+             subscription_expires_at = ?,
+             schools_mode = CASE WHEN ? = 'schools' THEN 1 ELSE schools_mode END
+         WHERE id = ?`,
+      ).run(nextTier, expiresAt, nextTier, userId);
+
+      if (nextTier === 'schools' && payload.schoolCode?.trim()) {
+        db.prepare(
+          `INSERT INTO school_memberships (user_id, school_code, role, verified, created_at)
+           VALUES (?, ?, 'student', 1, ?)
+           ON CONFLICT(user_id, school_code) DO UPDATE SET verified = 1`,
+        ).run(userId, payload.schoolCode.trim().toUpperCase(), processedAt);
+      }
+    } else if (
+      payload.eventType === 'subscription.canceled' ||
+      payload.eventType === 'subscription.expired'
+    ) {
+      nextTier = 'free';
+      db.prepare(
+        `UPDATE users SET subscription_tier = 'free', subscription_expires_at = NULL WHERE id = ?`,
+      ).run(userId);
+    } else {
+      throw new HttpError(400, 'UNSUPPORTED_WEBHOOK_EVENT', `Evento não suportado: ${String(payload.eventType)}`);
     }
-  } else if (
-    payload.eventType === 'subscription.canceled' ||
-    payload.eventType === 'subscription.expired'
-  ) {
-    nextTier = 'free';
+
     db.prepare(
-      `UPDATE users SET subscription_tier = 'free', subscription_expires_at = NULL WHERE id = ?`,
-    ).run(userId);
-  } else {
-    throw new HttpError(400, 'UNSUPPORTED_WEBHOOK_EVENT', `Evento não suportado: ${String(payload.eventType)}`);
-  }
+      `INSERT INTO billing_webhook_ledger
+       (event_id, provider, event_type, user_id, tier, payload_json, signature_verified, processed_at)
+       VALUES (?, ?, ?, ?, ?, ?, 1, ?)`,
+    ).run(eventId, payload.provider, payload.eventType, userId, nextTier, rawBody, processedAt);
 
-  db.prepare(
-    `INSERT INTO billing_webhook_ledger
-     (event_id, provider, event_type, user_id, tier, payload_json, signature_verified, processed_at)
-     VALUES (?, ?, ?, ?, ?, ?, 1, ?)`,
-  ).run(eventId, payload.provider, payload.eventType, userId, nextTier, rawBody, processedAt);
-
-  return {
-    status: 'processed',
-    eventId,
-    tier: nextTier,
-    processedAt,
-  };
+    return {
+      status: 'processed',
+      eventId,
+      tier: nextTier,
+      processedAt,
+    };
+  });
 }
